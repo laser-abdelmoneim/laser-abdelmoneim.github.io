@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--navy:#1b2a3e;--navy2:#26384f;--lime:#dade55;--cream:#f0f3de;--ink:#17202c;--gray:#6e7680;--bg:#eef1f4;--card:#fff;--metal:#22262d}
 *{box-sizing:border-box;min-width:0}
@@ -124,6 +124,7 @@ legend{font-weight:800;font-size:17px;color:var(--navy);padding:0 0 0 8px}
 .two label{margin-top:6px}
 .chk{display:flex;align-items:center;gap:10px;font-weight:700;margin:4px 0}
 .chk input{width:24px;height:24px;accent-color:var(--navy)}
+.pk{display:flex;gap:6px}.pk .in{text-align:center}.pb{flex:none;width:48px;min-height:48px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-size:26px;font-weight:800;line-height:1}.same{margin-top:6px;border:0;background:none;color:var(--navy);text-decoration:underline;font-weight:700;font-size:14px;padding:4px 0;min-height:32px}
 .sumx{background:var(--cream);border-radius:12px;padding:12px;margin-top:14px;font-size:15px;white-space:pre-line}
 </style>
 
@@ -147,21 +148,34 @@ legend{font-weight:800;font-size:17px;color:var(--navy);padding:0 0 0 8px}
         <div class="seg" id="sSides"><button data-v="0">من غير</button><button data-v="1">بانوه واحد</button><button data-v="2">بانوهين</button></div>
         <div class="two" id="sideBox">
           <div><label for="pw">عرض البانوه (سم)</label><input class="in" id="pw" type="number" inputmode="decimal" min="10" max="200" value="30"></div>
-          <div><label for="pN">تصميم البانوه</label><input class="in" id="pN" inputmode="numeric" dir="ltr" placeholder="نفس التصميم"></div>
+          <div><label for="pN">تصميم البانوه (غيّره بالأسهم)</label><div class="pk"><button type="button" class="pb" data-for="pN" data-d="1" aria-label="اللي بعده">‹</button><input class="in" id="pN" inputmode="numeric" dir="ltr" placeholder="نفس التصميم"><button type="button" class="pb" data-for="pN" data-d="-1" aria-label="اللي قبله">›</button></div><button type="button" class="same" data-for="pN">رجّعه زي التصميم</button></div>
         </div>
       </fieldset>
       <fieldset><legend>الشراعة</legend>
         <label class="chk"><input type="checkbox" id="tr"> فيه شراعة فوق</label>
         <div class="two" id="trBox">
           <div><label for="th">ارتفاع الشراعة (سم)</label><input class="in" id="th" type="number" inputmode="decimal" min="10" max="300" value="60"></div>
-          <div><label for="tN">تصميم الشراعة</label><input class="in" id="tN" inputmode="numeric" dir="ltr" placeholder="نفس التصميم"></div>
+          <div><label for="tN">تصميم الشراعة (غيّره بالأسهم)</label><div class="pk"><button type="button" class="pb" data-for="tN" data-d="1" aria-label="اللي بعده">‹</button><input class="in" id="tN" inputmode="numeric" dir="ltr" placeholder="نفس التصميم"><button type="button" class="pb" data-for="tN" data-d="-1" aria-label="اللي قبله">›</button></div><button type="button" class="same" data-for="tN">رجّعه زي التصميم</button></div>
         </div>
       </fieldset>
       <fieldset><legend>الجلسات</legend>
         <label class="chk"><input type="checkbox" id="seat"> فيه جلسة تحت الضلف والبانوهات</label>
         <div class="two" id="seatBox">
           <div><label for="sh">ارتفاع الجلسة (سم)</label><input class="in" id="sh" type="number" inputmode="decimal" min="5" max="150" value="25"></div>
-          <div><label for="sN">تصميم الجلسة</label><input class="in" id="sN" inputmode="numeric" dir="ltr" placeholder="نفس التصميم"></div>
+          <div><label for="sN">تصميم الجلسة (غيّره بالأسهم)</label><div class="pk"><button type="button" class="pb" data-for="sN" data-d="1" aria-label="اللي بعده">‹</button><input class="in" id="sN" inputmode="numeric" dir="ltr" placeholder="نفس التصميم"><button type="button" class="pb" data-for="sN" data-d="-1" aria-label="اللي قبله">›</button></div><button type="button" class="same" data-for="sN">رجّعه زي التصميم</button></div>
+        </div>
+      </fieldset>
+      <fieldset><legend>كتابة على الضلفة</legend>
+        <div class="two">
+          <div><label for="txSel">الكلام</label>
+            <select class="in" id="txSel"><option value="">من غير كتابة</option><option>بسم الله الرحمن الرحيم</option><option>ما شاء الله</option><option>بسم الله ما شاء الله</option><option>لا إله إلا الله</option><option>الله أكبر</option><option value="*">أكتب كلام تاني</option></select></div>
+          <div id="txOwnBox"><label for="txOwn">اكتب الكلام</label><input class="in" id="txOwn" placeholder="مثلاً: فيلا الحاج محمد"></div>
+        </div>
+        <div class="two" id="txOpt">
+          <div><label for="txPos">مكانها</label>
+            <select class="in" id="txPos"><option value="mid">في نص كل ضلفة</option><option value="top">فوق في كل ضلفة</option><option value="span">في نص الباب على الضلفتين</option><option value="tr">في الشراعة</option></select></div>
+          <div><label for="txFont">شكل الخط</label>
+            <select class="in" id="txFont"><option value="Aref Ruqaa">رقعة</option><option value="Reem Kufi">كوفي</option><option value="Cairo">عادي</option></select></div>
         </div>
       </fieldset>
       <fieldset><legend>الإطار والعدد</legend>
@@ -204,7 +218,7 @@ const waLink=(num,text)=>'https://wa.me/'+num+'?text='+encodeURIComponent(text);
 
 let D=[];            // [sheet, x, y, w, h] for design n at D[n-1]
 const sheets={};
-function sheet(s){if(!sheets[s]){const im=new Image();im.src='s'+String(s).padStart(2,'0')+'.png';sheets[s]=im}return sheets[s]}
+function sheet(s){if(!sheets[s]){const im=new Image();im.onload=()=>{if(!$('vBuild').classList.contains('hide'))draw()};im.src='s'+String(s).padStart(2,'0')+'.png';sheets[s]=im}return sheets[s]}
 
 // ---------- views ----------
 const views=['vGate','vBrowse','vBuild'];
@@ -274,7 +288,18 @@ function openDesign(n){
   const im=sheet(D[n-1][0]);if(!im.complete)im.onload=()=>draw();
 }
 $('bBack').addEventListener('click',()=>{show('vBrowse');renderGrid()});
-['lw','lh','pw','pN','tr','th','tN','seat','sh','sN','box','qty'].forEach(i=>$(i).addEventListener('input',refresh));
+['lw','lh','pw','pN','tr','th','tN','seat','sh','sN','box','qty','txSel','txOwn','txPos','txFont'].forEach(i=>$(i).addEventListener('input',refresh));
+// arrows: browse other designs for the transom (wide designs first), panels and seats
+const WIDE=[698,1192];
+function stepDesign(id,d){
+  const cur=dn(id);let n;
+  if(id==='tN'||id==='sN'){const a=WIDE[0],b=Math.min(WIDE[1],D.length);n=cur>=a&&cur<=b?cur+d:(d>0?a:b);if(n>b)n=a;if(n<a)n=b}
+  else{n=(cur||S.n)+d;if(n>D.length)n=1;if(n<1)n=D.length}
+  $(id).value=n;refresh();
+}
+document.querySelectorAll('.pb').forEach(b=>b.addEventListener('click',()=>stepDesign(b.dataset.for,+b.dataset.d)));
+document.querySelectorAll('.same').forEach(b=>b.addEventListener('click',()=>{$(b.dataset.for).value='';refresh()}));
+if(document.fonts)document.fonts.ready.then(()=>{if(!$('vBuild').classList.contains('hide'))draw()});
 const num=(id,lo,hi,def)=>{let v=parseFloat(String($(id).value).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[,٫]/,'.'));if(!isFinite(v))v=def;return Math.min(hi,Math.max(lo,v))};
 const dn=id=>{const n=+digits($(id).value);return n>=1&&n<=D.length?n:0};
 function geo(){
@@ -293,8 +318,12 @@ function refresh(){
   $('sideBox').classList.toggle('hide',S.sides===0);
   $('trBox').classList.toggle('hide',!$('tr').checked);
   $('seatBox').classList.toggle('hide',!$('seat').checked);
+  $('txOwnBox').classList.toggle('hide',$('txSel').value!=='*');
+  $('txOpt').classList.toggle('hide',!txText());
+  if(txText()&&document.fonts)document.fonts.load('700 40px "'+$('txFont').value+'"',txText()).then(()=>draw());
   draw();summary();
 }
+const txText=()=>{const v=$('txSel').value;return (v==='*'?$('txOwn').value:v).trim()};
 const fmt=x=>(Math.round(x*10)/10).toString();
 function summary(){
   const G=geo();const box=$('box').selectedOptions[0].textContent;
@@ -303,6 +332,7 @@ function summary(){
   if(S.sides)lines.push((S.sides===2?'بانوهين':'بانوه واحد')+' عرض '+fmt(G.pw)+' سم'+(dn('pN')?' (تصميم '+dn('pN')+')':''));
   if(G.tr)lines.push('شراعة ارتفاع '+fmt(G.th)+' سم'+(dn('tN')?' (تصميم '+dn('tN')+')':''));
   if(G.seat)lines.push('جلسة ارتفاع '+fmt(G.sh)+' سم'+(dn('sN')?' (تصميم '+dn('sN')+')':''));
+  if(txText())lines.push('كتابة: '+txText()+' ('+$('txPos').selectedOptions[0].textContent+'، خط '+$('txFont').selectedOptions[0].textContent+')');
   lines.push(box);
   lines.push('المقاس الكلي تقريباً '+fmt(G.W)+' × '+fmt(G.H)+' سم');
   lines.push('العدد: '+G.qty);
@@ -350,8 +380,9 @@ function draw(){
     part(ctx,tn?src(tn):band(n,w/h,'mid'),ox+f,y,w,h,false);
     y+=h+f;
   }
+  const trBox=G.tr?{x:ox+f,y:oy+f,w:dw-2*f,h:G.th*sc}:null;
   const lh=G.lh*sc;let x=ox+f;
-  const seatY=y+lh+f;
+  const seatY=y+lh+f;const leafBoxes=[];
   G.cols.forEach(c=>{
     const w=c.w*sc;let s,m=false;
     if(c.k==='l'){
@@ -359,10 +390,32 @@ function draw(){
       else{s=src(n);m=c.i===1}
     }else{const pn=dn('pN');s=pn?src(pn):band(n,w/lh,'mid');m=!!c.r}
     part(ctx,s,x,y,w,lh,m);
+    if(c.k==='l')leafBoxes.push({x,y,w,h:lh});
     if(c.k==='l'&&S.leaves===2){ctx.fillStyle='#9aa3ad';const hx=c.i?x+6:x+w-10;ctx.fillRect(hx,y+lh*0.48,4,lh*0.07)}
     if(G.seat){const sh=G.sh*sc;const sn=dn('sN');part(ctx,sn?src(sn):band(n,w/sh,'bottom'),x,seatY,w,sh,m)}
     x+=w+f;
   });
+  // writing on the leaves
+  const tx=txText();
+  if(tx){
+    const pos=$('txPos').value,font=$('txFont').value;
+    let boxes=[];
+    if(pos==='tr'&&trBox)boxes=[trBox];
+    else if(pos==='span'&&leafBoxes.length>1){const a=leafBoxes[0],b=leafBoxes[leafBoxes.length-1];boxes=[{x:a.x,y:a.y,w:b.x+b.w-a.x,h:a.h}]}
+    else boxes=leafBoxes;
+    boxes.forEach(b=>{
+      const pw=b.w*0.84,ph=Math.min(b.h*0.16,pw*0.42);
+      const px=b.x+(b.w-pw)/2,py=pos==='top'?b.y+b.h*0.08:(pos==='tr'?b.y+(b.h-ph)/2:b.y+(b.h-ph)/2);
+      ctx.save();
+      ctx.fillStyle='#eef2f5';ctx.strokeStyle='#262a31';ctx.lineWidth=Math.max(2,ph*0.07);
+      ctx.beginPath();if(ctx.roundRect)ctx.roundRect(px,py,pw,ph,ph*0.18);else ctx.rect(px,py,pw,ph);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#262a31';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';
+      let fs=ph*0.62;ctx.font='700 '+fs+'px "'+font+'", Cairo, sans-serif';
+      const tw=ctx.measureText(tx).width;if(tw>pw*0.9){fs*=pw*0.9/tw;ctx.font='700 '+fs+'px "'+font+'", Cairo, sans-serif'}
+      ctx.fillText(tx,px+pw/2,py+ph/2+fs*0.05);
+      ctx.restore();
+    });
+  }
   // size marks
   ctx.strokeStyle='#1b2a3e';ctx.fillStyle='#1b2a3e';ctx.lineWidth=1.5;ctx.font='700 14px Cairo, sans-serif';ctx.textAlign='center';
   const by=oy+dh+22;
