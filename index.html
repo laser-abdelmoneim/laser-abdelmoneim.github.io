@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تصميمات مصنع عبد المنعم</title>
+<meta name="description" content="تطبيق لعرض كتالوج تصميمات الأبواب والبوابات الحديد المقصوصة بالليزر. الزبون يختار التصميم ويكتب مقاس الضلف والبانوهات والشراعة والجلسات، فيشوف الباب متركب بالإطار، ويبعت الطلب على الواتساب. Door design catalog and configurator.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b2a3e">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#1b2a3e;--navy2:#26384f;--lime:#dade55;--cream:#f0f3de;--ink:#17202c;--gray:#6e7680;--bg:#eef1f4;--card:#fff;--metal:#22262d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit}
+button{cursor:pointer}
+input,select{font-size:16px}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;border-bottom:4px solid var(--lime)}
+header img{height:44px;background:#fff;border-radius:10px;padding:3px 6px}
+header h1{font-size:20px;line-height:1.1;margin:0;font-weight:800}
+header small{display:block;color:var(--lime);font-size:13px;font-weight:600}
+header .sp{flex:1}
+header a{color:#fff;font-weight:700;font-size:14px;text-decoration:none;background:var(--navy2);padding:8px 12px;border-radius:10px;white-space:nowrap}
+</style>
+<header>
+  <img src="logo.png" alt="ABD ELMONEIM">
+  <div><h1>مصنع عبد المنعم</h1><small>اختار تصميمك وشوف بابك قبل التنفيذ</small></div>
+  <div class="sp"></div>
+  <a id="hdrWa" href="https://wa.me/201276908730">واتساب</a>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+.panel{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 2px 0 rgba(0,0,0,.04)}
+.gate{max-width:480px;margin:24px auto}
+.gate h2{margin:0 0 6px;font-size:28px;line-height:1.15}
+.gate p{margin:0 0 16px;color:var(--gray)}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
+.in{width:100%;height:48px;border:2px solid #d6dbe1;border-radius:12px;padding:0 12px;background:#fff;color:var(--ink)}
+.in:focus{border-color:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--navy);color:#fff;font-weight:800;text-decoration:none;font-size:16px}
+.btn.lime{background:var(--lime);color:var(--navy)}
+.btn.ghost{background:#e3e8ee;color:var(--navy)}
+.btn.wide{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.note{font-size:14px;color:var(--gray);margin-top:10px}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px;font-weight:700;font-size:15px}
+.msg.ok{background:#e7f5d9;color:#2d5a12}.msg.bad{background:#fde6e4;color:#8a1f14}
+.code{font-size:34px;font-weight:800;letter-spacing:4px;text-align:center;background:var(--cream);border-radius:12px;padding:10px;margin:10px 0;direction:ltr}
+.steps{counter-reset:s;padding:0;margin:14px 0 0;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--lime);color:var(--navy);font-weight:800;display:grid;place-items:center}
+</style>
+
+<section id="vGate" class="wrap hide">
+  <div class="panel gate">
+    <h2>أهلاً بيك</h2>
+    <p>سجّل اسمك ورقم موبايلك مرة واحدة، وادخل على كل التصميمات.</p>
+    <label for="gName">الاسم</label>
+    <input class="in" id="gName" autocomplete="name">
+    <label for="gPhone">رقم الموبايل</label>
+    <input class="in" id="gPhone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel">
+    <div style="margin-top:16px"><button class="btn lime wide" id="gEnter">ادخل على التصميمات</button></div>
+    <div id="gMsg" class="msg hide"></div>
+    <p class="note">رقمك بيوصل للمصنع مع طلبك علشان نتواصل معاك.</p>
+  </div>
+</section>
+
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.tabs button{flex:none;border:0;border-radius:999px;padding:0 16px;min-height:44px;background:#fff;color:var(--navy);font-weight:700;font-size:15px;box-shadow:inset 0 0 0 2px #d6dbe1}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:none}
+.tabs b{font-weight:600;opacity:.7;font-size:13px;margin-inline-start:4px}
+.find{display:flex;gap:8px;margin-bottom:12px}
+.find .in{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.dc{background:var(--cream);border:2px solid var(--lime);border-radius:14px;padding:8px;text-align:center;cursor:pointer;color:var(--ink)}
+.dc:hover{border-color:var(--navy)}
+.dc .th{width:100%;aspect-ratio:1;background-repeat:no-repeat;border-radius:8px}
+.dc span{display:inline-block;margin-top:6px;background:var(--navy);color:#fff;border-radius:999px;padding:0 12px;font-weight:800;font-size:15px}
+.more{text-align:center;margin:18px 0}
+.count{color:var(--gray);font-size:14px;margin:0 0 8px}
+</style>
+
+<section id="vBrowse" class="wrap hide">
+  <div class="tabs" id="tabs" role="toolbar" aria-label="الأقسام"></div>
+  <div class="find">
+    <input class="in" id="fNum" inputmode="numeric" dir="ltr" placeholder="رقم التصميم">
+    <button class="btn" id="fGo">افتح</button>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <div class="more"><button class="btn ghost" id="more">اعرض تصميمات أكتر</button></div>
+</section>
+
+<style>
+.bld{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.bld{grid-template-columns:minmax(0,1fr)}}
+.stage{background:linear-gradient(#dfe7ee,#f6f8fa);border-radius:18px;padding:12px;position:sticky;top:76px}
+@media(max-width:820px){.stage{position:static}}
+.stage canvas{width:100%;display:block}
+.stage .tot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:800;color:var(--navy);margin-top:8px;font-size:15px}
+.back{margin-bottom:10px}
+.form h2{margin:0 0 4px;font-size:30px;line-height:1.1}
+.form h2 b{background:var(--lime);border-radius:10px;padding:0 10px}
+fieldset{border:0;border-top:2px solid #e3e8ee;margin:14px 0 0;padding:10px 0 0}
+legend{font-weight:800;font-size:17px;color:var(--navy);padding:0 0 0 8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 80px;min-height:44px;border-radius:10px;border:0;background:#e3e8ee;color:var(--navy);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two label{margin-top:6px}
+.chk{display:flex;align-items:center;gap:10px;font-weight:700;margin:4px 0}
+.chk input{width:24px;height:24px;accent-color:var(--navy)}
+.sumx{background:var(--cream);border-radius:12px;padding:12px;margin-top:14px;font-size:15px;white-space:pre-line}
+</style>
+
+<section id="vBuild" class="wrap hide">
+  <button class="btn ghost back" id="bBack">رجوع للتصميمات</button>
+  <div class="bld">
+    <div class="stage">
+      <canvas id="cv" width="800" height="900" aria-label="شكل الباب"></canvas>
+      <div class="tot"><span id="tW"></span><span id="tH"></span><span id="tA"></span></div>
+    </div>
+    <div class="panel form">
+      <h2>تصميم رقم <b id="bNum"></b></h2>
+      <fieldset><legend>الضلف</legend>
+        <div class="seg" id="sLeaves"><button data-v="1">ضلفة واحدة</button><button data-v="2">ضلفتين</button></div>
+        <div class="two">
+          <div><label for="lw">عرض الضلفة (سم)</label><input class="in" id="lw" type="number" inputmode="decimal" min="20" max="400" value="80"></div>
+          <div><label for="lh">ارتفاع الضلفة (سم)</label><input class="in" id="lh" type="number" inputmode="decimal" min="40" max="600" value="200"></div>
+        </div>
+      </fieldset>
+      <fieldset><legend>البانوهات الجانبية</legend>
+        <div class="seg" id="sSides"><button data-v="0">من غير</button><button data-v="1">بانوه واحد</button><button data-v="2">بانوهين</button></div>
+        <div class="two" id="sideBox">
+          <div><label for="pw">عرض البانوه (سم)</label><input class="in" id="pw" type="number" inputmode="decimal" min="10" max="200" value="30"></div>
+          <div><label for="pN">تصميم البانوه</label><input class="in" id="pN" inputmode="numeric" dir="ltr" placeholder="نفس التصميم"></div>
+        </div>
+      </fieldset>
+      <fieldset><legend>الشراعة</legend>
+        <label class="chk"><input type="checkbox" id="tr"> فيه شراعة فوق</label>
+        <div class="two" id="trBox">
+          <div><label for="th">ارتفاع الشراعة (سم)</label><input class="in" id="th" type="number" inputmode="decimal" min="10" max="300" value="60"></div>
+          <div><label for="tN">تصميم الشراعة</label><input class="in" id="tN" inputmode="numeric" dir="ltr" placeholder="نفس التصميم"></div>
+        </div>
+      </fieldset>
+      <fieldset><legend>الجلسات</legend>
+        <label class="chk"><input type="checkbox" id="seat"> فيه جلسة تحت الضلف والبانوهات</label>
+        <div class="two" id="seatBox">
+          <div><label for="sh">ارتفاع الجلسة (سم)</label><input class="in" id="sh" type="number" inputmode="decimal" min="5" max="150" value="25"></div>
+          <div><label for="sN">تصميم الجلسة</label><input class="in" id="sN" inputmode="numeric" dir="ltr" placeholder="نفس التصميم"></div>
+        </div>
+      </fieldset>
+      <fieldset><legend>الإطار والعدد</legend>
+        <div class="two">
+          <div><label for="box">مقاس العلبة</label>
+            <select class="in" id="box"><option value="4">علبة 4×8</option><option value="4b">علبة 4×4</option><option value="6">علبة 6×6</option><option value="8">علبة 8×8</option></select></div>
+          <div><label for="qty">عدد القطع</label><input class="in" id="qty" type="number" inputmode="numeric" min="1" max="999" value="1"></div>
+        </div>
+      </fieldset>
+      <div class="sumx" id="sum"></div>
+      <div style="margin-top:14px"><a class="btn lime wide" id="order" href="#">ابعت الطلب على الواتساب</a></div>
+      <p class="note">الشكل تقريبي للتوضيح. المقاسات النهائية بتتأكد مع المصنع قبل التنفيذ.</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<script>
+{
+const WA='201276908730';
+// blocked customers: phones listed in blocked.json
+let BLOCKED=[];
+const SECTIONS=[
+  ['الكل',1,99999],['مختارات',1,9],['ضلفتين',10,441],['نجوم إسلامية',442,544],
+  ['كتابات إسلامية',545,619],['حيوانات',620,697],['بالعرض',698,1192],['متنوعة',1193,99999]];
+const TWO=[10,441];
+const CELL=240, SHEET=2400, PER=60;
+
+const $=id=>document.getElementById(id);
+const store={get(k,s){try{return JSON.parse((s?sessionStorage:localStorage).getItem(k))}catch(e){return null}},
+  set(k,v,s){try{(s?sessionStorage:localStorage).setItem(k,JSON.stringify(v))}catch(e){}}};
+const today=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const dayText=n=>{const d=new Date(n*864e5);return d.getUTCDate()+'/'+(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()};
+const normPhone=p=>{p=(p||'').replace(/[^\d٠-٩]/g,'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));if(p.startsWith('20'))p=p.slice(1);if(p.length===10&&p[0]==='1')p='0'+p;return p};
+const digits=s=>(s||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');
+const waLink=(num,text)=>'https://wa.me/'+num+'?text='+encodeURIComponent(text);
+
+let D=[];            // [sheet, x, y, w, h] for design n at D[n-1]
+const sheets={};
+function sheet(s){if(!sheets[s]){const im=new Image();im.src='s'+String(s).padStart(2,'0')+'.png';sheets[s]=im}return sheets[s]}
+
+// ---------- views ----------
+const views=['vGate','vBrowse','vBuild'];
+function show(v){views.forEach(x=>$(x).classList.toggle('hide',x!==v));scrollTo(0,0)}
+
+// ---------- owner notice ----------
+function notify(ev){
+  const w=store.get('aem_who');if(!w)return;
+  const day=new Date().toDateString(),k='aem_seen';
+  if(ev==='open'&&store.get(k)===day)return;      // one notice a day per phone
+  store.set(k,day);
+  const body=new URLSearchParams({'entry.1572257016':w.name||'','entry.2075717946':w.phone||'','entry.635997133':ev==='new'?'تسجيل جديد':'دخل الأبلكيشن','entry.749351263':navigator.userAgent.slice(0,120)});
+  fetch('https://docs.google.com/forms/d/e/1FAIpQLSewHmKjbLkEEnU1cKWVxwaiRMzkPyVBWTBwYZaNxHk6UAhQTg/formResponse',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).catch(()=>{});
+}
+// ---------- sign up ----------
+function blocked(){const w=store.get('aem_who');return !!(w&&BLOCKED.includes(w.phone))}
+function allowed(){const w=store.get('aem_who');return !!(w&&w.phone&&w.phone.length===11)&&!blocked()}
+const g=store.get('aem_who');if(g){$('gName').value=g.name||'';$('gPhone').value=g.phone||''}
+function gateMsg(t){const m=$('gMsg');m.textContent=t;m.className='msg bad'}
+$('gEnter').addEventListener('click',()=>{
+  const name=$('gName').value.trim(),phone=normPhone($('gPhone').value);
+  if(!name){gateMsg('اكتب اسمك');return}
+  if(phone.length!==11||phone[0]!=='0'){gateMsg('اكتب رقم موبايل صحيح (11 رقم يبدأ بـ 0)');return}
+  if(BLOCKED.includes(phone)){gateMsg('الدخول موقوف لهذا الرقم. كلم المصنع');return}
+  store.set('aem_who',{name,phone});notify('new');enterApp();
+});
+
+// ---------- browse ----------
+let sec=0,shown=PER,list=[];
+function thumbStyle(n,px){
+  const r=D[n-1];if(!r)return'';
+  const cx=Math.floor(r[1]/CELL)*CELL,cy=Math.floor(r[2]/CELL)*CELL,s=px/CELL;
+  return 'background-image:url(s'+String(r[0]).padStart(2,'0')+'.png);background-size:'+(SHEET*s)+'px '+(SHEET*s)+'px;background-position:'+(-cx*s)+'px '+(-cy*s)+'px';
+}
+function renderTabs(){
+  $('tabs').innerHTML=SECTIONS.map((s,i)=>{const n=Math.max(0,Math.min(s[2],D.length)-s[1]+1);return '<button data-i="'+i+'" aria-pressed="'+(i===sec)+'">'+s[0]+'<b>'+n+'</b></button>'}).join('');
+}
+function renderGrid(){
+  const s=SECTIONS[sec];list=[];for(let n=s[1];n<=Math.min(s[2],D.length);n++)list.push(n);
+  $('count').textContent=list.length+' تصميم';
+  const g=$('grid');const w=g.clientWidth||600;const cols=Math.max(2,Math.floor((w+12)/162));const px=Math.floor((w-(cols-1)*12)/cols)-20;
+  g.innerHTML=list.slice(0,shown).map(n=>'<div class="dc" role="button" tabindex="0" data-n="'+n+'"><div class="th" style="'+thumbStyle(n,px)+'"></div><span>'+n+'</span></div>').join('');
+  $('more').parentElement.classList.toggle('hide',shown>=list.length);
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sec=+b.dataset.i;shown=PER;store.set('aem_sec',sec);renderTabs();renderGrid()});
+$('more').addEventListener('click',()=>{shown+=PER;renderGrid()});
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.dc');if(c)openDesign(+c.dataset.n)});
+$('grid').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.dc');if(c)openDesign(+c.dataset.n)}});
+function findGo(){const n=+digits($('fNum').value);if(n>=1&&n<=D.length)openDesign(n);else{$('count').textContent='مفيش تصميم بالرقم ده. الأرقام من 1 لحد '+D.length}}
+$('fGo').addEventListener('click',findGo);
+$('fNum').addEventListener('keydown',e=>{if(e.key==='Enter')findGo()});
+let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(!$('vBrowse').classList.contains('hide'))renderGrid();else if(!$('vBuild').classList.contains('hide'))draw()},150)});
+
+// ---------- builder ----------
+const S={n:1,leaves:2,sides:0};
+function seg(id,key){
+  const el=$(id);
+  const upd=()=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===S[key])));
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=+b.dataset.v;upd();refresh()});
+  return upd;
+}
+const updLeaves=seg('sLeaves','leaves'),updSides=seg('sSides','sides');
+function openDesign(n){
+  S.n=n;$('bNum').textContent=n;
+  S.leaves=(n>=TWO[0]&&n<=TWO[1])?1:2;   // a two-leaf drawing already holds both leaves
+  updLeaves();updSides();show('vBuild');refresh();
+  const im=sheet(D[n-1][0]);if(!im.complete)im.onload=()=>draw();
+}
+$('bBack').addEventListener('click',()=>{show('vBrowse');renderGrid()});
+['lw','lh','pw','pN','tr','th','tN','seat','sh','sN','box','qty'].forEach(i=>$(i).addEventListener('input',refresh));
+const num=(id,lo,hi,def)=>{let v=parseFloat(String($(id).value).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[,٫]/,'.'));if(!isFinite(v))v=def;return Math.min(hi,Math.max(lo,v))};
+const dn=id=>{const n=+digits($(id).value);return n>=1&&n<=D.length?n:0};
+function geo(){
+  const f=({'4':4,'4b':4,'6':6,'8':8})[$('box').value]||4;
+  const lw=num('lw',20,400,80),lh=num('lh',40,600,200),pw=num('pw',10,200,30),th=num('th',10,300,60),sh=num('sh',5,150,25);
+  const tr=$('tr').checked,seat=$('seat').checked;
+  const cols=[];
+  if(S.sides>=1)cols.push({k:'p',w:pw});
+  for(let i=0;i<S.leaves;i++)cols.push({k:'l',w:lw,i});
+  if(S.sides===2)cols.push({k:'p',w:pw,r:1});
+  const W=f+cols.reduce((a,c)=>a+c.w+f,0);
+  const H=f+(tr?th+f:0)+lh+f+(seat?sh+f:0);
+  return {f,lw,lh,pw,th,sh,tr,seat,cols,W,H,qty:Math.max(1,Math.round(num('qty',1,999,1)))};
+}
+function refresh(){
+  $('sideBox').classList.toggle('hide',S.sides===0);
+  $('trBox').classList.toggle('hide',!$('tr').checked);
+  $('seatBox').classList.toggle('hide',!$('seat').checked);
+  draw();summary();
+}
+const fmt=x=>(Math.round(x*10)/10).toString();
+function summary(){
+  const G=geo();const box=$('box').selectedOptions[0].textContent;
+  const lines=['تصميم رقم '+S.n,
+    (S.leaves===2?'ضلفتين':'ضلفة واحدة')+'، مقاس الضلفة '+fmt(G.lw)+' × '+fmt(G.lh)+' سم'];
+  if(S.sides)lines.push((S.sides===2?'بانوهين':'بانوه واحد')+' عرض '+fmt(G.pw)+' سم'+(dn('pN')?' (تصميم '+dn('pN')+')':''));
+  if(G.tr)lines.push('شراعة ارتفاع '+fmt(G.th)+' سم'+(dn('tN')?' (تصميم '+dn('tN')+')':''));
+  if(G.seat)lines.push('جلسة ارتفاع '+fmt(G.sh)+' سم'+(dn('sN')?' (تصميم '+dn('sN')+')':''));
+  lines.push(box);
+  lines.push('المقاس الكلي تقريباً '+fmt(G.W)+' × '+fmt(G.H)+' سم');
+  lines.push('العدد: '+G.qty);
+  $('sum').textContent=lines.join('\n');
+  const who=store.get('aem_who')||{};
+  $('order').href=waLink(WA,'طلب باب من الأبلكيشن\n'+lines.join('\n')+(who.name?'\nالاسم: '+who.name:'')+(who.phone?'\nالرقم: '+who.phone:''));
+  $('tW').textContent='العرض '+fmt(G.W)+' سم';$('tH').textContent='الارتفاع '+fmt(G.H)+' سم';
+  $('tA').textContent=fmt(G.W*G.H/1e4*G.qty)+' م²';
+}
+// source rectangle of a design in its sheet, optionally a part of it (fractions)
+function src(n,fx=0,fy=0,fw=1,fh=1){const r=D[n-1];return{im:sheet(r[0]),x:r[1]+r[3]*fx,y:r[2]+r[4]*fy,w:r[3]*fw,h:r[4]*fh}}
+function part(ctx,s,x,y,w,h,mirror){
+  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+  const gr=ctx.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,'#c9d6e2');gr.addColorStop(1,'#eef2f5');
+  ctx.fillStyle=gr;ctx.fillRect(x,y,w,h);
+  if(s.im.complete&&s.im.naturalWidth){
+    ctx.globalCompositeOperation='multiply';
+    if(mirror){ctx.translate(x+w,y);ctx.scale(-1,1);ctx.drawImage(s.im,s.x,s.y,s.w,s.h,0,0,w,h)}
+    else ctx.drawImage(s.im,s.x,s.y,s.w,s.h,x,y,w,h);
+  }
+  ctx.restore();
+}
+function band(n,aspect,where){ // a strip of design n with the given width/height ratio
+  const r=D[n-1];const a=r[3]/r[4];
+  if(aspect>=a){const fh=Math.min(1,a/aspect);return src(n,0,where==='bottom'?1-fh:(1-fh)/2,1,fh)}
+  const fw=Math.min(1,aspect/a);return src(n,(1-fw)/2,0,fw,1);
+}
+function draw(){
+  if(!D.length)return;
+  const cv=$('cv'),G=geo();const box=cv.parentElement;
+  const cw=Math.max(260,box.clientWidth-24);const maxH=Math.max(320,innerHeight*0.62);
+  const sc=Math.min((cw-70)/G.W,(maxH-60)/G.H);
+  const dw=G.W*sc,dh=G.H*sc,cssW=cw,cssH=dh+60;
+  const dpr=Math.min(2,devicePixelRatio||1);
+  cv.width=Math.round(cssW*dpr);cv.height=Math.round(cssH*dpr);cv.style.height=cssH+'px';
+  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cssW,cssH);
+  const ox=(cssW-dw)/2+18,oy=14;
+  // frame
+  ctx.fillStyle='#262a31';ctx.fillRect(ox,oy,dw,dh);
+  ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1;ctx.strokeRect(ox+.5,oy+.5,dw-1,dh-1);
+  const f=G.f*sc;let y=oy+f;
+  const n=S.n,two=n>=TWO[0]&&n<=TWO[1];
+  if(G.tr){
+    const w=dw-2*f,h=G.th*sc;const tn=dn('tN');
+    part(ctx,tn?src(tn):band(n,w/h,'mid'),ox+f,y,w,h,false);
+    y+=h+f;
+  }
+  const lh=G.lh*sc;let x=ox+f;
+  const seatY=y+lh+f;
+  G.cols.forEach(c=>{
+    const w=c.w*sc;let s,m=false;
+    if(c.k==='l'){
+      if(two&&S.leaves===2)s=src(n,c.i?0.5:0,0,0.5,1);
+      else{s=src(n);m=c.i===1}
+    }else{const pn=dn('pN');s=pn?src(pn):band(n,w/lh,'mid');m=!!c.r}
+    part(ctx,s,x,y,w,lh,m);
+    if(c.k==='l'&&S.leaves===2){ctx.fillStyle='#9aa3ad';const hx=c.i?x+6:x+w-10;ctx.fillRect(hx,y+lh*0.48,4,lh*0.07)}
+    if(G.seat){const sh=G.sh*sc;const sn=dn('sN');part(ctx,sn?src(sn):band(n,w/sh,'bottom'),x,seatY,w,sh,m)}
+    x+=w+f;
+  });
+  // size marks
+  ctx.strokeStyle='#1b2a3e';ctx.fillStyle='#1b2a3e';ctx.lineWidth=1.5;ctx.font='700 14px Cairo, sans-serif';ctx.textAlign='center';
+  const by=oy+dh+22;
+  ctx.beginPath();ctx.moveTo(ox,by);ctx.lineTo(ox+dw,by);ctx.moveTo(ox,by-6);ctx.lineTo(ox,by+6);ctx.moveTo(ox+dw,by-6);ctx.lineTo(ox+dw,by+6);ctx.stroke();
+  ctx.fillText(fmt(G.W)+' سم',ox+dw/2,by+20);
+  const bx=ox-22;
+  ctx.beginPath();ctx.moveTo(bx,oy);ctx.lineTo(bx,oy+dh);ctx.moveTo(bx-6,oy);ctx.lineTo(bx+6,oy);ctx.moveTo(bx-6,oy+dh);ctx.lineTo(bx+6,oy+dh);ctx.stroke();
+  ctx.save();ctx.translate(bx-10,oy+dh/2);ctx.rotate(-Math.PI/2);ctx.fillText(fmt(G.H)+' سم',0,0);ctx.restore();
+}
+
+// ---------- start ----------
+function enterApp(){
+  show('vBrowse');renderTabs();renderGrid();
+}
+function start(){
+  sec=Math.min(SECTIONS.length-1,Math.max(0,store.get('aem_sec')|0));
+  if(allowed()){notify('open');enterApp()}else{show('vGate');if(blocked())gateMsg('الدخول موقوف لهذا الرقم. كلم المصنع')}
+}
+$('count').textContent='جاري تحميل التصميمات…';
+Promise.all([fetch('designs.json').then(r=>r.json()),fetch('blocked.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([j,bl])=>{D=j;BLOCKED=(bl||[]).map(normPhone);start()}).catch(()=>{$('count').textContent='حصلت مشكلة في التحميل. جرّب تاني.';start()});
+show(allowed()?'vBrowse':'vGate');
+}
+</script>
+</body>
+</html>
