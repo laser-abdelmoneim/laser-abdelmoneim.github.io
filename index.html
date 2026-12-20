@@ -282,7 +282,7 @@ function seg(id,key){
 }
 const updLeaves=seg('sLeaves','leaves'),updSides=seg('sSides','sides');
 function openDesign(n){
-  S.n=n;$('bNum').textContent=n;
+  S.n=n;$('bNum').textContent=n;['pN','tN','sN'].forEach(i=>$(i).value='');
   S.leaves=(n>=TWO[0]&&n<=TWO[1])?1:2;   // a two-leaf drawing already holds both leaves
   updLeaves();updSides();show('vBuild');refresh();
   const im=sheet(D[n-1][0]);if(!im.complete)im.onload=()=>draw();
@@ -290,12 +290,13 @@ function openDesign(n){
 $('bBack').addEventListener('click',()=>{show('vBrowse');renderGrid()});
 ['lw','lh','pw','pN','tr','th','tN','seat','sh','sN','box','qty','txSel','txOwn','txPos','txFont'].forEach(i=>$(i).addEventListener('input',refresh));
 // arrows: browse other designs for the transom (wide designs first), panels and seats
-const WIDE=[698,1192];
+// ready-made lists: single framed wide panels (transom/seat) and single tall panels (side panels)
+const TRL=[485,486,487,488,586,587,588,589,590,591,592,593,594,595,596,597,598,599,603,609,610,611,617,618,647,648,650,651,654,676,677,683,690,692,700,701,703,704,711,713,715,717,720,728,735,736,738,746,747,749,751,758,760,761,762,763,764,767,768,769,770,776,779,783,787,793,795,804,815,826,827,831,832,835,839,841,842,843,844,846,850,851,855,856,858,859,863,864,865,866,869,899,902,908,911,914,929,930,931,932,933,934,935,936,937,938,940,941,942,943,944,947,948,952,967,970,976,984,987,1050,1051,1052,1053,1054,1055,1060,1061,1065,1068,1069,1070,1074,1086,1087,1088,1089,1090,1091,1092,1093,1094,1095,1096,1097,1098,1099,1100,1101,1102,1103,1104,1105,1106,1107,1108,1138,1139,1156,1160,1161,1167,1168,1182];
+let PNL=null;const mkPNL=()=>D.map((r,i)=>r[3]/r[4]<=0.75?i+1:0).filter(Boolean);
 function stepDesign(id,d){
-  const cur=dn(id);let n;
-  if(id==='tN'||id==='sN'){const a=WIDE[0],b=Math.min(WIDE[1],D.length);n=cur>=a&&cur<=b?cur+d:(d>0?a:b);if(n>b)n=a;if(n<a)n=b}
-  else{n=(cur||S.n)+d;if(n>D.length)n=1;if(n<1)n=D.length}
-  $(id).value=n;refresh();
+  if(!PNL)PNL=mkPNL();const L=id==='pN'?PNL:TRL;const cur=dn(id);let i=L.indexOf(cur);
+  i=i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length;
+  $(id).value=L[i];refresh();
 }
 document.querySelectorAll('.pb').forEach(b=>b.addEventListener('click',()=>stepDesign(b.dataset.for,+b.dataset.d)));
 document.querySelectorAll('.same').forEach(b=>b.addEventListener('click',()=>{$(b.dataset.for).value='';refresh()}));
@@ -355,6 +356,20 @@ function part(ctx,s,x,y,w,h,mirror){
   }
   ctx.restore();
 }
+// a whole chosen design in a box: never cropped; if the box is much wider/taller it is repeated (mirrored) instead of distorted
+// a whole chosen design in a box, never cropped and never mirrored (writing must stay readable):
+// close shapes are stretched a little; a much wider box repeats it side by side; a much taller box
+// repeats it (tall panels) or, for transom/seat, shows it at its true shape in the middle
+function fitDraw(ctx,n,x,y,w,h,mirror,stack){
+  const r=D[n-1],q=(w/h)/(r[3]/r[4]);
+  if(q>1.8){const k=Math.round(q),cw=w/k;for(let i=0;i<k;i++)part(ctx,src(n),x+i*cw,y,cw,h,false)}
+  else if(q<0.55){
+    if(stack){const k=Math.round(1/q),ch=h/k;for(let i=0;i<k;i++)part(ctx,src(n),x,y+i*ch,w,ch,mirror)}
+    else{const hh=Math.min(h,w/(r[3]/r[4])*1.3);const yy=y+(h-hh)/2;
+      ctx.fillStyle='#262a31';ctx.fillRect(x,y,w,h);part(ctx,src(n),x,yy,w,hh,false)}
+  }
+  else part(ctx,src(n),x,y,w,h,false);
+}
 function band(n,aspect,where){ // a strip of design n with the given width/height ratio
   const r=D[n-1];const a=r[3]/r[4];
   if(aspect>=a){const fh=Math.min(1,a/aspect);return src(n,0,where==='bottom'?1-fh:(1-fh)/2,1,fh)}
@@ -375,25 +390,30 @@ function draw(){
   ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1;ctx.strokeRect(ox+.5,oy+.5,dw-1,dh-1);
   const f=G.f*sc;let y=oy+f;
   const n=S.n,two=n>=TWO[0]&&n<=TWO[1];
+  const lh=G.lh*sc;
+  // column positions (panels and leaves) and the design each one shows
+  let xx=ox+f;const C=G.cols.map(c=>{const w=c.w*sc;const o={c,x:xx,w};xx+=w+f;
+    if(c.k==='l'){if(two&&S.leaves===2){o.s=src(n,c.i?0.5:0,0,0.5,1);o.m=false}else{o.s=src(n);o.m=c.i===1}}
+    else{const pn=dn('pN');o.pn=pn;o.s=pn?src(pn):band(n,w/lh,'mid');o.m=!!c.r}
+    return o});
   if(G.tr){
     const w=dw-2*f,h=G.th*sc;const tn=dn('tN');
-    part(ctx,tn?src(tn):band(n,w/h,'mid'),ox+f,y,w,h,false);
+    if(tn)fitDraw(ctx,tn,ox+f,y,w,h,false);
+    else C.forEach((o,i)=>{ // the top of each column's own design, at the same scale (no blow-up)
+      const sx=i?o.x-f/2:o.x,ex=i<C.length-1?o.x+o.w+f/2:o.x+o.w,sw=ex-sx;
+      const s=o.s,ch=Math.min(s.h,s.w*h/sw);
+      part(ctx,{im:s.im,x:s.x,y:s.y,w:s.w,h:ch},sx,y,sw,h,o.m);
+    });
     y+=h+f;
   }
   const trBox=G.tr?{x:ox+f,y:oy+f,w:dw-2*f,h:G.th*sc}:null;
-  const lh=G.lh*sc;let x=ox+f;
   const seatY=y+lh+f;const leafBoxes=[];
-  G.cols.forEach(c=>{
-    const w=c.w*sc;let s,m=false;
-    if(c.k==='l'){
-      if(two&&S.leaves===2)s=src(n,c.i?0.5:0,0,0.5,1);
-      else{s=src(n);m=c.i===1}
-    }else{const pn=dn('pN');s=pn?src(pn):band(n,w/lh,'mid');m=!!c.r}
-    part(ctx,s,x,y,w,lh,m);
+  C.forEach(o=>{
+    const c=o.c,x=o.x,w=o.w,m=o.m;
+    if(o.pn)fitDraw(ctx,o.pn,x,y,w,lh,m,true);else part(ctx,o.s,x,y,w,lh,m);
     if(c.k==='l')leafBoxes.push({x,y,w,h:lh});
     if(c.k==='l'&&S.leaves===2){ctx.fillStyle='#9aa3ad';const hx=c.i?x+6:x+w-10;ctx.fillRect(hx,y+lh*0.48,4,lh*0.07)}
-    if(G.seat){const sh=G.sh*sc;const sn=dn('sN');part(ctx,sn?src(sn):band(n,w/sh,'bottom'),x,seatY,w,sh,m)}
-    x+=w+f;
+    if(G.seat){const sh=G.sh*sc;const sn=dn('sN');if(sn)fitDraw(ctx,sn,x,seatY,w,sh,m);else part(ctx,band(n,w/sh,'bottom'),x,seatY,w,sh,m)}
   });
   // writing on the leaves
   const tx=txText();
