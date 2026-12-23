@@ -130,7 +130,7 @@ footer{color:var(--gray);text-align:center;font-size:14px;padding:20px}
     <div><b id="sShop"></b> <span class="pill" id="sPlan"></span></div>
     <div class="sp"></div>
     <span class="note" id="sUntil" style="margin:0"></span>
-    <a class="btn lime" id="sSub" target="_blank" rel="noopener">اشترك دلوقتي</a>
+    <span class="pill free" id="sSub">الاشتراك بالكارت وفودافون كاش وفوري.. قريباً</span>
   </div>
   <div class="tabs" id="tabs" role="toolbar" aria-label="الأقسام"></div>
   <div class="bar">
@@ -230,7 +230,6 @@ async function enter(){
   $('sPlan').textContent=paid?'مشترك':'معاينة ببلاش';$('sPlan').className='pill '+(paid?'paid':'free');
   $('sUntil').textContent=paid&&ME.plan_until?'الاشتراك لحد '+fmt(ME.plan_until):'';
   $('sSub').classList.toggle('hide',paid);
-  $('sSub').href=wa('عايز أشترك في مكتبة ليزر عبد المنعم\nالورشة: '+(ME.workshop||'')+'\nالاسم: '+(ME.name||'')+'\nالموبايل: '+(ME.phone||''));
   applyBrand();show('vLib');renderTabs();renderGrid();
 }
 
@@ -261,7 +260,7 @@ async function openDesign(n){
   const acts=$('dActs');
   if(paid){acts.innerHTML='<a class="btn lime" target="_blank" rel="noopener" href="'+wa('محتاج ملف DXF لتصميم رقم '+n+'\nالمقاس: \nالورشة: '+(ME.workshop||''))+'">اطلب ملف DXF بالمقاس</a>'+
       '<p class="note">تحميل الملف بالمقاس من هنا على طول جاي قريب. دلوقتي ابعت المقاس على الواتساب ونبعتلك الملف.</p>';}
-  else acts.innerHTML='<a class="btn lime" target="_blank" rel="noopener" href="'+$('sSub').href+'">اشترك علشان تاخد الصورة نضيفة وملف DXF</a>';
+  else acts.innerHTML='<p class="note">المشتركين بياخدوا الصورة نضيفة باسم ورشتهم وملف DXF بالمقاس. الاشتراك بالدفع الإلكتروني جاي قريب.</p>';
   $('dlg').showModal();
   const im=await sheetImg(r[0]);
   const cx=Math.floor(r[1]/CELL)*CELL,cy=Math.floor(r[2]/CELL)*CELL;
