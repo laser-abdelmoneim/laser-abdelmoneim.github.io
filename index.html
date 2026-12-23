@@ -619,7 +619,7 @@ function wmStamp(){
 if(WMc)return WMc;if(!(LOGO.complete&&LOGO.naturalWidth))return null;
 const W=520,k=W*.62/LOGO.naturalWidth,lw=LOGO.naturalWidth*k,lh=LOGO.naturalHeight*k,H=Math.round(lh+120),c=document.createElement('canvas');c.width=W;c.height=H;
 const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(LOGO,(W-lw)/2,0,lw,lh);
-x.fillStyle='#1b2a3e';x.font='800 72px Cairo, sans-serif';x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.fillText('مصنع عبد المنعم',W/2,lh+62);
+x.fillStyle='#1b2a3e';x.font='800 72px Cairo, sans-serif';x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.fillText('مصنع عبد المنعم',W/2,lh+62,W-16);
 const o=document.createElement('canvas');o.width=W+24;o.height=H+24;const z=o.getContext('2d');
 z.shadowColor='#fff';for(const[b,n]of[[4,8],[10,4]]){z.shadowBlur=b;for(let i=0;i<n;i++)z.drawImage(c,12,12)}z.shadowColor='transparent';z.drawImage(c,12,12);
 if(!document.fonts||document.fonts.status==='loaded')WMc=o;return o;
