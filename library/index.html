@@ -108,12 +108,12 @@ footer{color:var(--gray);text-align:center;font-size:14px;padding:20px}
     </div>
   </div>
   <div class="panel">
-    <div class="sw" role="group" aria-label="دخول أو تسجيل">
-      <button id="tIn" aria-pressed="true">دخول</button><button id="tUp" aria-pressed="false">ورشة جديدة</button>
+    <div class="sw" role="group" aria-label="دخول أو حساب جديد">
+      <button id="tIn" aria-pressed="true">دخول</button><button id="tUp" aria-pressed="false">حساب جديد</button>
     </div>
     <div id="fUp" class="hide">
       <label for="uName">اسمك</label><input class="in" id="uName" autocomplete="name">
-      <label for="uShop">اسم الورشة</label><input class="in" id="uShop" autocomplete="organization">
+      <label for="uShop">اسم الشركة أو المحل</label><input class="in" id="uShop" autocomplete="organization">
     </div>
     <label for="aPhone">رقم الموبايل</label><input class="in" id="aPhone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx">
     <label for="aPass">كلمة السر</label><input class="in" id="aPass" type="password" autocomplete="current-password" dir="ltr">
@@ -183,7 +183,7 @@ function show(v){['vGate','vLib','vAdmin'].forEach(x=>$(x).classList.toggle('hid
 // ---------- auth ----------
 let mode='in';
 function setMode(m){mode=m;$('tIn').setAttribute('aria-pressed',m==='in');$('tUp').setAttribute('aria-pressed',m==='up');
-  $('fUp').classList.toggle('hide',m!=='up');$('aGo').textContent=m==='up'?'سجّل الورشة':'ادخل';
+  $('fUp').classList.toggle('hide',m!=='up');$('aGo').textContent=m==='up'?'اعمل الحساب':'ادخل';
   $('aPass').autocomplete=m==='up'?'new-password':'current-password';$('aMsg').textContent=''}
 $('tIn').onclick=()=>setMode('in');$('tUp').onclick=()=>setMode('up');
 function say(t,ok){const m=$('aMsg');m.textContent=t;m.className='msg '+(ok?'ok':'bad')}
@@ -195,7 +195,7 @@ $('aGo').onclick=async()=>{
   try{
     if(mode==='up'){
       const name=$('uName').value.trim(),workshop=$('uShop').value.trim();
-      if(!name||!workshop){say('اكتب اسمك واسم الورشة');return}
+      if(!name||!workshop){say('اكتب اسمك واسم الشركة أو المحل');return}
       const {data,error}=await sb.auth.signUp({email:mailOf(phone),password:pass,options:{data:{name,workshop,phone}}});
       if(error){say(/registered|exists/i.test(error.message)?'الرقم ده متسجّل قبل كده، ادخل بيه':'حصلت مشكلة: '+error.message);return}
       if(!data.session){say('اتسجّلت، بس الدخول محتاج تفعيل من المصنع. كلّمنا على الواتساب.');return}
