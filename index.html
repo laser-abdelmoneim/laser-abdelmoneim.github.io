@@ -727,7 +727,15 @@ function enterApp(){
 }
 // ---------- workshop link (?w=code): the same builder, clean, under the workshop's own name ----------
 const QS=new URLSearchParams(location.search),WCODE=QS.get('w'),QN=+QS.get('n')||0;
-function openFromLink(){if(QN>=1&&QN<=D.length&&D[QN-1])openDesign(QN)}
+function openFromLink(){if(!(QN>=1&&QN<=D.length&&D[QN-1]))return;openDesign(QN);
+  // sizes sent from «مقاسات الحداد» in the library: lw, lh, lv, ps, pw, th, sh, bx, sz
+  if(!QS.has('lw'))return;const g=k=>{const v=parseFloat(QS.get(k));return isFinite(v)&&v>0?v:0};
+  if(g('lw'))$('lw').value=g('lw');if(g('lh'))$('lh').value=g('lh');
+  const lv=+QS.get('lv');if(lv===1||lv===2)S.leaves=lv;const ps=+QS.get('ps');if(ps>=0&&ps<=2)S.sides=ps;if(g('pw'))$('pw').value=g('pw');
+  $('tr').checked=!!g('th');if(g('th'))$('th').value=g('th');$('seat').checked=!!g('sh');if(g('sh'))$('sh').value=g('sh');
+  const bx=QS.get('bx');if(bx&&[...$('box').options].some(o=>o.value===bx))$('box').value=bx;
+  if(QS.get('sz')==='sheet'||QS.get('sz')==='full')S.size=QS.get('sz');
+  updLeaves();updSides();updSize();refresh()}
 async function brandStart(){
   try{
     if(!window.supabase)await new Promise((ok,bad)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';sc.onload=ok;sc.onerror=bad;document.head.appendChild(sc)});
