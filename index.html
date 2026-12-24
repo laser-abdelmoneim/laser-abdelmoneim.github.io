@@ -380,7 +380,7 @@ function geo(){
   // 'full': the sizes are the finished leaf with its box frame; 'sheet': the sizes are the bare sheet, the box frame goes round it
   cols.forEach(c=>c.uw=sheet?c.w+2*f:c.w);
   const uh=sheet?lh+2*f+(seat?sh+f:0):lh,tuh=sheet?th+2*f:th;
-  // side clearances: 3 cm between two leaves, 1 cm on a leaf's hinge or lock side, 0.5 cm elsewhere
+  // side gaps: 3 cm between two leaves, 1 cm for the hinge (its own width) on a leaf's outer side, 0.5 cm elsewhere
   const gaps=[];for(let i=0;i<=cols.length;i++){const L=cols[i-1],Rr=cols[i];
     gaps.push(L&&Rr&&L.k==='l'&&Rr.k==='l'?3:((L&&L.k==='l')||(Rr&&Rr.k==='l'))?1:g)}
   const W=2*a+gaps.reduce((s,x)=>s+x,0)+cols.reduce((s,c)=>s+c.uw,0);
@@ -411,7 +411,7 @@ function summary(){
   if(G.tr)lines.push('شراعة ارتفاع '+fmt(G.th)+' سم'+(dn('tN')?' (تصميم '+dn('tN')+')':' ('+(TR_STYLES.find(t=>t[0]===S.trStyle)||TR_STYLES[0])[1]+')')+'، '+({one:'قطعة واحدة',mid:'الضلف قطعة والبانوهات لوحدها',each:'كل ضلفة لوحدها'})[S.trSplit]);
   if(G.seat)lines.push('جلسة ارتفاع '+fmt(G.sh)+' سم'+(dn('sN')?' (تصميم '+dn('sN')+')':''));
   if(txText())lines.push('كتابة: '+txText()+' ('+$('txPos').selectedOptions[0].textContent+'، خط '+$('txFont').selectedOptions[0].textContent+'، '+$('txShape').selectedOptions[0].textContent+'، '+$('txLayout').selectedOptions[0].textContent+')');
-  lines.push(box+'، حلق زاوية 4 سم، خلوص 3 سم بين الضلفتين و1 سم ناحية المفصلات');
+  lines.push(box+'، حلق زاوية 4 سم، خلوص 3 سم بين الضلفتين، وعرض المفصلة 1 سم');
   lines.push('المقاس الكلي تقريباً '+fmt(G.W)+' × '+fmt(G.H)+' سم');
   lines.push('العدد: '+G.qty);
   $('sum').textContent=lines.join('\n');
