@@ -452,12 +452,13 @@ $('mBack').onclick=()=>{show('vLib');renderGrid()};
 async function openShop(code){
   const {data,error}=await sb.rpc('shop',{c:code});
   const row=Array.isArray(data)?data[0]:data;
-  if(error||!row){document.body.innerHTML='<main><div class="panel" style="max-width:520px;margin:60px auto;text-align:center"><h2>اللينك ده مش شغّال دلوقتي</h2><p class="lead">كلّم الورشة اللي بعتتلك اللينك.</p></div></main>';return}
+  if(error||!row){normalStart();return} // not an active workshop: the library under the factory's own name
   SHOP=row;SHOP.code=code;applyBrand();document.querySelector('.status').classList.add('hide');show('vLib');renderTabs();renderGrid();
 }
 
 // ---------- start ----------
-fetch(ASSET+'designs.json').then(r=>r.json()).then(async j=>{D=j;const w=new URLSearchParams(location.search).get('w');if(w){openShop(w);return}const {data:{session}}=await sb.auth.getSession();if(session)enter();else show('vGate')})
+async function normalStart(){const {data:{session}}=await sb.auth.getSession();if(session)enter();else show('vGate')}
+fetch(ASSET+'designs.json').then(r=>r.json()).then(async j=>{D=j;const w=new URLSearchParams(location.search).get('w');if(w){openShop(w);return}normalStart()})
   .catch(()=>{$('aMsg').textContent='حصلت مشكلة في التحميل. جرّب تاني.'});
 </script>
 </body>
