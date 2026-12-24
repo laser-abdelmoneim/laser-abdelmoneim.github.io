@@ -42,6 +42,9 @@ label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
 .tier.pro{border-color:var(--lime);background:var(--cream)}
 .tier h3{margin:0 0 4px;font-size:18px}
 .tier ul{margin:0;padding-inline-start:20px;color:var(--ink)}
+.price{display:inline-block;font-size:15px;font-weight:800;border-radius:999px;padding:0 12px;background:var(--navy);color:#fff;margin-inline-start:6px;vertical-align:middle}
+footer a{color:var(--navy);font-weight:700}
+footer p{margin:4px 0}
 .tag{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:0 10px;background:var(--navy);color:#fff;margin-inline-start:6px;vertical-align:middle}
 .sw{display:flex;gap:6px;background:#e3e8ee;border-radius:12px;padding:4px;margin-bottom:6px}
 .sw button{flex:1;border:0;border-radius:9px;min-height:42px;background:transparent;color:var(--navy);font-weight:800}
@@ -81,6 +84,9 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;ove
 th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
 th{background:var(--navy);color:#fff}
 td .btn{min-height:40px;padding:0 12px;font-size:14px}
+.acts2{display:flex;flex-wrap:wrap;gap:6px}
+.btn.bad{background:#fbe3e1;color:var(--bad)}
+.pill.blk{background:#fbe3e1;color:var(--bad)}
 .tw{overflow-x:auto}
 footer{color:var(--gray);text-align:center;font-size:14px;padding:20px}
 </style>
@@ -102,9 +108,14 @@ footer{color:var(--gray);text-align:center;font-size:14px;padding:20px}
     <p class="lead">أبواب وبوابات وشراعات وكتابات إسلامية. دوّر بالرقم أو صوّر أي باب ونطلّعلك أقرب تصميم.</p>
     <div class="tiers">
       <div class="tier"><h3>المعاينة <span class="tag">ببلاش</span></h3>
-        <ul><li>تتفرّج على المكتبة كلها</li><li>بحث بالرقم وبالصورة</li><li>الصور عليها علامة ليزر عبد المنعم</li></ul></div>
-      <div class="tier pro"><h3>الاشتراك الشهري <span class="tag">للورش</span></h3>
-        <ul><li>صور نضيفة من غير أي اسم ولا رقم</li><li>اسم ورشتك إنت على التصميم وانت بتوريه لزبونك</li><li>ملف DXF جاهز للقص بالمقاس</li><li>تعديلات بالذكاء الاصطناعي (قريباً)</li></ul></div>
+        <ul><li>تتفرّج على المكتبة كلها وتدوّر بالرقم</li><li>الصور عليها علامة ليزر عبد المنعم</li></ul></div>
+      <div class="tier pro"><h3>الأساسية <span class="price">300 جنيه / شهر</span></h3>
+        <ul><li>المكتبة كلها بصور نضيفة من غير أي اسم ولا رقم</li><li>اسم ورشتك إنت على التصميم وانت بتوريه لزبونك</li><li>ملف DXF جاهز للقص بالمقاس</li></ul></div>
+      <div class="tier pro"><h3>المتقدمة <span class="price">500 جنيه / شهر</span></h3>
+        <ul><li>كل اللي في الأساسية</li><li>البحث بالصورة: صوّر أي باب ونطلّعلك أقرب تصميم</li></ul></div>
+      <div class="tier pro"><h3>الاحترافية <span class="price">900 جنيه / شهر</span></h3>
+        <ul><li>كل اللي في المتقدمة</li><li>تعديلات على التصميم بالذكاء الاصطناعي (قريباً)</li></ul></div>
+      <p class="note">الأسعار بالجنيه المصري. الدفع بالكارت أو المحفظة الإلكترونية أو فوري، قريباً.</p>
     </div>
   </div>
   <div class="panel">
@@ -136,7 +147,8 @@ footer{color:var(--gray);text-align:center;font-size:14px;padding:20px}
   <div class="bar">
     <input class="in" id="fNum" inputmode="numeric" placeholder="رقم التصميم" aria-label="رقم التصميم">
     <button class="btn" id="fGo">افتح</button>
-    <label class="btn ghost" for="fPhoto" style="margin:0;cursor:pointer">📷 دوّر بصورة</label><input type="file" id="fPhoto" accept="image/*" hidden>
+    <label class="btn ghost" for="fCam" style="margin:0;cursor:pointer">📷 صوّر الباب</label><input type="file" id="fCam" accept="image/*" capture="environment" hidden>
+    <label class="btn ghost" for="fPhoto" style="margin:0;cursor:pointer">🖼️ صورة من الموبايل</label><input type="file" id="fPhoto" accept="image/*" hidden>
   </div>
   <p class="count" id="count" role="status"></p>
   <div class="grid" id="grid"></div>
@@ -150,7 +162,12 @@ footer{color:var(--gray);text-align:center;font-size:14px;padding:20px}
   <div class="tw"><table><thead><tr><th>الورشة</th><th>الاسم</th><th>الموبايل</th><th>الحالة</th><th>لحد</th><th></th></tr></thead><tbody id="adRows"></tbody></table></div>
 </section>
 </main>
-<footer id="foot">ليزر عبد المنعم · مصنع عبد المنعم للأبواب الأوتوماتيك وأعمال الحديد</footer>
+<footer id="foot">
+  <p><b>ليزر عبد المنعم</b> · المصرية للمقاولات العمومية (مصنع عبد المنعم)</p>
+  <p>العنوان: الإسكندرية، الرمل، امتداد شارع 5، التقاطع الثاني، سكينة الجديدة، الدور الأول</p>
+  <p>تليفون وواتساب: <a href="tel:01276908730" dir="ltr">01276908730</a> · <a href="tel:01007800927" dir="ltr">01007800927</a> · الإيميل: <a href="mailto:hamadaabdelmoneim2@gmail.com">hamadaabdelmoneim2@gmail.com</a></p>
+  <p><a href="terms.html">الشروط والأحكام</a> · <a href="refund.html">سياسة الإلغاء والاسترجاع</a> · <a href="https://maps.google.com/?q=31.201963,29.994303" target="_blank" rel="noopener">مكاننا على الخريطة</a></p>
+</footer>
 
 <dialog id="dlg"><div class="dlg">
   <h3><span id="dTitle"></span><span class="sp"></span><button class="x" id="dX" aria-label="قفل">×</button></h3>
@@ -225,6 +242,7 @@ function applyBrand(){
 }
 async function enter(){
   ME=await loadMe();if(!ME){show('vGate');return}
+  if(ME.blocked){await sb.auth.signOut();ME=null;applyBrand();show('vGate');say('الحساب ده موقوف. كلّم المصنع على الواتساب 01276908730');return}
   const paid=isPaid();
   $('sShop').textContent=ME.workshop||ME.name||'';
   $('sPlan').textContent=paid?'مشترك':'معاينة ببلاش';$('sPlan').className='pill '+(paid?'paid':'free');
@@ -282,6 +300,7 @@ function vecOf(img,c){const a=document.createElement('canvas');a.width=a.height=
   const d=y.getImageData(0,0,16,16).data,g=new Float32Array(256);let m=0;for(let i=0;i<256;i++){g[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];m+=g[i]}m/=256;
   let s=0;for(let i=0;i<256;i++){g[i]-=m;s+=g[i]*g[i]}s=Math.sqrt(s)||1;for(let i=0;i<256;i++)g[i]/=s;return g}
 async function photoSearch(file){
+  if(!isPaid()&&!(ME&&ME.is_admin)){$('count').textContent='البحث بالصورة للمشتركين في الباقة المتقدمة (500 جنيه) والاحترافية.';return}
   $('count').textContent='بدوّر على أقرب تصميمات للصورة...';
   try{
     const img=await createImageBitmap(file);const F=await loadFeat();
@@ -300,10 +319,11 @@ async function photoSearch(file){
     $('count').textContent='دي أقرب '+ids.length+' تصميم للصورة. لو مش لاقي، صوّر الباب من قدّام وقرّب على النقشة.';
   }catch(e){$('count').textContent='الصورة ما اتقرتش، جرّب صورة تانية.'}
 }
-$('fPhoto').onchange=e=>{const f=e.target.files[0];if(f)photoSearch(f);e.target.value=''};
+$('fPhoto').onchange=$('fCam').onchange=e=>{const f=e.target.files[0];if(f)photoSearch(f);e.target.value=''};
 
 // ---------- admin ----------
 let ROWS=[];
+function left(u){const days=Math.round((new Date(u)-new Date(todayISO()))/864e5);if(days<30)return days+' يوم';const m=Math.round(days/30.44);return m+' شهر'}
 async function loadAdmin(){
   $('adCount').textContent='بحمّل...';
   const {data,error}=await sb.from('profiles').select('*').order('created_at',{ascending:false});
@@ -312,11 +332,17 @@ async function loadAdmin(){
   $('adCount').textContent=data.length+' ورشة متسجّلة، منهم '+paidN+' مشترك';
   $('adRows').innerHTML=data.map(r=>{const on=r.plan==='paid'&&(!r.plan_until||r.plan_until>=t);const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
     return '<tr><td><b>'+esc(r.workshop)+'</b>'+(r.is_admin?' <span class="tag">المصنع</span>':'')+'</td><td>'+esc(r.name)+'</td><td dir="ltr"><a href="https://wa.me/2'+esc(r.phone)+'" target="_blank" rel="noopener">'+esc(r.phone)+'</a></td>'+
-      '<td><span class="pill '+(on?'paid':'free')+'">'+(on?'مشترك':'ببلاش')+'</span></td><td>'+fmt(r.plan_until)+'</td>'+
-      '<td style="white-space:nowrap"><button class="btn lime" data-a="m" data-id="'+r.id+'">+ شهر</button> '+(on?'<button class="btn ghost" data-a="s" data-id="'+r.id+'">إيقاف</button>':'')+'</td></tr>'}).join('');
+      '<td><span class="pill '+(r.blocked?'blk':on?'paid':'free')+'">'+(r.blocked?'بلوك':on?'مشترك':'ببلاش')+'</span></td><td>'+(on?fmt(r.plan_until)+' <b>('+left(r.plan_until)+')</b>':'')+'</td>'+
+      '<td><div class="acts2"><button class="btn lime" data-a="y" data-id="'+r.id+'">+ يوم</button><button class="btn lime" data-a="w" data-id="'+r.id+'">+ أسبوع</button><button class="btn lime" data-a="m" data-id="'+r.id+'">+ شهر</button>'+(on?'<button class="btn ghost" data-a="d" data-id="'+r.id+'">- شهر</button><button class="btn ghost" data-a="s" data-id="'+r.id+'">إيقاف</button>':'')+(r.is_admin?'':'<button class="btn '+(r.blocked?'lime':'bad')+'" data-a="b" data-id="'+r.id+'">'+(r.blocked?'فك البلوك':'بلوك')+'</button>')+'</div></td></tr>'}).join('');
 }
 $('adRows').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const r=ROWS.find(x=>x.id===b.dataset.id);if(!r)return;b.disabled=true;
-  let upd;if(b.dataset.a==='m'){const t=todayISO();const base=(r.plan==='paid'&&r.plan_until&&r.plan_until>=t)?new Date(r.plan_until):new Date();base.setMonth(base.getMonth()+1);upd={plan:'paid',plan_until:base.toISOString().slice(0,10)}}
+  const t=todayISO(),a=b.dataset.a,active=r.plan==='paid'&&r.plan_until&&r.plan_until>=t;let upd;
+  const plus=(n,unit)=>{const base=active?new Date(r.plan_until):new Date(t);if(unit==='m')base.setMonth(base.getMonth()+n);else base.setDate(base.getDate()+n);return base.toISOString().slice(0,10)};
+  if(a==='m')upd={plan:'paid',plan_until:plus(1,'m')};
+  else if(a==='w')upd={plan:'paid',plan_until:plus(7,'d')};
+  else if(a==='y')upd={plan:'paid',plan_until:plus(1,'d')};
+  else if(a==='d'){const u=plus(-1,'m');upd=u>t?{plan:'paid',plan_until:u}:{plan:'free',plan_until:null}}
+  else if(a==='b')upd={blocked:!r.blocked};
   else upd={plan:'free',plan_until:null};
   const {error}=await sb.from('profiles').update(upd).eq('id',r.id);if(error){$('adCount').textContent='مشكلة: '+error.message;return}loadAdmin()};
 $('hAdmin').onclick=()=>{show('vAdmin');loadAdmin()};
