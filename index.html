@@ -150,6 +150,8 @@ legend{font-weight:800;font-size:17px;color:var(--navy);padding:0 0 0 8px}
       <h2>تصميم رقم <b id="bNum"></b></h2>
       <fieldset><legend>الضلف</legend>
         <div class="seg" id="sLeaves"><button data-v="1">ضلفة واحدة</button><button data-v="2">ضلفتين</button></div>
+        <label style="margin-top:10px">المقاسات اللي هتكتبها</label>
+        <div class="seg" id="sSize" role="group" aria-label="نوع المقاس"><button data-v="full">الباب كامل بالعلب</button><button data-v="sheet">الصاج صافي</button></div>
         <div class="two">
           <div><label for="lw">عرض الضلفة (سم)</label><input class="in" id="lw" type="number" inputmode="decimal" min="20" max="400" value="80"></div>
           <div><label for="lh">ارتفاع الضلفة (سم)</label><input class="in" id="lh" type="number" inputmode="decimal" min="40" max="600" value="200"></div>
@@ -331,7 +333,9 @@ $('fPhoto').addEventListener('change',e=>{const f=e.target.files[0];if(f)photoSe
 let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(!$('vBrowse').classList.contains('hide'))renderGrid();else if(!$('vBuild').classList.contains('hide'))draw()},150)});
 
 // ---------- builder ----------
-const S={n:1,leaves:2,sides:0,trStyle:'band',trSplit:'one'};
+const S={n:1,leaves:2,sides:0,trStyle:'band',trSplit:'one',size:'full'};
+function updSize(){document.querySelectorAll('#sSize button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.size)))}
+document.querySelectorAll('#sSize button').forEach(b=>b.addEventListener('click',()=>{S.size=b.dataset.v;updSize();refresh()}));
 document.querySelectorAll('#sTrSplit button').forEach(b=>b.addEventListener('click',()=>{S.trSplit=b.dataset.v;refresh()}));
 const setHH=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};setHH();addEventListener('resize',()=>{setHH();if(!$('vBuild').classList.contains('hide')){draw();drawTiles()}});
 function seg(id,key){
@@ -340,11 +344,11 @@ function seg(id,key){
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=+b.dataset.v;upd();refresh()});
   return upd;
 }
-const updLeaves=seg('sLeaves','leaves'),updSides=seg('sSides','sides');
+const updLeaves=seg('sLeaves','leaves'),updSides=seg('sSides','sides');updSize();
 function openDesign(n){
   S.n=n;S.trStyle='band';$('bNum').textContent=n;['pN','tN','sN'].forEach(i=>$(i).value='');
   S.leaves=2;   // two leaves by default; a two-leaf drawing is split down the middle, one half per leaf
-  updLeaves();updSides();show('vBuild');refresh();
+  updLeaves();updSides();updSize();show('vBuild');refresh();
   const im=sheet(D[n-1][0]);if(!im.complete)im.onload=()=>draw();
 }
 $('bBack').addEventListener('click',()=>{show('vBrowse');renderGrid()});
@@ -371,9 +375,14 @@ function geo(){
   if(S.sides>=1)cols.push({k:'p',w:pw});
   for(let i=0;i<S.leaves;i++)cols.push({k:'l',w:lw,i});
   if(S.sides===2)cols.push({k:'p',w:pw,r:1});
-  const W=f+cols.reduce((a,c)=>a+c.w+f,0);
-  const H=f+(tr?th+f:0)+lh+f+(seat?sh+f:0);
-  return {f,lw,lh,pw,th,sh,tr,seat,cols,W,H,qty:Math.max(1,Math.round(num('qty',1,999,1)))};
+  // a real door: angle frame (حلق زاوية) all round, every leaf and panel its own box-section frame, a clearance gap between them
+  const a=4,g=0.5,sheet=S.size==='sheet';
+  // 'full': the sizes are the finished leaf with its box frame; 'sheet': the sizes are the bare sheet, the box frame goes round it
+  cols.forEach(c=>c.uw=sheet?c.w+2*f:c.w);
+  const uh=sheet?lh+2*f+(seat?sh+f:0):lh,tuh=sheet?th+2*f:th;
+  const W=2*a+g+cols.reduce((s,c)=>s+c.uw+g,0);
+  const H=2*a+g+(tr?tuh+g:0)+uh+g;
+  return {f,a,g,sheet,uh,tuh,lw,lh,pw,th,sh,tr,seat,cols,W,H,qty:Math.max(1,Math.round(num('qty',1,999,1)))};
 }
 function refresh(){
   $('sideBox').classList.toggle('hide',S.sides===0);
@@ -394,12 +403,12 @@ const fmt=x=>(Math.round(x*10)/10).toString();
 function summary(){
   const G=geo();const box=$('box').selectedOptions[0].textContent;
   const lines=['تصميم رقم '+S.n,
-    (S.leaves===2?'ضلفتين':'ضلفة واحدة')+'، مقاس الضلفة '+fmt(G.lw)+' × '+fmt(G.lh)+' سم'];
+    (S.leaves===2?'ضلفتين':'ضلفة واحدة')+'، '+(G.sheet?'مقاس الصاج صافي ':'مقاس الضلفة كاملة بالعلبة ')+fmt(G.lw)+' × '+fmt(G.lh)+' سم'];
   if(S.sides)lines.push((S.sides===2?'بانوهين':'بانوه واحد')+' عرض '+fmt(G.pw)+' سم'+(dn('pN')?' (تصميم '+dn('pN')+')':''));
   if(G.tr)lines.push('شراعة ارتفاع '+fmt(G.th)+' سم'+(dn('tN')?' (تصميم '+dn('tN')+')':' ('+(TR_STYLES.find(t=>t[0]===S.trStyle)||TR_STYLES[0])[1]+')')+'، '+({one:'قطعة واحدة',mid:'الضلف قطعة والبانوهات لوحدها',each:'كل ضلفة لوحدها'})[S.trSplit]);
   if(G.seat)lines.push('جلسة ارتفاع '+fmt(G.sh)+' سم'+(dn('sN')?' (تصميم '+dn('sN')+')':''));
   if(txText())lines.push('كتابة: '+txText()+' ('+$('txPos').selectedOptions[0].textContent+'، خط '+$('txFont').selectedOptions[0].textContent+'، '+$('txShape').selectedOptions[0].textContent+'، '+$('txLayout').selectedOptions[0].textContent+')');
-  lines.push(box);
+  lines.push(box+'، حلق زاوية، وخلوص بين الضلف');
   lines.push('المقاس الكلي تقريباً '+fmt(G.W)+' × '+fmt(G.H)+' سم');
   lines.push('العدد: '+G.qty);
   $('sum').textContent=lines.join('\n');
@@ -640,35 +649,56 @@ function draw(){
   cv.width=Math.round(cssW*dpr);cv.height=Math.round(cssH*dpr);cv.style.height=cssH+'px';
   const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cssW,cssH);
   const ox=(cssW-dw)/2+18,oy=14;
-  // frame
-  ctx.fillStyle='#262a31';ctx.fillRect(ox,oy,dw,dh);
-  ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1;ctx.strokeRect(ox+.5,oy+.5,dw-1,dh-1);
-  const f=G.f*sc;let y=oy+f;
+  // angle frame (حلق زاوية), then the shadow of the clearance, then each unit with its own box frame
+  const A=G.a*sc,g=G.g*sc,f=G.f*sc;
+  ctx.fillStyle='#3a3f47';ctx.fillRect(ox,oy,dw,dh);
+  ctx.fillStyle='#2b2f36';ctx.fillRect(ox+A*0.35,oy+A*0.35,dw-A*0.7,dh-A*0.7);
+  ctx.fillStyle='#0b0d10';ctx.fillRect(ox+A,oy+A,dw-2*A,dh-2*A);
+  const unit=(x,y,w,h)=>{ctx.fillStyle='#2f343c';ctx.fillRect(x,y,w,h);ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w-1,h-1);
+    ctx.strokeStyle='rgba(0,0,0,.35)';ctx.strokeRect(x+f-.5,y+f-.5,w-2*f+1,h-2*f+1)};
   const n=S.n,two=n>=TWO[0]&&n<=TWO[1];
-  const lh=G.lh*sc;
-  const C=makeCols(G,sc,ox,f);
+  let y=oy+A+g;
+  // the leaves and panels: outer boxes, and inside them the design (with the seat as its own panel at the bottom)
+  const uh=G.uh*sc,sh=G.seat?Math.min(G.sh*sc,uh*0.45):0;
+  const ty=G.tr?y:0,th=G.tr?G.tuh*sc:0;if(G.tr)y+=th+g;
+  const lh=uh-2*f-(sh?sh+f:0);
+  let xx=ox+A+g;
+  const C=G.cols.map(c=>{const w=c.uw*sc;const o={c,k:c.k,ux:xx,uw:w,x:xx+f,w:Math.max(4,w-2*f)};xx+=w+g;
+    if(c.k==='l'){if(two&&S.leaves===2){o.s=src(n,c.i?0.5:0,0,0.5,1);o.m=false}else{o.s=src(n);o.m=c.i===1}}
+    else{const pn=dn('pN');o.pn=pn;o.s=pn?src(pn):band(n,o.w/lh,'mid');o.m=!!c.r}
+    return o});
   if(G.tr){
-    const w=dw-2*f,h=G.th*sc;const tn=dn('tN');
-    transomDraw(ctx,S.trStyle,C,ox+f,y,w,h,f,S.trSplit,tn);
-    y+=h+f;
+    const tx0=ox+A+g,tw=dw-2*A-2*g;unit(tx0,ty,tw,th);const tn=dn('tN');
+    transomDraw(ctx,S.trStyle,C,tx0+f,ty+f,tw-2*f,Math.max(4,th-2*f),f,S.trSplit,tn);
   }
-  const trBox=G.tr?{x:ox+f,y:oy+f,w:dw-2*f,h:G.th*sc}:null;
-  const seatY=y+lh+f;const leafBoxes=[];
+  const trBox=G.tr?{x:ox+A+g+f,y:ty+f,w:dw-2*A-2*g-2*f,h:Math.max(4,th-2*f)}:null;
+  const iy=y+f,seatY=iy+lh+f;const leafBoxes=[];
   C.forEach(o=>{
     const c=o.c,x=o.x,w=o.w,m=o.m;
-    if(o.pn)fitDraw(ctx,o.pn,x,y,w,lh,m,true);else part(ctx,o.s,x,y,w,lh,m);
-    if(c.k==='l')leafBoxes.push({x,y,w,h:lh});
-    if(c.k==='l'&&S.leaves===2){ctx.fillStyle='#9aa3ad';const hx=c.i?x+6:x+w-10;ctx.fillRect(hx,y+lh*0.48,4,lh*0.07)}
-    if(G.seat){const sh=G.sh*sc;const sn=dn('sN');if(sn)fitDraw(ctx,sn,x,seatY,w,sh,m);else part(ctx,band(n,w/sh,'bottom'),x,seatY,w,sh,m)}
+    unit(o.ux,y,o.uw,uh);
+    if(o.pn)fitDraw(ctx,o.pn,x,iy,w,lh,m,true);else part(ctx,o.s,x,iy,w,lh,m);
+    if(c.k==='l')leafBoxes.push({x,y:iy,w,h:lh});
+    if(sh){const sn=dn('sN');if(sn)fitDraw(ctx,sn,x,seatY,w,sh,m);else part(ctx,band(n,w/sh,'bottom'),x,seatY,w,sh,m)}
+  });
+  // hinges on the outer side of each leaf, the handle on the side that opens
+  const leaves=C.filter(o=>o.k==='l');
+  leaves.forEach((o,k)=>{
+    const hingeLeft=leaves.length===2?k===0:true;
+    const hx=hingeLeft?o.ux-g/2:o.ux+o.uw+g/2,hw=Math.max(3,2.2*sc),hh=Math.max(8,11*sc);
+    [0.13,0.5,0.87].forEach(t=>{const hy=y+uh*t-hh/2;
+      const gr=ctx.createLinearGradient(hx-hw/2,0,hx+hw/2,0);gr.addColorStop(0,'#7d8591');gr.addColorStop(.5,'#d3d8de');gr.addColorStop(1,'#7d8591');
+      ctx.fillStyle=gr;ctx.fillRect(hx-hw/2,hy,hw,hh);ctx.fillStyle='#4b525c';ctx.fillRect(hx-hw/2,hy+hh*0.48,hw,Math.max(1,hh*0.04));
+      ctx.fillStyle='#565d67';ctx.fillRect(hx-hw/2-1,hy-1.5,hw+2,1.5);ctx.fillRect(hx-hw/2-1,hy+hh,hw+2,1.5)});
+    const kx=hingeLeft?o.ux+o.uw-f*0.5:o.ux+f*0.5,kw=Math.max(3,1.6*sc),kh=Math.max(10,14*sc),ky=y+uh*0.5-kh/2;
+    ctx.fillStyle='#b9c0c8';ctx.fillRect(kx-kw/2,ky,kw,kh);ctx.fillStyle='#6d747e';ctx.fillRect(kx-kw/2,ky+kh*0.72,kw,kh*0.12);
   });
   // writing: a solid metal cartouche with the letters cut through, placed and sized like a real job
   const tx=txText();
   if(tx)drawWriting(ctx,tx,$('txPos').value,$('txFont').value,trBox,leafBoxes,$('txShape').value,$('txLayout').value);
   // factory mark on every part of the door, so a screenshot still says where it came from (not on a subscribed workshop's link)
   if(!BRAND){
-    const parts=C.map(o=>({x:o.x,y,w:o.w,h:lh}));
+    const parts=C.map(o=>({x:o.x,y:iy,w:o.w,h:lh}));
     if(trBox)parts.push(trBox);
-    if(G.seat){const sh=G.sh*sc;C.forEach(o=>parts.push({x:o.x,y:seatY,w:o.w,h:sh}))}
     parts.forEach(L=>{
       const tall=L.h>L.w*1.2,fs=Math.max(10,tall?Math.min(L.w*0.15,L.h*0.07):Math.min(L.h*0.28,L.w*0.08));
       ctx.save();ctx.beginPath();ctx.rect(L.x,L.y,L.w,L.h);ctx.clip();
@@ -706,7 +736,7 @@ async function brandStart(){
     const ph=normPhone(row.phone||'');WA=ph?'2'+ph:'';
     const a=$('hdrWa');if(WA)a.href='https://wa.me/'+WA;else a.remove();
     if(!WA)$('order').classList.add('hide');
-    BRAND=true;document.body.classList.add('brand');sec=0;enterApp();openFromLink();
+    BRAND=true;S.size='sheet';document.body.classList.add('brand');sec=0;enterApp();openFromLink();
   }catch(_){WA='201276908730';normalStart()} // not an active workshop: the factory's own app, logo and all
 }
 function start(){if(WCODE)brandStart();else normalStart()}
