@@ -434,7 +434,7 @@ $('mSave').onclick=async()=>{const upd={workshop:$('mName').value.trim()||ME.wor
   if(error){$('mMsg').textContent='مشكلة: '+error.message;$('mMsg').className='msg bad';return}
   Object.assign(ME,upd);NEWLOGO=undefined;applyBrand();$('sShop').textContent=ME.workshop||'';$('mMsg').textContent='اتحفظ';$('mMsg').className='msg ok'};
 $('mCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('mLink').value);$('mCopy').textContent='اتنسخ ✓'}catch(_){$('mLink').select()}setTimeout(()=>$('mCopy').textContent='انسخ اللينك',1500)};
-$('hMine').onclick=()=>{show('vMine');fillMine()};
+$('hMine').onclick=async()=>{show('vMine');fillMine();if(!ME.code){const {data}=await sb.from('profiles').select('*').eq('id',ME.id).maybeSingle();if(data){Object.assign(ME,data)}fillMine();if(!ME.code)$('mLink').value='اللينك مش جاهز. اقفل الصفحة وافتحها تاني.'}};
 $('mBack').onclick=()=>{show('vLib');renderGrid()};
 
 // ---------- shop link (?w=code): a workshop's clean library for its customers ----------
