@@ -104,7 +104,7 @@ footer{color:var(--gray);text-align:center;font-size:14px;padding:20px}
   <img id="hLogo" src="../logo.png" alt="ABD ELMONEIM">
   <div><h1 id="hTitle">ليزر عبد المنعم</h1><small id="hSub">مكتبة تصميمات الورش وأصحاب المكن</small></div>
   <div class="sp"></div>
-  <button class="hb hide" id="hMine">ورشتي</button>
+  <button class="hb hide" id="hMine">حسابي</button>
   <button class="hb hide" id="hAdmin">المشتركين</button>
   <button class="hb hide" id="hOut">خروج</button>
 </header>
@@ -166,15 +166,15 @@ footer{color:var(--gray);text-align:center;font-size:14px;padding:20px}
 
 <!-- ===== my workshop ===== -->
 <section id="vMine" class="hide">
-  <div class="bar"><h2 style="margin:0;flex:1">ورشتي</h2><button class="btn ghost" id="mBack">رجوع للمكتبة</button></div>
+  <div class="bar"><h2 style="margin:0;flex:1">حسابي</h2><button class="btn ghost" id="mBack">رجوع للمكتبة</button></div>
   <div class="split">
     <div class="panel">
-      <h3 style="margin:0 0 6px">اللوجو واسم الورشة</h3>
+      <h3 style="margin:0 0 6px">اللوجو والاسم</h3>
       <p class="note" style="margin-top:0">اللوجو ده هيظهر فوق وعلى كل تصميم، في المكتبة وفي اللينك اللي هتبعته لزباينك.</p>
-      <div class="logobox"><img id="mLogo" alt="لوجو الورشة"><span id="mNoLogo">مفيش لوجو لسه</span></div>
+      <div class="logobox"><img id="mLogo" alt="اللوجو"><span id="mNoLogo">مفيش لوجو لسه</span></div>
       <label class="btn ghost" for="mFile" style="cursor:pointer;margin-top:10px">ارفع اللوجو</label><input type="file" id="mFile" accept="image/*" hidden>
       <button class="btn ghost" id="mDel" style="margin-top:10px">شيل اللوجو</button>
-      <label for="mName">اسم الورشة</label><input class="in" id="mName">
+      <label for="mName">الاسم اللي يظهر لزباينك</label><input class="in" id="mName">
       <button class="btn full" id="mSave">احفظ</button>
       <div class="msg" id="mMsg" role="status"></div>
     </div>
@@ -285,7 +285,7 @@ async function loadMe(){
 function applyBrand(){
   const B=brand();
   const h=$('hLogo');if(B){if(B.logo){h.src=B.logo;h.classList.remove('hide');h.classList.add('shop')}else h.classList.add('hide')}else{h.src='../logo.png';h.classList.remove('hide','shop')}
-  $('hTitle').textContent=B?(B.name||'ورشتي'):'ليزر عبد المنعم';
+  $('hTitle').textContent=B?(B.name||'حسابي'):'ليزر عبد المنعم';
   $('hSub').textContent=B?'مكتبة التصميمات':'مكتبة تصميمات الورش وأصحاب المكن';
   $('foot').classList.toggle('hide',!!B);
   document.title=B?(B.name||'مكتبة التصميمات'):'ليزر عبد المنعم | مكتبة تصميمات الورش';
