@@ -541,12 +541,16 @@ $('sbAll').onclick=async()=>{for(const r of SUBS.filter(x=>x.status==='new'))for
 // ---------- DXF files for subscribers (bucket "dxf", one gzip per design: N.dxf.gz) ----------
 async function gz(blob){return new Response(blob.stream().pipeThrough(new CompressionStream('gzip'))).blob()}
 async function gunz(blob){return new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob()}
-async function dxfGet(n,btn,msg){btn.disabled=true;const t=btn.textContent;btn.textContent='بينزل...';
-  try{const {data,error}=await sb.storage.from('dxf').createSignedUrl(n+'.dxf.gz',120);if(error)throw error;
+async function dxfGet(n,btn,msg){btn.disabled=true;const t0=btn.textContent;btn.textContent='بينزل...';
+  let left=null;
+  try{const t=await sb.rpc('dxf_take',{n});if(t.error)throw t.error;const k=t.data||{};
+    if(!k.ok){btn.textContent=t0;msg.textContent=k.why==='limit'?'خلصت الـ 10 تصميمات بتوع النهارده. تقدر تنزّل تاني بكرة، ولو مستعجل اطلبه على الواتساب.':'التنزيل للمشتركين بس. جدّد اشتراكك وتنزّل على طول.';return}
+    left=k.left;
+    const {data,error}=await sb.storage.from('dxf').createSignedUrl(n+'.dxf.gz',120);if(error)throw error;
     const r=await fetch(data.signedUrl);if(!r.ok)throw new Error(r.status);const b=await gunz(await r.blob());
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/dxf'}));a.download=n+'.dxf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-    btn.textContent='اتنزل ✓'}
-  catch(e){btn.textContent=t;msg.textContent='الملف ده لسه ما اترفعش. اطلبه على الواتساب ونبعتهولك.'}
+    btn.textContent='اتنزل ✓';if(left!==null&&left!==undefined)msg.textContent='فاضلك '+left+' تصميم تنزّلهم النهارده.'}
+  catch(e){btn.textContent=t0;msg.textContent='الملف ده لسه ما اترفعش. اطلبه على الواتساب ونبعتهولك.'}
   finally{btn.disabled=false}}
 async function dxfHave(){const have=new Set();for(let off=0;;off+=1000){const {data,error}=await sb.storage.from('dxf').list('',{limit:1000,offset:off});if(error)throw error;data.forEach(o=>have.add(o.name));if(data.length<1000)break}return have}
 $('upDir').onchange=async()=>{const m=$('upMsg');
