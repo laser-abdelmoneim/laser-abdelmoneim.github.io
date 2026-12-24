@@ -259,7 +259,7 @@ $('gEnter').addEventListener('click',()=>{
   if(!name){gateMsg('اكتب اسمك');return}
   if(phone.length!==11||phone[0]!=='0'){gateMsg('اكتب رقم موبايل صحيح (11 رقم يبدأ بـ 0)');return}
   if(BLOCKED.includes(phone)){gateMsg('الدخول موقوف لهذا الرقم. كلم المصنع');return}
-  store.set('aem_who',{name,phone});notify('new');enterApp();
+  store.set('aem_who',{name,phone});notify('new');enterApp();openFromLink();
 });
 
 // ---------- browse ----------
@@ -691,16 +691,16 @@ async function brandStart(){
     const a=$('hdrWa');if(WA)a.href='https://wa.me/'+WA;else a.remove();
     if(!WA)$('order').classList.add('hide');
     sec=0;enterApp();openFromLink();
-  }catch(_){document.body.innerHTML='<main class="wrap"><div class="panel" style="max-width:520px;margin:60px auto;text-align:center"><h2>اللينك ده مش شغّال دلوقتي</h2><p>كلّم الورشة اللي بعتتلك اللينك.</p></div></main>'}
+  }catch(_){WA='201276908730';normalStart()} // not an active workshop: the factory's own app, logo and all
 }
-function start(){
-  if(WCODE){brandStart();return}
+function start(){if(WCODE)brandStart();else normalStart()}
+function normalStart(){
   sec=Math.min(SECTIONS.length-1,Math.max(0,store.get('aem_sec')|0));
   if(allowed()){notify('open');enterApp();openFromLink()}else{show('vGate');if(blocked())gateMsg('الدخول موقوف لهذا الرقم. كلم المصنع')}
 }
 $('count').textContent='جاري تحميل التصميمات…';
 Promise.all([fetch('designs.json').then(r=>r.json()),fetch('blocked.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([j,bl])=>{D=j;BLOCKED=(bl||[]).map(normPhone);start()}).catch(()=>{$('count').textContent='حصلت مشكلة في التحميل. جرّب تاني.';start()});
-show(WCODE?'vBrowse':allowed()?'vBrowse':'vGate');
+show(allowed()||WCODE?'vBrowse':'vGate');
 }
 </script>
 </body>
