@@ -73,6 +73,14 @@ footer p{margin:4px 0}
 .more span{align-self:center;color:var(--gray)}
 dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:92vh}
 dialog::backdrop{background:rgba(10,16,24,.6)}
+.addcard{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:#fff;border:2px dashed #c9d2dc;border-radius:16px;padding:14px 16px;margin:18px 0 6px}
+.addcard div{flex:1;min-width:220px}.addcard b{display:block;font-size:17px;color:var(--navy)}.addcard span{color:#5b6672;font-size:14px}
+#dAdd{border:0;border-radius:18px;padding:0;width:min(520px,94vw);max-height:92vh}#dAdd::backdrop{background:rgba(10,16,24,.6)}
+#dAdd .ad{padding:18px}#dAdd h3{margin:0 0 6px;font-size:20px;display:flex;align-items:center;gap:8px}#dAdd h3 span{flex:1}
+#dAdd .ax{border:0;background:#e3e8ee;color:var(--navy);border-radius:10px;width:40px;height:40px;font-size:20px;font-weight:800}
+#dAdd p{margin:6px 0;color:#4d5864}#dAdd textarea{width:100%;min-height:70px;border:2px solid #d6dbe1;border-radius:12px;padding:10px;font:inherit;box-sizing:border-box}
+#dAdd .drop{display:block;border:2px dashed #9fb0c2;border-radius:14px;padding:16px;text-align:center;cursor:pointer;font-weight:800;color:var(--navy);margin:10px 0}
+#dAdd .files{font-size:14px;color:#4d5864;margin:4px 0 10px}#dAdd .amsg{font-weight:800;margin:10px 0 0}#dAdd .amsg.ok{color:#1d7a3a}#dAdd .amsg.err{color:#b3261e}
 .dlg{padding:18px}
 .dlg h3{margin:0 0 10px;font-size:20px;display:flex;align-items:center;gap:8px}
 .dlg h3 .sp{flex:1}
@@ -183,6 +191,7 @@ select.in{appearance:auto}
   <p class="count" id="count" role="status"></p>
   <div class="grid" id="grid"></div>
   <div class="more" id="pager" role="navigation" aria-label="الصفحات"></div>
+  <div class="addcard"><div><b>مش لاقي التصميم اللي عايزه؟</b><span>ارفع ملفه أو صورته، ونضيفه للكتالوج علشان تلاقيه هنا وتطلبه بمقاسك في أي وقت.</span></div><button class="btn lime" id="addBtn">📤 ضيف تصميم</button></div>
 </section>
 
 <!-- ===== smith sizes ===== -->
@@ -279,6 +288,9 @@ select.in{appearance:auto}
   <div class="bar"><h2 style="margin:0;flex:1">الورش المشتركة</h2><button class="btn ghost" id="adBack">رجوع للمكتبة</button></div>
   <p class="count" id="adCount"></p>
   <div class="tw"><table><thead><tr><th>الورشة</th><th>الاسم</th><th>الموبايل</th><th>الحالة</th><th>لحد</th><th></th></tr></thead><tbody id="adRows"></tbody></table></div>
+  <div class="bar" style="margin-top:26px"><h2 style="margin:0;flex:1">ملفات ضافها الزباين</h2><button class="btn" id="sbAll">نزّل كل الجديد</button></div>
+  <p class="count" id="sbCount"></p>
+  <div class="tw"><table><thead><tr><th>التاريخ</th><th>مين</th><th>ملاحظة</th><th>الملفات</th><th></th></tr></thead><tbody id="sbRows"></tbody></table></div>
 </section>
 </main>
 <footer id="foot">
@@ -288,6 +300,17 @@ select.in{appearance:auto}
   <p><a href="terms.html">الشروط والأحكام</a> · <a href="refund.html">سياسة الإلغاء والاسترجاع</a> · <a href="https://maps.google.com/?q=31.201963,29.994303" target="_blank" rel="noopener">مكاننا على الخريطة</a></p>
 </footer>
 
+<dialog id="dAdd"><div class="ad">
+  <h3><span>ضيف تصميم للكتالوج</span><button class="ax" id="aX" aria-label="قفل">×</button></h3>
+  <p>عندك تصميم مش لاقيه هنا، أو ملف نادر؟ ارفعه، وبعد ما نراجعه ونتأكد إنه سليم هنضيفه للكتالوج. وساعتها تلاقيه هنا في أي وقت، وتطلبه بالمقاس اللي يناسبك.</p>
+  <label class="drop" for="aFile">📤 اختار الملف (DXF أو صورة أو PDF)</label>
+  <input type="file" id="aFile" multiple hidden accept=".dxf,.dwg,.cdr,.ai,.eps,.svg,.pdf,image/*">
+  <div class="files" id="aFiles">لحد 5 ملفات، كل ملف أقل من 20 ميجا</div>
+  <label for="aNote" style="font-weight:800">اكتب ملاحظة لو حابب (اختياري)</label>
+  <textarea id="aNote" placeholder="مثلاً: باب ضلفتين، أو اسم التصميم"></textarea>
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn lime" id="aSend" style="flex:1">ابعت الملف</button></div>
+  <p class="amsg" id="aMsg" role="status"></p>
+</div></dialog>
 <dialog id="pay"><div class="dlg">
   <h3><span>الاشتراك</span><span class="sp"></span><button class="x" id="pX" aria-label="قفل">×</button></h3>
   <p class="note" style="margin-top:0">1) اختار الباقة</p>
@@ -494,7 +517,22 @@ $('adRows').onclick=async e=>{const b=e.target.closest('button');if(!b)return;co
   else if(a==='b')upd={blocked:!r.blocked};
   else upd={plan:'free',plan_until:null};
   const {error}=await sb.from('profiles').update(upd).eq('id',r.id);if(error){$('adCount').textContent='مشكلة: '+error.message;return}loadAdmin()};
-$('hAdmin').onclick=()=>{show('vAdmin');loadAdmin()};
+
+let SUBS=[];const escH=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+async function loadSubs(){$('sbCount').textContent='بحمّل...';
+  const {data,error}=await sb.from('submissions').select('*').order('created_at',{ascending:false});
+  if(error){$('sbCount').textContent='الجزء ده محتاج ملف «رفع الزباين» يتشغّل في Supabase.';$('sbRows').innerHTML='';return}
+  SUBS=data;const nw=data.filter(r=>r.status==='new').length;$('sbCount').textContent=data.length?data.length+' طلب، منهم '+nw+' لسه ما اتراجعش':'لسه محدش رفع ملفات';
+  $('sbRows').innerHTML=data.map(r=>'<tr><td dir="ltr">'+escH((r.created_at||'').slice(0,16).replace('T',' '))+'</td><td>'+escH(r.name)+(r.phone?'<br><a dir="ltr" href="https://wa.me/2'+escH(r.phone)+'" target="_blank" rel="noopener">'+escH(r.phone)+'</a>':'')+(r.source&&r.source!=='app'?'<br><span class="note">'+escH(r.source)+'</span>':'')+'</td><td>'+escH(r.note)+'</td><td>'+
+    (r.files||[]).map((f,k)=>'<button class="btn ghost" data-s="'+r.id+'" data-k="'+k+'" style="min-height:36px;margin:2px">'+escH(f.name)+'</button>').join('')+'</td><td><span class="pill '+(r.status==='new'?'free':'paid')+'">'+(r.status==='new'?'جديد':'اتراجع')+'</span>'+
+    (r.status==='new'?' <button class="btn lime" data-done="'+r.id+'" style="min-height:36px">اتراجع ✓</button>':'')+'</td></tr>').join('')}
+async function subGet(f){const {data,error}=await sb.storage.from('submissions').createSignedUrl(f.path,600,{download:f.name});if(error)throw error;
+  const a=document.createElement('a');a.href=data.signedUrl;a.download=f.name;document.body.appendChild(a);a.click();a.remove()}
+$('sbRows').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.done){b.disabled=true;await sb.from('submissions').update({status:'done'}).eq('id',b.dataset.done);loadSubs();return}
+  const r=SUBS.find(x=>String(x.id)===b.dataset.s);if(r)try{await subGet(r.files[+b.dataset.k])}catch(_){$('sbCount').textContent='الملف مش راضي ينزل، جرّب تاني'}};
+$('sbAll').onclick=async()=>{for(const r of SUBS.filter(x=>x.status==='new'))for(const f of r.files||[]){try{await subGet(f)}catch(_){}await new Promise(ok=>setTimeout(ok,700))}};
+$('hAdmin').onclick=()=>{show('vAdmin');loadAdmin();loadSubs()};
 $('adBack').onclick=()=>{show('vLib');renderGrid()};
 
 let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(!$('vLib').classList.contains('hide'))renderGrid()},150)});
@@ -675,6 +713,34 @@ async function openShop(code){
 async function normalStart(){const {data:{session}}=await sb.auth.getSession();if(session)enter();else show('vGate')}
 fetch(ASSET+'designs.json').then(r=>r.json()).then(async j=>{D=j;const w=new URLSearchParams(location.search).get('w');if(w){openShop(w);return}normalStart()})
   .catch(()=>{$('aMsg').textContent='حصلت مشكلة في التحميل. جرّب تاني.'});
+
+// ---------- add a design to the catalog (uploads go to the factory for review) ----------
+const ADD={sb:null};
+async function addClient(){if(ADD.sb)return ADD.sb;if(typeof sb!=='undefined'&&sb)return ADD.sb=sb;
+  if(!window.supabase)await new Promise((ok,bad)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=bad;document.head.appendChild(s)});
+  return ADD.sb=supabase.createClient('https://frtmcrvcgxthmoktduki.supabase.co','sb_publishable_laSd3KKMKGv70glwGdgehA_JgSG79nK')}
+function addOpen(){$('aFile').value='';$('aNote').value='';$('aFiles').textContent='لحد 5 ملفات، كل ملف أقل من 20 ميجا';$('aMsg').textContent='';$('aMsg').className='amsg';$('aSend').disabled=false;$('dAdd').showModal()}
+$('aX').onclick=()=>$('dAdd').close();
+$('aFile').onchange=()=>{const f=[...$('aFile').files];$('aFiles').textContent=f.length?f.map(x=>x.name+' ('+(x.size/1048576).toFixed(1)+' ميجا)').join('، '):'لحد 5 ملفات، كل ملف أقل من 20 ميجا'};
+$('aSend').onclick=async()=>{
+  const files=[...$('aFile').files],msg=$('aMsg'),say=(t,c)=>{msg.textContent=t;msg.className='amsg '+(c||'')};
+  if(!files.length)return say('اختار الملف الأول','err');
+  if(files.length>5)return say('لحد 5 ملفات في المرة','err');
+  if(files.some(f=>f.size>20*1048576))return say('فيه ملف أكبر من 20 ميجا','err');
+  const who=addWho();$('aSend').disabled=true;say('بيترفع...');
+  try{
+    const c=await addClient(),day=new Date().toISOString().slice(0,10),list=[];
+    for(let i=0;i<files.length;i++){const f=files[i];const ext=((f.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5))||'bin';
+      const path=day+'/'+(String(who.phone||'x').replace(/\D/g,'')||'x')+'_'+Date.now()+'_'+i+'.'+ext;
+      say('بيترفع... '+(i+1)+' من '+files.length);
+      const {error}=await c.storage.from('submissions').upload(path,f,{upsert:false,contentType:f.type||'application/octet-stream'});if(error)throw error;
+      list.push({path,name:f.name,size:f.size})}
+    const {error}=await c.from('submissions').insert({name:who.name||null,phone:who.phone||null,note:$('aNote').value.trim().slice(0,500)||null,files:list,source:addSource()});if(error)throw error;
+    say('وصل ✓ هنراجع الملف ونضيفه للكتالوج، وتلاقيه هنا بالبحث المرة الجاية.','ok');$('aFile').value='';
+  }catch(e){$('aSend').disabled=false;say('حصلت مشكلة في الرفع. جرّب تاني بعد شوية.','err')}
+};
+const addWho=()=>ME?{name:ME.workshop||ME.name,phone:ME.phone}:{},addSource=()=>SHOP?'shop:'+SHOP.code:'lib';
+$('addBtn').onclick=addOpen;
 </script>
 </body>
 </html>
