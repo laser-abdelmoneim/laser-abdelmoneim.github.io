@@ -89,6 +89,8 @@ label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
 .dc{background:var(--cream);border:2px solid var(--lime);border-radius:14px;padding:8px;text-align:center;cursor:pointer;color:var(--ink)}
 .dc:hover{border-color:var(--navy)}
 .dc .th{width:100%;aspect-ratio:1;background-repeat:no-repeat;border-radius:8px}
+.dc{position:relative;overflow:hidden}
+body:not(.brand) .dc::after{content:"مصنع عبد المنعم";position:absolute;inset:auto 0 42% 0;text-align:center;transform:rotate(-24deg);color:rgba(27,42,62,.45);font-weight:800;font-size:17px;text-shadow:0 0 3px #fff;pointer-events:none}
 .dc span{display:inline-block;margin-top:6px;background:var(--navy);color:#fff;border-radius:999px;padding:0 12px;font-weight:800;font-size:15px}
 .more{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:18px 0}
 .more button{min-width:44px;min-height:44px;border:0;border-radius:10px;background:#fff;color:var(--navy);font-weight:800;box-shadow:inset 0 0 0 2px #d6dbe1}
@@ -214,7 +216,7 @@ legend{font-weight:800;font-size:17px;color:var(--navy);padding:0 0 0 8px}
 
 <script>
 {
-let WA='201276908730';
+let WA='201276908730',BRAND=false;
 // blocked customers: phones listed in blocked.json
 let BLOCKED=[];
 const SECTIONS=[
@@ -662,6 +664,20 @@ function draw(){
   // writing: a solid metal cartouche with the letters cut through, placed and sized like a real job
   const tx=txText();
   if(tx)drawWriting(ctx,tx,$('txPos').value,$('txFont').value,trBox,leafBoxes,$('txShape').value,$('txLayout').value);
+  // factory mark on every part of the door, so a screenshot still says where it came from (not on a subscribed workshop's link)
+  if(!BRAND){
+    const parts=C.map(o=>({x:o.x,y,w:o.w,h:lh}));
+    if(trBox)parts.push(trBox);
+    if(G.seat){const sh=G.sh*sc;C.forEach(o=>parts.push({x:o.x,y:seatY,w:o.w,h:sh}))}
+    parts.forEach(L=>{
+      const tall=L.h>L.w*1.2,fs=Math.max(10,tall?Math.min(L.w*0.15,L.h*0.07):Math.min(L.h*0.28,L.w*0.08));
+      ctx.save();ctx.beginPath();ctx.rect(L.x,L.y,L.w,L.h);ctx.clip();
+      ctx.translate(L.x+L.w/2,L.y+L.h/2);if(tall)ctx.rotate(-Math.PI/2.6);ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+      const rows=tall?[['مصنع عبد المنعم',-fs*1.05,fs],['01276908730',fs*1.15,fs*0.8]]:[['مصنع عبد المنعم · 01276908730',0,fs]];
+      rows.forEach(([t,dy,z])=>{ctx.font='800 '+z+'px Cairo, sans-serif';ctx.lineWidth=z*0.22;
+        ctx.strokeStyle='rgba(20,24,30,.55)';ctx.strokeText(t,0,dy);ctx.fillStyle='rgba(240,243,222,.7)';ctx.fillText(t,0,dy)});
+      ctx.restore()});
+  }
   // size marks
   ctx.strokeStyle='#1b2a3e';ctx.fillStyle='#1b2a3e';ctx.lineWidth=1.5;ctx.font='700 14px Cairo, sans-serif';ctx.textAlign='center';
   const by=oy+dh+22;
@@ -690,7 +706,7 @@ async function brandStart(){
     const ph=normPhone(row.phone||'');WA=ph?'2'+ph:'';
     const a=$('hdrWa');if(WA)a.href='https://wa.me/'+WA;else a.remove();
     if(!WA)$('order').classList.add('hide');
-    sec=0;enterApp();openFromLink();
+    BRAND=true;document.body.classList.add('brand');sec=0;enterApp();openFromLink();
   }catch(_){WA='201276908730';normalStart()} // not an active workshop: the factory's own app, logo and all
 }
 function start(){if(WCODE)brandStart();else normalStart()}
