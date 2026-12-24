@@ -544,7 +544,7 @@ async function gunz(blob){return new Response(blob.stream().pipeThrough(new Deco
 async function dxfGet(n,btn,msg){btn.disabled=true;const t0=btn.textContent;btn.textContent='بينزل...';
   let left=null;
   try{const t=await sb.rpc('dxf_take',{n});if(t.error)throw t.error;const k=t.data||{};
-    if(!k.ok){btn.textContent=t0;msg.textContent=k.why==='limit'?'خلصت الـ 10 تصميمات بتوع النهارده. تقدر تنزّل تاني بكرة، ولو مستعجل اطلبه على الواتساب.':'التنزيل للمشتركين بس. جدّد اشتراكك وتنزّل على طول.';return}
+    if(!k.ok){btn.textContent=t0;msg.textContent=k.why==='limit'?'خلصت تصميمات النهارده ('+(k.max||10)+'). تقدر تنزّل تاني بكرة، ولو مستعجل اطلبه على الواتساب.':'التنزيل للمشتركين بس. جدّد اشتراكك وتنزّل على طول.';return}
     left=k.left;
     const {data,error}=await sb.storage.from('dxf').createSignedUrl(n+'.dxf.gz',120);if(error)throw error;
     const r=await fetch(data.signedUrl);if(!r.ok)throw new Error(r.status);const b=await gunz(await r.blob());
