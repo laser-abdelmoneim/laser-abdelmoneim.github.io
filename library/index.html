@@ -101,6 +101,21 @@ header img.shop{background:#fff}
 .pill.blk{background:#fbe3e1;color:var(--bad)}
 .tw{overflow-x:auto}
 footer{color:var(--gray);text-align:center;font-size:14px;padding:20px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+fieldset{border:0;border-top:2px solid var(--line);margin:18px 0 0;padding:4px 0 0}
+legend{font-weight:800;color:var(--navy);font-size:17px;padding-inline-end:8px}
+select.in{appearance:auto}
+.chk{display:flex;gap:8px;align-items:center;margin-top:14px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--navy)}
+.cutbig{background:#fff;border:1px solid var(--line)}
+.cutsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.cutsum div{background:var(--bg);border-radius:12px;padding:8px 10px}
+.cutsum small{display:block;color:var(--gray);font-weight:700;font-size:13px}
+.cutsum b{font-size:17px;direction:ltr;unicode-bidi:isolate}
+#cOut h3{margin:16px 0 8px;font-size:18px}#cOut h3:first-child{margin-top:0}
+#cOut table{font-size:15px}#cOut td.n{font-weight:800;white-space:nowrap;direction:ltr;text-align:right}
+#cOut .tot{background:var(--cream);font-weight:800}
+.warn{background:#fff4d6;color:#6b4a00;border-radius:12px;padding:10px 12px;font-weight:700;margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -108,6 +123,7 @@ footer{color:var(--gray);text-align:center;font-size:14px;padding:20px}
   <img id="hLogo" src="../logo.png" alt="ABD ELMONEIM">
   <div><h1 id="hTitle">ليزر عبد المنعم</h1><small id="hSub">مكتبة تصميمات الورش وأصحاب المكن</small></div>
   <div class="sp"></div>
+  <button class="hb hide" id="hCut">مقاسات الحداد</button>
   <button class="hb hide" id="hMine">حسابي</button>
   <button class="hb hide" id="hAdmin">المشتركين</button>
   <button class="hb hide" id="hOut">خروج</button>
@@ -123,7 +139,7 @@ footer{color:var(--gray);text-align:center;font-size:14px;padding:20px}
       <div class="tier"><h3>المعاينة <span class="tag">ببلاش</span></h3>
         <ul><li>تتفرّج على المكتبة كلها وتدوّر بالرقم</li><li>الصور عليها علامة ليزر عبد المنعم</li></ul></div>
       <div class="tier pro"><h3>الأساسية <span class="price">300 جنيه / شهر</span></h3>
-        <ul><li>المكتبة كلها بصور نضيفة من غير أي اسم ولا رقم</li><li>اسم ورشتك إنت على التصميم وانت بتوريه لزبونك</li><li>ملف DXF جاهز للقص بالمقاس</li></ul></div>
+        <ul><li>المكتبة كلها بصور نضيفة من غير أي اسم ولا رقم</li><li>اسم ورشتك إنت على التصميم وانت بتوريه لزبونك</li><li>ملف DXF جاهز للقص بالمقاس</li><li>مقاسات الحداد: تكتب المقاس ويطلعلك تقطيع الصاج والعلب والحلق</li></ul></div>
       <div class="tier pro"><h3>المتقدمة <span class="price">500 جنيه / شهر</span></h3>
         <ul><li>كل اللي في الأساسية</li><li>البحث بالصورة: صوّر أي باب ونطلّعلك أقرب تصميم</li></ul></div>
       <div class="tier pro"><h3>الاحترافية <span class="price">900 جنيه / شهر</span></h3>
@@ -162,10 +178,71 @@ footer{color:var(--gray);text-align:center;font-size:14px;padding:20px}
     <button class="btn" id="fGo">افتح</button>
     <label class="btn ghost" for="fCam" style="margin:0;cursor:pointer">📷 صوّر الباب</label><input type="file" id="fCam" accept="image/*" capture="environment" hidden>
     <label class="btn ghost" for="fPhoto" style="margin:0;cursor:pointer">🖼️ صورة من الموبايل</label><input type="file" id="fPhoto" accept="image/*" hidden>
+    <button class="btn lime" id="lCut">📐 مقاسات الحداد</button>
   </div>
   <p class="count" id="count" role="status"></p>
   <div class="grid" id="grid"></div>
   <div class="more" id="pager" role="navigation" aria-label="الصفحات"></div>
+</section>
+
+<!-- ===== smith sizes ===== -->
+<section id="vCut" class="hide">
+  <div class="bar"><h2 style="margin:0;flex:1">مقاسات الحداد</h2><button class="btn ghost" id="cBack">رجوع للمكتبة</button></div>
+  <p class="lead">اكتب مقاس الفتحة أو مقاس الصاج، واختار الحلق والعلبة والخلوصات، ويطلعلك تقطيع الصاج والعلب والزاوية كله.</p>
+  <div class="split">
+    <div class="panel" id="cForm">
+      <label style="margin-top:0">معاك مقاس إيه؟</label>
+      <div class="sw" id="cMode" role="group" aria-label="نوع المقاس"><button data-v="open" aria-pressed="true">مقاس الفتحة في الحيطة</button><button data-v="sheet" aria-pressed="false">مقاس الصاج صافي</button></div>
+      <div class="two">
+        <div><label for="cW" id="cWl">عرض الفتحة (سم)</label><input class="in" id="cW" inputmode="decimal" value="180"></div>
+        <div><label for="cH" id="cHl">ارتفاع الفتحة (سم)</label><input class="in" id="cH" inputmode="decimal" value="300"></div>
+      </div>
+      <fieldset><legend>شكل الباب</legend>
+        <label>الضلف</label>
+        <div class="sw" id="cLv" role="group" aria-label="عدد الضلف"><button data-v="1" aria-pressed="false">ضلفة واحدة</button><button data-v="2" aria-pressed="true">ضلفتين</button></div>
+        <label>البانوهات الجانبية</label>
+        <div class="sw" id="cPs" role="group" aria-label="البانوهات"><button data-v="0" aria-pressed="true">مفيش</button><button data-v="1" aria-pressed="false">بانوه واحد</button><button data-v="2" aria-pressed="false">بانوهين</button></div>
+        <div id="cPsB" class="hide"><label for="cPW" id="cPWl">عرض البانوه بالعلبة (سم)</label><input class="in" id="cPW" inputmode="decimal" value="30"></div>
+        <label class="chk"><input type="checkbox" id="cTr" checked> فيه شراعة فوق</label>
+        <div id="cTrB"><label for="cTH" id="cTHl">ارتفاع الشراعة بالعلبة (سم)</label><input class="in" id="cTH" inputmode="decimal" value="60"></div>
+        <label class="chk"><input type="checkbox" id="cSeat"> فيه جلسة تحت</label>
+        <div id="cSeatB" class="hide"><label for="cSH">ارتفاع صاج الجلسة (سم)</label><input class="in" id="cSH" inputmode="decimal" value="25"></div>
+      </fieldset>
+      <fieldset><legend>الحلق والعلبة</legend>
+        <div class="two">
+          <div><label for="cAng">زاوية الحلق</label><select class="in" id="cAng"><option value="3">زاوية 3×3</option><option value="4" selected>زاوية 4×4</option><option value="5">زاوية 5×5</option><option value="6">زاوية 6×6</option></select></div>
+          <div><label for="cBox">علبة الضلف</label><select class="in" id="cBox"><option value="4|8|4×8 (الوش 4)" selected>4×8 الوش 4</option><option value="8|4|4×8 (الوش 8)">4×8 الوش 8</option><option value="4|4|4×4">4×4</option><option value="4|6|4×6 (الوش 4)">4×6 الوش 4</option><option value="6|6|6×6">6×6</option><option value="8|8|8×8">8×8</option></select></div>
+        </div>
+        <label>الحلق</label>
+        <div class="sw" id="cSides" role="group" aria-label="جناب الحلق"><button data-v="3" aria-pressed="true">3 جناب (من غير عتبة)</button><button data-v="4" aria-pressed="false">4 جناب (بعتبة)</button></div>
+        <label>تقفيل العلب</label>
+        <div class="sw" id="cJoin" role="group" aria-label="تقفيل العلب"><button data-v="m" aria-pressed="true">شطف 45</button><button data-v="b" aria-pressed="false">تقفيل عدل</button></div>
+      </fieldset>
+      <fieldset><legend>الخلوصات (سم)</legend>
+        <div class="two">
+          <div><label for="cGm">بين الضلفتين</label><input class="in" id="cGm" inputmode="decimal" value="3"></div>
+          <div><label for="cGh">ناحية المفصلات</label><input class="in" id="cGh" inputmode="decimal" value="1"></div>
+          <div><label for="cGl">ناحية الكالون (ضلفة واحدة)</label><input class="in" id="cGl" inputmode="decimal" value="1"></div>
+          <div><label for="cGt">من فوق</label><input class="in" id="cGt" inputmode="decimal" value="1"></div>
+          <div><label for="cGb">من تحت</label><input class="in" id="cGb" inputmode="decimal" value="1"></div>
+          <div><label for="cGi">تركيب مع الحيطة من كل جنب</label><input class="in" id="cGi" inputmode="decimal" value="0.5"></div>
+        </div>
+      </fieldset>
+      <fieldset><legend>الصاج والعدد</legend>
+        <div class="two">
+          <div><label for="cOv">الصاج داخل تحت العلبة من كل جنب (سم)</label><input class="in" id="cOv" inputmode="decimal" value="0"></div>
+          <div><label for="cT">تخانة الصاج (مم)</label><input class="in" id="cT" inputmode="decimal" value="1.5"></div>
+          <div><label for="cHn">مفصلات لكل ضلفة</label><select class="in" id="cHn"><option>2</option><option selected>3</option><option>4</option></select></div>
+          <div><label for="cQ">عدد الأبواب</label><input class="in" id="cQ" inputmode="numeric" value="1"></div>
+        </div>
+        <label for="cN">رقم التصميم (لو عايز تشوفه أو تطلب DXF)</label><input class="in" id="cN" inputmode="numeric" placeholder="مثلاً 44">
+      </fieldset>
+    </div>
+    <div>
+      <div class="panel"><div class="big cutbig"><canvas id="cCv" width="600" height="600" aria-label="رسمة الباب بالمقاسات"></canvas></div><div id="cSum" class="cutsum"></div></div>
+      <div class="panel" id="cOut" style="margin-top:14px"></div>
+    </div>
+  </div>
 </section>
 
 <!-- ===== my workshop ===== -->
@@ -251,7 +328,7 @@ const isPaid=()=>!!SHOP||(!!ME&&ME.plan==='paid'&&(!ME.plan_until||ME.plan_until
 const brand=()=>SHOP?{name:SHOP.workshop,logo:SHOP.logo,phone:SHOP.phone}:(isPaid()&&ME?{name:ME.workshop,logo:ME.logo,phone:ME.phone}:null);
 
 // ---------- views ----------
-function show(v){['vGate','vLib','vAdmin','vMine'].forEach(x=>$(x).classList.toggle('hide',x!==v));scrollTo(0,0)}
+function show(v){['vGate','vLib','vAdmin','vMine','vCut'].forEach(x=>$(x).classList.toggle('hide',x!==v));scrollTo(0,0)}
 
 // ---------- auth ----------
 let mode='in';
@@ -295,6 +372,7 @@ function applyBrand(){
   document.title=B?(B.name||'مكتبة التصميمات'):'ليزر عبد المنعم | مكتبة تصميمات الورش';
   $('hOut').classList.toggle('hide',!ME||!!SHOP);$('hAdmin').classList.toggle('hide',!(ME&&ME.is_admin)||!!SHOP);
   $('hMine').classList.toggle('hide',!(ME&&!SHOP&&(isPaid()||ME.is_admin)));
+  $('hCut').classList.toggle('hide',!ME||!!SHOP);$('lCut').classList.toggle('hide',!ME||!!SHOP);
   $('vLib').classList.toggle('wm',!B);
 }
 async function enter(){
@@ -447,6 +525,137 @@ $('mSave').onclick=async()=>{const upd={workshop:$('mName').value.trim()||ME.wor
 $('mCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('mLink').value);$('mCopy').textContent='اتنسخ ✓'}catch(_){$('mLink').select()}setTimeout(()=>$('mCopy').textContent='انسخ اللينك',1500)};
 $('hMine').onclick=async()=>{show('vMine');fillMine();if(!ME.code){const {data}=await sb.from('profiles').select('*').eq('id',ME.id).maybeSingle();if(data){Object.assign(ME,data)}fillMine();if(!ME.code)$('mLink').value='اللينك مش جاهز. اقفل الصفحة وافتحها تاني.'}};
 $('mBack').onclick=()=>{show('vLib');renderGrid()};
+
+// ---------- smith sizes (مقاسات الحداد) ----------
+const CUT={mode:'open',lv:2,ps:0,sides:3,join:'m'};
+const CUTIDS=['cW','cH','cPW','cTH','cSH','cAng','cBox','cGm','cGh','cGl','cGt','cGb','cGi','cOv','cT','cHn','cQ'];
+const numv=id=>{const s=String($(id).value).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,]/g,'.');const v=parseFloat(s);return isFinite(v)?v:0};
+const r1=x=>Math.round(x*10)/10;
+const cm=x=>{const v=r1(x);return (Number.isInteger(v)?v:v.toFixed(1))+''};
+function cutSave(){try{const o={...CUT,tr:$('cTr').checked,seat:$('cSeat').checked};CUTIDS.forEach(i=>o[i]=$(i).value);localStorage.setItem('aem_cut',JSON.stringify(o))}catch(_){}}
+function cutLoad(){try{const o=JSON.parse(localStorage.getItem('aem_cut')||'null');if(!o)return;['mode','lv','ps','sides','join'].forEach(k=>{if(o[k]!==undefined)CUT[k]=o[k]});
+  $('cTr').checked=!!o.tr;$('cSeat').checked=!!o.seat;CUTIDS.forEach(i=>{if(o[i]!==undefined)$(i).value=o[i]})}catch(_){}}
+function cutSeg(id,key,num){const el=$(id);const upd=()=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(String(CUT[key])===b.dataset.v)));
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=num?+b.dataset.v:b.dataset.v;if(key==='mode'&&v!==CUT.mode){cutSwap(v)}else CUT[key]=v;upd();cutRun()};return upd}
+const cutSegs=[cutSeg('cMode','mode'),cutSeg('cLv','lv',1),cutSeg('cPs','ps',1),cutSeg('cSides','sides',1),cutSeg('cJoin','join')];
+function cutGeo(){
+  const [f,d,bname]=$('cBox').value.split('|');const F=+f,a=numv('cAng');
+  const n=CUT.lv,ps=CUT.ps,s4=CUT.sides===4,tr=$('cTr').checked,seat=$('cSeat').checked;
+  const gm=numv('cGm'),gh=numv('cGh'),gl=numv('cGl'),gt=numv('cGt'),gb=numv('cGb'),gi=numv('cGi'),ov=numv('cOv');
+  const SS=seat?numv('cSH'):0,cs=seat?SS-2*ov:0;            // seat sheet, and its clear height inside the box
+  const gH=n===2?2*gh+gm:gh+gl,gV=gt+gb;
+  let OW,OH,W0,H0,CW,CH,LW,LZ,PW,PH,TH;
+  if(CUT.mode==='open'){
+    OW=numv('cW');OH=numv('cH');W0=OW-2*gi;H0=OH-gi-(s4?gi:0);CW=W0-2*a;CH=H0-a-(s4?a:0);
+    TH=tr?numv('cTH'):0;PW=ps?numv('cPW'):0;PH=CH-TH;LZ=PH-gV;LW=(CW-ps*PW-gH)/n;
+  }else{
+    LW=numv('cW')+2*F-2*ov;LZ=numv('cH')+2*F-2*ov+(seat?F+cs:0);
+    PW=ps?numv('cPW')+2*F-2*ov:0;TH=tr?numv('cTH')+2*F-2*ov:0;PH=LZ+gV;
+    CW=ps*PW+n*LW+gH;CH=PH+TH;W0=CW+2*a;H0=CH+a+(s4?a:0);OW=W0+2*gi;OH=H0+gi+(s4?gi:0);
+  }
+  const mainH=h=>h-(seat?3*F+cs:2*F)+2*ov;
+  const sh={lw:LW-2*F+2*ov,lh:mainH(LZ),pw:PW-2*F+2*ov,ph:mainH(PH),tw:CW-2*F+2*ov,th:TH-2*F+2*ov,ss:SS};
+  return {F,D:+d,bname,a,n,ps,s4,tr,seat,gm,gh,gl,gt,gb,gi,ov,OW,OH,W0,H0,CW,CH,LW,LZ,PW,PH,TH,sh,q:Math.max(1,Math.round(numv('cQ'))),t:numv('cT'),hn:+$('cHn').value};
+}
+function cutSwap(to){ // keep the same door when switching between opening sizes and sheet sizes
+  const G=cutGeo();CUT.mode=to;
+  if(to==='sheet'){$('cW').value=cm(G.sh.lw);$('cH').value=cm(G.sh.lh);if(G.ps)$('cPW').value=cm(G.sh.pw);if(G.tr)$('cTH').value=cm(G.sh.th)}
+  else{$('cW').value=cm(G.OW);$('cH').value=cm(G.OH);if(G.ps)$('cPW').value=cm(G.PW);if(G.tr)$('cTH').value=cm(G.TH)}
+}
+function cutLabels(){const o=CUT.mode==='open';
+  $('cWl').textContent=o?'عرض الفتحة (سم)':'عرض صاج الضلفة (سم)';$('cHl').textContent=o?'ارتفاع الفتحة (سم)':(($('cSeat').checked?'ارتفاع صاج الضلفة من غير الجلسة':'ارتفاع صاج الضلفة')+' (سم)');
+  $('cPWl').textContent=o?'عرض البانوه بالعلبة (سم)':'عرض صاج البانوه (سم)';$('cTHl').textContent=o?'ارتفاع الشراعة بالعلبة (سم)':'ارتفاع صاج الشراعة (سم)';
+  $('cPsB').classList.toggle('hide',!CUT.ps);$('cTrB').classList.toggle('hide',!$('cTr').checked);$('cSeatB').classList.toggle('hide',!$('cSeat').checked);
+  $('cGl').closest('div').classList.toggle('hide',CUT.lv===2);$('cGm').closest('div').classList.toggle('hide',CUT.lv===1)}
+function bars(lens,stock){ // first-fit decreasing on 6 m bars, 3 mm per cut
+  const L=[...lens].sort((x,y)=>y-x),b=[];for(const l of L){const k=b.findIndex(r=>r>=l+0.3);if(k<0)b.push(stock-l-0.3);else b[k]-=l+0.3}return b.length}
+function cutLists(G){
+  const box=[],ang=[],sht=[],add=(arr,name,len,cnt,w)=>{if(cnt<=0||!(len>0))return;const k=arr.find(r=>r.name===name&&Math.abs(r.len-len)<.05&&(w===undefined||Math.abs(r.w-w)<.05));if(k)k.cnt+=cnt;else arr.push({name,len,cnt,w})};
+  const q=G.q,F=G.F,mit=CUT.join==='m';
+  const unit=(name,w,h,cnt,bar)=>{add(box,name+' (طولي)',h,2*cnt);add(box,name+' (عرضي)',mit?w:w-2*F,2*cnt);if(bar)add(box,name+' (عارضة الجلسة)',w-2*F,cnt)};
+  unit('الضلفة',G.LW,G.LZ,G.n*q,G.seat);if(G.ps)unit('البانوه',G.PW,G.PH,G.ps*q,G.seat);if(G.tr)unit('الشراعة',G.CW,G.TH,q,false);
+  add(ang,'الحلق (طولي)',G.H0,2*q);add(ang,'الحلق (فوق)',G.W0,q);if(G.s4)add(ang,'الحلق (العتبة)',G.W0,q);
+  add(sht,'صاج الضلفة',G.sh.lh,G.n*q,G.sh.lw);if(G.seat)add(sht,'صاج جلسة الضلفة',G.sh.ss,G.n*q,G.sh.lw);
+  if(G.ps){add(sht,'صاج البانوه',G.sh.ph,G.ps*q,G.sh.pw);if(G.seat)add(sht,'صاج جلسة البانوه',G.sh.ss,G.ps*q,G.sh.pw)}
+  if(G.tr)add(sht,'صاج الشراعة',G.sh.th,q,G.sh.tw);
+  return {box,ang,sht};
+}
+function cutDraw(G,paid){
+  const cv=$('cCv'),dpr=Math.min(2,devicePixelRatio||1),css=cv.clientWidth||520;cv.width=css*dpr;
+  const pad=46,sc=Math.min((css-pad-14)/G.W0,(css*1.25-pad-14)/G.H0);const ch=G.H0*sc+pad+14;cv.height=ch*dpr;cv.style.height=ch+'px';
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,css,ch);x.direction='ltr';
+  const ox=pad-6+(css-pad-14-G.W0*sc)/2,oy=10,A=G.a*sc,F=G.F*sc;
+  x.fillStyle='#1b2a3e';x.fillRect(ox,oy,G.W0*sc,G.H0*sc);x.fillStyle='#fff';x.fillRect(ox+A,oy+A,G.CW*sc,G.CH*sc);
+  const lab=(t,cx,cy,sz,col)=>{x.font='800 '+sz+'px Cairo,system-ui';x.fillStyle=col||'#17202c';x.textAlign='center';x.textBaseline='middle';x.fillText(t,cx,cy)};
+  const unit=(ux,uy,w,h,seatOn,txt)=>{x.fillStyle='#5f6873';x.fillRect(ux,uy,w,h);const cs=seatOn?(G.sh.ss-2*G.ov)*sc:0;
+    const mh=h-2*F-(seatOn?F+cs:0);x.fillStyle='#f0f3de';x.fillRect(ux+F,uy+F,w-2*F,mh);if(seatOn)x.fillRect(ux+F,uy+2*F+mh,w-2*F,cs);
+    if(txt&&w>34)lab(txt,ux+w/2,uy+F+mh/2,Math.max(10,Math.min(15,w/6)))};
+  let y=oy+A;const cx0=ox+A;
+  if(G.tr){unit(cx0,y,G.CW*sc,G.TH*sc,false,paid?cm(G.sh.tw)+'×'+cm(G.sh.th):'');y+=G.TH*sc}
+  const cols=[];if(G.ps===2)cols.push('p');for(let i=0;i<G.n;i++)cols.push('l');if(G.ps)cols.push('p');
+  let xx=cx0,k=0;
+  cols.forEach(c=>{
+    if(c==='l'){xx+=(k===0?G.gh:G.gm)*sc;
+      unit(xx,y+G.gt*sc,G.LW*sc,G.LZ*sc,G.seat,paid?cm(G.sh.lw)+'×'+cm(G.sh.lh):'');
+      const hl=k===0,hx=hl?xx-G.gh*sc/2:xx+G.LW*sc+G.gh*sc/2;x.fillStyle='#8a929c';
+      for(let j=0;j<G.hn;j++){const t=(20+j*(G.LZ-40)/(G.hn-1))/G.LZ;x.fillRect(hx-2,y+G.gt*sc+G.LZ*sc*t-7,4,14)}
+      xx+=G.LW*sc;k++;if(k===G.n)xx+=(G.n===2?G.gh:G.gl)*sc}
+    else{unit(xx,y,G.PW*sc,G.PH*sc,G.seat,paid?cm(G.sh.pw)+'×'+cm(G.sh.ph):'');xx+=G.PW*sc}});
+  // dimensions
+  x.strokeStyle='#1b2a3e';x.lineWidth=1;const by=oy+G.H0*sc+16;
+  x.beginPath();x.moveTo(ox,by);x.lineTo(ox+G.W0*sc,by);x.moveTo(ox,by-5);x.lineTo(ox,by+5);x.moveTo(ox+G.W0*sc,by-5);x.lineTo(ox+G.W0*sc,by+5);x.stroke();
+  x.fillStyle='#eef1f4';const wt=cm(G.W0)+' سم';x.font='800 14px Cairo';const tw=x.measureText(wt).width+12;x.fillRect(ox+G.W0*sc/2-tw/2,by-10,tw,20);lab(wt,ox+G.W0*sc/2,by,14);
+  const bx=ox-16;x.beginPath();x.moveTo(bx,oy);x.lineTo(bx,oy+G.H0*sc);x.moveTo(bx-5,oy);x.lineTo(bx+5,oy);x.moveTo(bx-5,oy+G.H0*sc);x.lineTo(bx+5,oy+G.H0*sc);x.stroke();
+  x.save();x.translate(bx,oy+G.H0*sc/2);x.rotate(-Math.PI/2);const ht=cm(G.H0)+' سم';const hw=x.measureText(ht).width+12;x.fillStyle='#eef1f4';x.fillRect(-hw/2,-10,hw,20);lab(ht,0,0,14);x.restore();
+  if(!paid){x.save();x.translate(ox+G.W0*sc/2,oy+G.H0*sc/2);x.rotate(-0.42);lab('ليزر عبد المنعم',0,-12,26,'rgba(27,42,62,.5)');lab('01276908730',0,20,22,'rgba(27,42,62,.5)');x.restore()}
+}
+function cutText(G,L){const o=[];o.push('مقاسات الباب ('+(G.n===2?'ضلفتين':'ضلفة واحدة')+(G.ps?'، '+(G.ps===2?'بانوهين':'بانوه'):'')+(G.tr?'، شراعة':'')+(G.seat?'، جلسة':'')+')'+(G.q>1?' × '+G.q:''));
+  const nN=+digits($('cN').value);if(nN)o.push('تصميم رقم '+nN);
+  o.push('الفتحة: '+cm(G.OW)+' × '+cm(G.OH));o.push('الحلق من بره: '+cm(G.W0)+' × '+cm(G.H0)+' (زاوية '+G.a+'×'+G.a+'، '+(G.s4?'4 جناب':'3 جناب')+')');
+  o.push('الضلفة بالعلبة: '+cm(G.LW)+' × '+cm(G.LZ)+' (علبة '+G.bname+')');
+  o.push('الخلوص: '+(G.n===2?G.gm+' بين الضلفتين، ':'')+G.gh+' ناحية المفصلات'+(G.n===1?'، '+G.gl+' ناحية الكالون':'')+'، '+G.gt+' فوق، '+G.gb+' تحت');
+  o.push('');o.push('الصاج:');L.sht.forEach(r=>o.push('- '+r.name+': '+r.cnt+' × ('+cm(r.w)+' × '+cm(r.len)+')'));
+  o.push('');o.push('العلب '+G.bname+(CUT.join==='m'?' (شطف 45)':' (تقفيل عدل)')+':');L.box.forEach(r=>o.push('- '+r.name+': '+r.cnt+' × '+cm(r.len)));
+  o.push('');o.push('زاوية الحلق '+G.a+'×'+G.a+':');L.ang.forEach(r=>o.push('- '+r.name+': '+r.cnt+' × '+cm(r.len)));
+  o.push('');o.push('المفصلات: '+G.hn*G.n*G.q);return o.join('\n')}
+function cutRun(){
+  if($('vCut').classList.contains('hide'))return;
+  cutLabels();cutSegs.forEach(u=>u());cutSave();
+  const G=cutGeo(),paid=isPaid()||!!(ME&&ME.is_admin),out=$('cOut');
+  const bad=[G.LW<25&&'عرض الضلفة طالع صغير قوي ('+cm(G.LW)+' سم)',G.LZ<50&&'ارتفاع الضلفة طالع صغير قوي ('+cm(G.LZ)+' سم)',G.sh.lh<10&&'صاج الضلفة مش راكب، الجلسة أو العلبة أكبر من الضلفة',G.tr&&G.sh.th<5&&'الشراعة صغيرة على العلبة دي',G.ps&&G.sh.pw<5&&'البانوه أضيق من العلبة'].filter(Boolean);
+  if(!(G.W0>0&&G.H0>0)||bad.length){$('cSum').innerHTML='';const x=$('cCv').getContext('2d');x.clearRect(0,0,$('cCv').width,$('cCv').height);
+    out.innerHTML='<p class="warn">'+(bad.length?bad.join('<br>'):'اكتب المقاسات')+'</p><p class="note">راجع المقاسات أو الخلوصات.</p>';return}
+  cutDraw(G,paid);
+  const box=(t,v)=>'<div><small>'+t+'</small><b>'+v+'</b></div>';
+  $('cSum').innerHTML=box('الفتحة في الحيطة',cm(G.OW)+' × '+cm(G.OH))+box('الحلق من بره',cm(G.W0)+' × '+cm(G.H0))+box('جوه الحلق',cm(G.CW)+' × '+cm(G.CH))+box('الضلفة بالعلبة',cm(G.LW)+' × '+cm(G.LZ));
+  if(!paid){out.innerHTML='<h3>مقاسات التقطيع للمشتركين</h3><p class="note" style="margin-top:0">اشترك وهيطلعلك تقطيع الصاج والعلب والزاوية بالمللي، وعدد العيدان، ووزن الصاج، وتقدر تطلب ملف DXF بالمقاسات دي على طول.</p><button class="btn lime full" id="cSub">اشترك دلوقتي</button>';
+    $('cSub').onclick=()=>$('sSub').click();return}
+  const L=cutLists(G),T=(rows,head)=>'<div class="tw"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+  const area=L.sht.reduce((s,r)=>s+r.cnt*r.w*r.len/1e4,0),kg=area*G.t*7.85;
+  const bm=L.box.reduce((s,r)=>s+r.cnt*r.len,0),am=L.ang.reduce((s,r)=>s+r.cnt*r.len,0);
+  const lens=a=>a.flatMap(r=>Array(r.cnt).fill(r.len)),bb=bars(lens(L.box),600),ab=bars(lens(L.ang),600);
+  const long=Math.max(0,...lens(L.box),...lens(L.ang))>600;
+  const nN=+digits($('cN').value),ok=nN>=1&&nN<=D.length&&D[nN-1];
+  const code=ME&&ME.code&&isPaid()?ME.code:'';
+  const bl='../?'+(code?'w='+encodeURIComponent(code)+'&':'')+'n='+nN+'&lw='+r1(G.sh.lw)+'&lh='+r1(G.sh.lh)+'&lv='+G.n+'&ps='+G.ps+(G.ps?'&pw='+r1(G.sh.pw):'')+(G.tr?'&th='+r1(G.sh.th):'')+(G.seat?'&sh='+r1(G.sh.ss):'')+'&bx='+({4:G.D===4?'4b':'4',6:'6',8:'8'}[G.F]||'4')+'&sz=sheet';
+  const txt=cutText(G,L);
+  out.innerHTML='<h3>الصاج</h3>'+T(L.sht.map(r=>'<tr><td>'+r.name+'</td><td class="n">'+r.cnt+'</td><td class="n">'+cm(r.w)+' × '+cm(r.len)+'</td></tr>').concat(['<tr class="tot"><td>الإجمالي</td><td colspan="2">'+(Math.round(area*100)/100)+' م² · حوالي '+Math.round(kg)+' كيلو صاج '+G.t+' مم</td></tr>']),['القطعة','العدد','العرض × الارتفاع (سم)'])+
+    '<h3>تقطيع العلب '+G.bname+' <span class="tag">'+(CUT.join==='m'?'شطف 45':'تقفيل عدل')+'</span></h3>'+T(L.box.map(r=>'<tr><td>'+r.name+'</td><td class="n">'+r.cnt+'</td><td class="n">'+cm(r.len)+'</td></tr>').concat(['<tr class="tot"><td>الإجمالي</td><td colspan="2">'+r1(bm/100)+' متر · '+bb+' عود 6 متر</td></tr>']),['القطعة','العدد','الطول (سم)'])+
+    '<h3>تقطيع زاوية الحلق '+G.a+'×'+G.a+' <span class="tag">شطف 45 في الأركان</span></h3>'+T(L.ang.map(r=>'<tr><td>'+r.name+'</td><td class="n">'+r.cnt+'</td><td class="n">'+cm(r.len)+'</td></tr>').concat(['<tr class="tot"><td>الإجمالي</td><td colspan="2">'+r1(am/100)+' متر · '+ab+' عود 6 متر</td></tr>']),['القطعة','العدد','الطول (سم)'])+
+    '<h3>المفصلات</h3><p style="margin:0">'+G.hn*G.n*G.q+' مفصلة ('+G.hn+' لكل ضلفة)، الأولى والأخيرة على بعد 20 سم من فوق ومن تحت الضلفة'+(G.hn>2?' والباقي بالتساوي بينهم':'')+'.</p>'+
+    (long?'<p class="warn" style="margin-top:10px">فيه قطعة أطول من 6 متر، هتحتاج لحام وصلة.</p>':'')+
+    '<p class="note">الأطوال من بره لبره. الحساب على إن الحلق واخد مقاس الزاوية من كل جنب، والبانوهات والشراعة ملحومين في الحلق من غير خلوص. خصم 3 مم لكل قطعة في عدد العيدان.</p>'+
+    '<div class="acts" style="margin-top:12px">'+
+      (ok?'<a class="btn" href="'+bl+'">شوف الباب بالتصميم '+nN+' بالمقاسات دي</a><a class="btn lime" target="_blank" rel="noopener" href="'+wa('محتاج ملف DXF بالمقاسات دي\n\n'+txt+'\n\nالورشة: '+(ME.workshop||''))+'">اطلب ملف DXF بالمقاسات دي</a>':'<p class="note" style="margin:0">اكتب رقم التصميم فوق علشان تشوف الباب بيه أو تطلب ملف DXF بالمقاسات دي.</p>')+
+      '<div class="acts2"><button class="btn ghost" id="cCopy">انسخ المقاسات</button><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">ابعتها على الواتساب</a></div></div>';
+  $('cCopy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('cCopy').textContent='اتنسخ ✓'}catch(_){}setTimeout(()=>{const b=$('cCopy');if(b)b.textContent='انسخ المقاسات'},1500)};
+}
+let CUTLOADED=false;
+function openCut(){if(!CUTLOADED){cutLoad();CUTLOADED=true}show('vCut');cutRun()}
+$('cForm').addEventListener('input',cutRun);$('cForm').addEventListener('change',cutRun);
+$('cBack').onclick=()=>{show('vLib');renderGrid()};
+$('hCut').onclick=openCut;$('lCut').onclick=openCut;
+addEventListener('resize',()=>{if(!$('vCut').classList.contains('hide'))cutRun()});
 
 // ---------- shop link (?w=code): a workshop's clean library for its customers ----------
 async function openShop(code){
