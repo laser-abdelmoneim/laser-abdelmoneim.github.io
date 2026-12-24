@@ -99,6 +99,14 @@ label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
 .more button:disabled{opacity:.4}
 .more span{align-self:center;color:var(--gray)}
 .count{color:var(--gray);font-size:14px;margin:0 0 8px}
+.addcard{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:#fff;border:2px dashed #c9d2dc;border-radius:16px;padding:14px 16px;margin:18px 0 6px}
+.addcard div{flex:1;min-width:220px}.addcard b{display:block;font-size:17px;color:var(--navy)}.addcard span{color:#5b6672;font-size:14px}
+#dAdd{border:0;border-radius:18px;padding:0;width:min(520px,94vw);max-height:92vh}#dAdd::backdrop{background:rgba(10,16,24,.6)}
+#dAdd .ad{padding:18px}#dAdd h3{margin:0 0 6px;font-size:20px;display:flex;align-items:center;gap:8px}#dAdd h3 span{flex:1}
+#dAdd .ax{border:0;background:#e3e8ee;color:var(--navy);border-radius:10px;width:40px;height:40px;font-size:20px;font-weight:800}
+#dAdd p{margin:6px 0;color:#4d5864}#dAdd textarea{width:100%;min-height:70px;border:2px solid #d6dbe1;border-radius:12px;padding:10px;font:inherit;box-sizing:border-box}
+#dAdd .drop{display:block;border:2px dashed #9fb0c2;border-radius:14px;padding:16px;text-align:center;cursor:pointer;font-weight:800;color:var(--navy);margin:10px 0}
+#dAdd .files{font-size:14px;color:#4d5864;margin:4px 0 10px}#dAdd .amsg{font-weight:800;margin:10px 0 0}#dAdd .amsg.ok{color:#1d7a3a}#dAdd .amsg.err{color:#b3261e}
 </style>
 
 <section id="vBrowse" class="wrap hide">
@@ -114,7 +122,20 @@ label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
   <div class="more" id="pager" role="navigation" aria-label="الصفحات"></div>
+  <div class="addcard"><div><b>مش لاقي التصميم اللي عايزه؟</b><span>ارفع ملفه أو صورته، ونضيفه للكتالوج علشان تلاقيه هنا وتطلبه بمقاسك في أي وقت.</span></div><button class="btn lime" id="addBtn">📤 ضيف تصميم</button></div>
 </section>
+<dialog id="dAdd"><div class="ad">
+  <h3><span>ضيف تصميم للكتالوج</span><button class="ax" id="aX" aria-label="قفل">×</button></h3>
+  <p>عندك تصميم مش لاقيه هنا، أو ملف نادر؟ ارفعه، وبعد ما نراجعه ونتأكد إنه سليم هنضيفه للكتالوج. وساعتها تلاقيه هنا في أي وقت، وتطلبه بالمقاس اللي يناسبك.</p>
+  <label class="drop" for="aFile">📤 اختار الملف (DXF أو صورة أو PDF)</label>
+  <input type="file" id="aFile" multiple hidden accept=".dxf,.dwg,.cdr,.ai,.eps,.svg,.pdf,image/*">
+  <div class="files" id="aFiles">لحد 5 ملفات، كل ملف أقل من 20 ميجا</div>
+  <label for="aNote" style="font-weight:800">اكتب ملاحظة لو حابب (اختياري)</label>
+  <textarea id="aNote" placeholder="مثلاً: باب ضلفتين، أو اسم التصميم"></textarea>
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn lime" id="aSend" style="flex:1">ابعت الملف</button></div>
+  <p class="amsg" id="aMsg" role="status"></p>
+</div></dialog>
+
 
 <style>
 .bld{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -1283,6 +1304,33 @@ function normalStart(){
 $('count').textContent='جاري تحميل التصميمات…';
 Promise.all([fetch('designs.json').then(r=>r.json()),fetch('blocked.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([j,bl])=>{D=j;BLOCKED=(bl||[]).map(normPhone);start()}).catch(()=>{$('count').textContent='حصلت مشكلة في التحميل. جرّب تاني.';start()});
 show(allowed()||WCODE?'vBrowse':'vGate');
+// ---------- add a design to the catalog (uploads go to the factory for review) ----------
+const ADD={sb:null};
+async function addClient(){if(ADD.sb)return ADD.sb;if(typeof sb!=='undefined'&&sb)return ADD.sb=sb;
+  if(!window.supabase)await new Promise((ok,bad)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=bad;document.head.appendChild(s)});
+  return ADD.sb=supabase.createClient('https://frtmcrvcgxthmoktduki.supabase.co','sb_publishable_laSd3KKMKGv70glwGdgehA_JgSG79nK')}
+function addOpen(){$('aFile').value='';$('aNote').value='';$('aFiles').textContent='لحد 5 ملفات، كل ملف أقل من 20 ميجا';$('aMsg').textContent='';$('aMsg').className='amsg';$('aSend').disabled=false;$('dAdd').showModal()}
+$('aX').onclick=()=>$('dAdd').close();
+$('aFile').onchange=()=>{const f=[...$('aFile').files];$('aFiles').textContent=f.length?f.map(x=>x.name+' ('+(x.size/1048576).toFixed(1)+' ميجا)').join('، '):'لحد 5 ملفات، كل ملف أقل من 20 ميجا'};
+$('aSend').onclick=async()=>{
+  const files=[...$('aFile').files],msg=$('aMsg'),say=(t,c)=>{msg.textContent=t;msg.className='amsg '+(c||'')};
+  if(!files.length)return say('اختار الملف الأول','err');
+  if(files.length>5)return say('لحد 5 ملفات في المرة','err');
+  if(files.some(f=>f.size>20*1048576))return say('فيه ملف أكبر من 20 ميجا','err');
+  const who=addWho();$('aSend').disabled=true;say('بيترفع...');
+  try{
+    const c=await addClient(),day=new Date().toISOString().slice(0,10),list=[];
+    for(let i=0;i<files.length;i++){const f=files[i];const ext=((f.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5))||'bin';
+      const path=day+'/'+(String(who.phone||'x').replace(/\D/g,'')||'x')+'_'+Date.now()+'_'+i+'.'+ext;
+      say('بيترفع... '+(i+1)+' من '+files.length);
+      const {error}=await c.storage.from('submissions').upload(path,f,{upsert:false,contentType:f.type||'application/octet-stream'});if(error)throw error;
+      list.push({path,name:f.name,size:f.size})}
+    const {error}=await c.from('submissions').insert({name:who.name||null,phone:who.phone||null,note:$('aNote').value.trim().slice(0,500)||null,files:list,source:addSource()});if(error)throw error;
+    say('وصل ✓ هنراجع الملف ونضيفه للكتالوج، وتلاقيه هنا بالبحث المرة الجاية.','ok');$('aFile').value='';
+  }catch(e){$('aSend').disabled=false;say('حصلت مشكلة في الرفع. جرّب تاني بعد شوية.','err')}
+};
+const addWho=()=>store.get('aem_who')||{},addSource=()=>BRAND?'w:'+(QS.get('w')||''):'app';
+$('addBtn').onclick=addOpen;
 }
 </script>
 </body>
