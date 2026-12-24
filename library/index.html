@@ -288,6 +288,10 @@ select.in{appearance:auto}
   <div class="bar"><h2 style="margin:0;flex:1">الورش المشتركة</h2><button class="btn ghost" id="adBack">رجوع للمكتبة</button></div>
   <p class="count" id="adCount"></p>
   <div class="tw"><table><thead><tr><th>الورشة</th><th>الاسم</th><th>الموبايل</th><th>الحالة</th><th>لحد</th><th></th></tr></thead><tbody id="adRows"></tbody></table></div>
+  <div class="bar" style="margin-top:26px"><h2 style="margin:0;flex:1">رفع ملفات DXF للمشتركين</h2></div>
+  <p class="note" style="margin-top:0">اختار فولدر «ملفات DXF» من اللاب (D &gt; work &gt; الكتالوج الجديد &gt; ملفات DXF). الملفات بتتضغط وتترفع لوحدها، واللي اترفع قبل كده بيتعدّى. سيب الصفحة مفتوحة لحد ما يخلص.</p>
+  <label class="btn" for="upDir" style="cursor:pointer">📁 اختار فولدر ملفات DXF</label><input type="file" id="upDir" webkitdirectory multiple hidden>
+  <p class="count" id="upMsg"></p>
   <div class="bar" style="margin-top:26px"><h2 style="margin:0;flex:1">ملفات ضافها الزباين</h2><button class="btn" id="sbAll">نزّل كل الجديد</button></div>
   <p class="count" id="sbCount"></p>
   <div class="tw"><table><thead><tr><th>التاريخ</th><th>مين</th><th>ملاحظة</th><th>الملفات</th><th></th></tr></thead><tbody id="sbRows"></tbody></table></div>
@@ -448,8 +452,9 @@ async function openDesign(n){
   const acts=$('dActs');
   const code=SHOP?SHOP.code:(isPaid()&&ME&&ME.code?ME.code:'');const bl='../?'+(code?'w='+encodeURIComponent(code)+'&':'')+'n='+n;
   if(SHOP){const ph=normPhone(SHOP.phone||'');acts.innerHTML='<a class="btn" href="'+bl+'">ظبّط الباب بالمقاس وشوفه</a>'+(ph?'<a class="btn lime" target="_blank" rel="noopener" href="https://wa.me/2'+ph+'?text='+encodeURIComponent('عايز التصميم رقم '+n)+'">عايز التصميم ده، كلّمنا على الواتساب</a>':'')}
-  else if(paid){acts.innerHTML='<a class="btn" href="'+bl+'">ظبّط الباب بالمقاس وشوفه</a>'+'<a class="btn lime" target="_blank" rel="noopener" href="'+wa('محتاج ملف DXF لتصميم رقم '+n+'\nالمقاس: \nالورشة: '+(ME.workshop||''))+'">اطلب ملف DXF بالمقاس</a>'+
-      '<p class="note">تحميل الملف بالمقاس من هنا على طول جاي قريب. دلوقتي ابعت المقاس على الواتساب ونبعتلك الملف.</p>';}
+  else if(paid){acts.innerHTML='<a class="btn" href="'+bl+'">ظبّط الباب بالمقاس وشوفه</a>'+'<a class="btn lime" target="_blank" rel="noopener" href="'+wa('محتاج ملف DXF لتصميم رقم '+n+'\nالمقاس: \nالورشة: '+(ME.workshop||''))+'">اطلب ملف DXF بمقاس معيّن</a>'+
+      '<button class="btn lime" id="dDxf">⬇️ نزّل ملف DXF</button><p class="note" id="dDxfMsg">الملف بينزل بمقاسه الأصلي، وتقدر تكبّره أو تصغّره في برنامج المكنة. ولو عايزه متظبط على مقاس معيّن، اطلبه على الواتساب.</p>';
+    $('dDxf').onclick=()=>dxfGet(n,$('dDxf'),$('dDxfMsg'));}
   else{acts.innerHTML='<a class="btn" href="'+bl+'">ظبّط الباب بالمقاس وشوفه</a><button class="btn lime" id="dSub">اشترك علشان تاخد الصورة نضيفة باسم ورشتك وملف DXF</button>';$('dSub').onclick=()=>{$('dlg').close();$('sSub').click()}}
   $('dlg').showModal();
   const im=await sheetImg(r[0]);
@@ -532,6 +537,29 @@ $('sbRows').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.done){b.disabled=true;await sb.from('submissions').update({status:'done'}).eq('id',b.dataset.done);loadSubs();return}
   const r=SUBS.find(x=>String(x.id)===b.dataset.s);if(r)try{await subGet(r.files[+b.dataset.k])}catch(_){$('sbCount').textContent='الملف مش راضي ينزل، جرّب تاني'}};
 $('sbAll').onclick=async()=>{for(const r of SUBS.filter(x=>x.status==='new'))for(const f of r.files||[]){try{await subGet(f)}catch(_){}await new Promise(ok=>setTimeout(ok,700))}};
+
+// ---------- DXF files for subscribers (bucket "dxf", one gzip per design: N.dxf.gz) ----------
+async function gz(blob){return new Response(blob.stream().pipeThrough(new CompressionStream('gzip'))).blob()}
+async function gunz(blob){return new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob()}
+async function dxfGet(n,btn,msg){btn.disabled=true;const t=btn.textContent;btn.textContent='بينزل...';
+  try{const {data,error}=await sb.storage.from('dxf').createSignedUrl(n+'.dxf.gz',120);if(error)throw error;
+    const r=await fetch(data.signedUrl);if(!r.ok)throw new Error(r.status);const b=await gunz(await r.blob());
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/dxf'}));a.download=n+'.dxf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    btn.textContent='اتنزل ✓'}
+  catch(e){btn.textContent=t;msg.textContent='الملف ده لسه ما اترفعش. اطلبه على الواتساب ونبعتهولك.'}
+  finally{btn.disabled=false}}
+async function dxfHave(){const have=new Set();for(let off=0;;off+=1000){const {data,error}=await sb.storage.from('dxf').list('',{limit:1000,offset:off});if(error)throw error;data.forEach(o=>have.add(o.name));if(data.length<1000)break}return have}
+$('upDir').onchange=async()=>{const m=$('upMsg');
+  const files=[...$('upDir').files].map(f=>({f,n:+((f.name.match(/^(\d+)\.dxf$/i)||[])[1]||0)})).filter(x=>x.n>0&&x.n<=D.length&&D[x.n-1]);
+  if(!files.length){m.textContent='ما لقيتش ملفات بأرقام زي 1.dxf في الفولدر ده';return}
+  m.textContent='بشوف اللي اترفع قبل كده...';let have;try{have=await dxfHave()}catch(e){m.textContent='الجزء ده محتاج ملف «ملفات DXF» يتشغّل في Supabase الأول.';return}
+  const todo=files.filter(x=>!have.has(x.n+'.dxf.gz'));let done=0,bad=[],bytes=0;const all=todo.length;
+  const show=()=>m.textContent='اترفع '+done+' من '+all+' (اتعدّى '+(files.length-all)+' مرفوعين قبل كده)'+(bad.length?' — ما اترفعش: '+bad.length:'')+' · '+(bytes/1048576).toFixed(0)+' ميجا';
+  show();
+  const work=async()=>{while(todo.length){const x=todo.shift();try{const z=await gz(x.f);bytes+=z.size;const {error}=await sb.storage.from('dxf').upload(x.n+'.dxf.gz',z,{upsert:true,contentType:'application/gzip'});if(error)throw error}catch(e){bad.push(x.n)}done++;show()}};
+  await Promise.all([work(),work(),work()]);
+  m.textContent='خلص ✓ اترفع '+(done-bad.length)+' ملف ('+(bytes/1048576).toFixed(0)+' ميجا)'+(bad.length?'، وما اترفعش '+bad.length+': '+bad.slice(0,30).join('، ')+' — اختار الفولدر تاني علشان يكمّلهم':'');
+  $('upDir').value=''};
 $('hAdmin').onclick=()=>{show('vAdmin');loadAdmin();loadSubs()};
 $('adBack').onclick=()=>{show('vLib');renderGrid()};
 
