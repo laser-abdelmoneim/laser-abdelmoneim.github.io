@@ -556,7 +556,7 @@ async function dxfHave(){const have=new Set();for(let off=0;;off+=1000){const {d
 $('upDir').onchange=async()=>{const m=$('upMsg');
   const files=[...$('upDir').files].map(f=>({f,n:+((f.name.match(/^(\d+)\.dxf$/i)||[])[1]||0)})).filter(x=>x.n>0&&x.n<=D.length&&D[x.n-1]);
   if(!files.length){m.textContent='ما لقيتش ملفات بأرقام زي 1.dxf في الفولدر ده';return}
-  m.textContent='بشوف اللي اترفع قبل كده...';let have;try{have=await dxfHave()}catch(e){m.textContent='الجزء ده محتاج ملف «ملفات DXF» يتشغّل في Supabase الأول.';return}
+  m.textContent='بشوف اللي اترفع قبل كده...';let have;try{have=await dxfHave()}catch(e){m.textContent='مش قادر أشوف مكان الملفات في Supabase. الغلط: '+((e&&(e.message||e.error||e.statusCode))||e);return}
   const todo=files.filter(x=>!have.has(x.n+'.dxf.gz'));let done=0,bad=[],bytes=0;const all=todo.length;
   const show=()=>m.textContent='اترفع '+done+' من '+all+' (اتعدّى '+(files.length-all)+' مرفوعين قبل كده)'+(bad.length?' — ما اترفعش: '+bad.length:'')+' · '+(bytes/1048576).toFixed(0)+' ميجا';
   show();
