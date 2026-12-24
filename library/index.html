@@ -85,6 +85,12 @@ th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical
 th{background:var(--navy);color:#fff}
 td .btn{min-height:40px;padding:0 12px;font-size:14px}
 .acts2{display:flex;flex-wrap:wrap;gap:6px}
+.logobox{display:grid;place-items:center;height:140px;border:2px dashed var(--line);border-radius:14px;background:#fff}
+.logobox img{max-height:120px;max-width:90%;display:none}
+.logobox.has img{display:block}.logobox.has span{display:none}
+header img.shop{background:#fff}
+.brand img{height:34px;display:block}
+.brand.logo{background:#fff;padding:4px 6px}
 .btn.bad{background:#fbe3e1;color:var(--bad)}
 .pill.blk{background:#fbe3e1;color:var(--bad)}
 .tw{overflow-x:auto}
@@ -96,6 +102,7 @@ footer{color:var(--gray);text-align:center;font-size:14px;padding:20px}
   <img id="hLogo" src="../logo.png" alt="ABD ELMONEIM">
   <div><h1 id="hTitle">ليزر عبد المنعم</h1><small id="hSub">مكتبة تصميمات الورش وأصحاب المكن</small></div>
   <div class="sp"></div>
+  <button class="hb hide" id="hMine">ورشتي</button>
   <button class="hb hide" id="hAdmin">المشتركين</button>
   <button class="hb hide" id="hOut">خروج</button>
 </header>
@@ -155,6 +162,30 @@ footer{color:var(--gray);text-align:center;font-size:14px;padding:20px}
   <div class="more"><button class="btn ghost" id="more">اعرض أكتر</button></div>
 </section>
 
+<!-- ===== my workshop ===== -->
+<section id="vMine" class="hide">
+  <div class="bar"><h2 style="margin:0;flex:1">ورشتي</h2><button class="btn ghost" id="mBack">رجوع للمكتبة</button></div>
+  <div class="split">
+    <div class="panel">
+      <h3 style="margin:0 0 6px">اللوجو واسم الورشة</h3>
+      <p class="note" style="margin-top:0">اللوجو ده هيظهر فوق وعلى كل تصميم، في المكتبة وفي اللينك اللي هتبعته لزباينك.</p>
+      <div class="logobox"><img id="mLogo" alt="لوجو الورشة"><span id="mNoLogo">مفيش لوجو لسه</span></div>
+      <label class="btn ghost" for="mFile" style="cursor:pointer;margin-top:10px">ارفع اللوجو</label><input type="file" id="mFile" accept="image/*" hidden>
+      <button class="btn ghost" id="mDel" style="margin-top:10px">شيل اللوجو</button>
+      <label for="mName">اسم الورشة</label><input class="in" id="mName">
+      <button class="btn full" id="mSave">احفظ</button>
+      <div class="msg" id="mMsg" role="status"></div>
+    </div>
+    <div class="panel">
+      <h3 style="margin:0 0 6px">لينك لزباينك</h3>
+      <p class="note" style="margin-top:0">ابعت اللينك ده لزبونك. هيفتح المكتبة كلها باسم ولوجو ورشتك بس، ولما يختار تصميم يكلّمك إنت على الواتساب.</p>
+      <input class="in" id="mLink" readonly dir="ltr">
+      <div class="acts2" style="margin-top:10px"><button class="btn lime" id="mCopy">انسخ اللينك</button><a class="btn" id="mWa" target="_blank" rel="noopener">ابعته على الواتساب</a><a class="btn ghost" id="mOpen" target="_blank" rel="noopener">افتحه وشوفه</a></div>
+      <p class="note" id="mOff"></p>
+    </div>
+  </div>
+</section>
+
 <!-- ===== admin ===== -->
 <section id="vAdmin" class="hide">
   <div class="bar"><h2 style="margin:0;flex:1">الورش المشتركة</h2><button class="btn ghost" id="adBack">رجوع للمكتبة</button></div>
@@ -192,10 +223,12 @@ const todayISO=()=>new Date().toISOString().slice(0,10);
 const fmt=d=>d?d.split('-').reverse().join('/'):'';
 
 let D=[],ME=null,sec=0,shown=PER,list=[];
-const isPaid=()=>!!ME&&ME.plan==='paid'&&(!ME.plan_until||ME.plan_until>=todayISO());
+let SHOP=null;
+const isPaid=()=>!!SHOP||(!!ME&&ME.plan==='paid'&&(!ME.plan_until||ME.plan_until>=todayISO()));
+const brand=()=>SHOP?{name:SHOP.workshop,logo:SHOP.logo,phone:SHOP.phone}:(isPaid()&&ME?{name:ME.workshop,logo:ME.logo,phone:ME.phone}:null);
 
 // ---------- views ----------
-function show(v){['vGate','vLib','vAdmin'].forEach(x=>$(x).classList.toggle('hide',x!==v));scrollTo(0,0)}
+function show(v){['vGate','vLib','vAdmin','vMine'].forEach(x=>$(x).classList.toggle('hide',x!==v));scrollTo(0,0)}
 
 // ---------- auth ----------
 let mode='in';
@@ -231,14 +264,15 @@ async function loadMe(){
   const m=user.user_metadata||{};return {id:user.id,name:m.name,workshop:m.workshop,phone:m.phone,plan:'free'};
 }
 function applyBrand(){
-  const paid=isPaid();
-  $('hLogo').classList.toggle('hide',paid);
-  $('hTitle').textContent=paid?(ME.workshop||'ورشتي'):'ليزر عبد المنعم';
-  $('hSub').textContent=paid?'مكتبة التصميمات':'مكتبة تصميمات الورش وأصحاب المكن';
-  $('foot').classList.toggle('hide',paid);
-  document.title=paid?(ME.workshop||'مكتبة التصميمات'):'ليزر عبد المنعم | مكتبة تصميمات الورش';
-  $('hOut').classList.toggle('hide',!ME);$('hAdmin').classList.toggle('hide',!(ME&&ME.is_admin));
-  $('vLib').classList.toggle('wm',!paid);
+  const B=brand();
+  const h=$('hLogo');if(B){if(B.logo){h.src=B.logo;h.classList.remove('hide');h.classList.add('shop')}else h.classList.add('hide')}else{h.src='../logo.png';h.classList.remove('hide','shop')}
+  $('hTitle').textContent=B?(B.name||'ورشتي'):'ليزر عبد المنعم';
+  $('hSub').textContent=B?'مكتبة التصميمات':'مكتبة تصميمات الورش وأصحاب المكن';
+  $('foot').classList.toggle('hide',!!B);
+  document.title=B?(B.name||'مكتبة التصميمات'):'ليزر عبد المنعم | مكتبة تصميمات الورش';
+  $('hOut').classList.toggle('hide',!ME||!!SHOP);$('hAdmin').classList.toggle('hide',!(ME&&ME.is_admin)||!!SHOP);
+  $('hMine').classList.toggle('hide',!(ME&&!SHOP&&(isPaid()||ME.is_admin)));
+  $('vLib').classList.toggle('wm',!B);
 }
 async function enter(){
   ME=await loadMe();if(!ME){show('vGate');return}
@@ -273,10 +307,12 @@ function sheetImg(s){return new Promise(res=>{if(sheets[s]&&sheets[s].complete)r
 async function openDesign(n){
   const r=D[n-1];if(!r)return;const paid=isPaid();
   $('dTitle').textContent='تصميم '+n;$('dWm').classList.toggle('hide',paid);
-  $('dBrand').classList.toggle('hide',!paid);$('dBrand').textContent=paid?(ME.workshop||''):'';
+  const B=brand(),db=$('dBrand');db.classList.toggle('hide',!B);db.classList.toggle('logo',!!(B&&B.logo));
+  db.innerHTML='';if(B){if(B.logo){const im=new Image();im.src=B.logo;im.alt=B.name||'';db.appendChild(im)}else db.textContent=B.name||''}
   const cv=$('dCv'),x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);
   const acts=$('dActs');
-  if(paid){acts.innerHTML='<a class="btn lime" target="_blank" rel="noopener" href="'+wa('محتاج ملف DXF لتصميم رقم '+n+'\nالمقاس: \nالورشة: '+(ME.workshop||''))+'">اطلب ملف DXF بالمقاس</a>'+
+  if(SHOP){const ph=normPhone(SHOP.phone||'');acts.innerHTML=ph?'<a class="btn lime" target="_blank" rel="noopener" href="https://wa.me/2'+ph+'?text='+encodeURIComponent('عايز التصميم رقم '+n)+'">عايز التصميم ده، كلّمنا على الواتساب</a>':''}
+  else if(paid){acts.innerHTML='<a class="btn lime" target="_blank" rel="noopener" href="'+wa('محتاج ملف DXF لتصميم رقم '+n+'\nالمقاس: \nالورشة: '+(ME.workshop||''))+'">اطلب ملف DXF بالمقاس</a>'+
       '<p class="note">تحميل الملف بالمقاس من هنا على طول جاي قريب. دلوقتي ابعت المقاس على الواتساب ونبعتلك الملف.</p>';}
   else acts.innerHTML='<p class="note">المشتركين بياخدوا الصورة نضيفة باسم ورشتهم وملف DXF بالمقاس. الاشتراك بالدفع الإلكتروني جاي قريب.</p>';
   $('dlg').showModal();
@@ -350,8 +386,39 @@ $('adBack').onclick=()=>{show('vLib');renderGrid()};
 
 let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(!$('vLib').classList.contains('hide'))renderGrid()},150)});
 
+// ---------- my workshop ----------
+let NEWLOGO;
+function shareLink(){return location.origin+location.pathname+'?w='+(ME.code||'')}
+function fillMine(){
+  NEWLOGO=undefined;$('mName').value=ME.workshop||'';$('mMsg').textContent='';
+  const box=$('mLogo').parentElement;if(ME.logo){$('mLogo').src=ME.logo;box.classList.add('has')}else box.classList.remove('has');
+  const L=ME.code?shareLink():'';$('mLink').value=L||'اللينك بيتجهّز...';
+  $('mWa').href='https://wa.me/?text='+encodeURIComponent('اتفرّج على تصميماتنا واختار اللي يعجبك:\n'+L);$('mOpen').href=L||'#';
+  $('mOff').textContent=isPaid()?'':'اللينك بيشتغل للمشتركين بس. لو الاشتراك وقف، اللينك بيقف معاه.';
+}
+async function logoData(file){const im=await createImageBitmap(file);const k=Math.min(1,300/Math.max(im.width,im.height));
+  const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  let d=c.toDataURL('image/png');if(d.length>120000)d=c.toDataURL('image/jpeg',.85);return d}
+$('mFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{NEWLOGO=await logoData(f);$('mLogo').src=NEWLOGO;$('mLogo').parentElement.classList.add('has');$('mMsg').textContent='دوس «احفظ» علشان اللوجو يتسجّل';$('mMsg').className='msg ok'}catch(_){$('mMsg').textContent='الصورة ما اتقرتش، جرّب صورة تانية';$('mMsg').className='msg bad'}};
+$('mDel').onclick=()=>{NEWLOGO=null;$('mLogo').parentElement.classList.remove('has');$('mMsg').textContent='دوس «احفظ» علشان اللوجو يتشال';$('mMsg').className='msg ok'};
+$('mSave').onclick=async()=>{const upd={workshop:$('mName').value.trim()||ME.workshop};if(NEWLOGO!==undefined)upd.logo=NEWLOGO;
+  $('mSave').disabled=true;const {error}=await sb.from('profiles').update(upd).eq('id',ME.id);$('mSave').disabled=false;
+  if(error){$('mMsg').textContent='مشكلة: '+error.message;$('mMsg').className='msg bad';return}
+  Object.assign(ME,upd);NEWLOGO=undefined;applyBrand();$('sShop').textContent=ME.workshop||'';$('mMsg').textContent='اتحفظ';$('mMsg').className='msg ok'};
+$('mCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('mLink').value);$('mCopy').textContent='اتنسخ ✓'}catch(_){$('mLink').select()}setTimeout(()=>$('mCopy').textContent='انسخ اللينك',1500)};
+$('hMine').onclick=()=>{show('vMine');fillMine()};
+$('mBack').onclick=()=>{show('vLib');renderGrid()};
+
+// ---------- shop link (?w=code): a workshop's clean library for its customers ----------
+async function openShop(code){
+  const {data,error}=await sb.rpc('shop',{c:code});
+  const row=Array.isArray(data)?data[0]:data;
+  if(error||!row){document.body.innerHTML='<main><div class="panel" style="max-width:520px;margin:60px auto;text-align:center"><h2>اللينك ده مش شغّال دلوقتي</h2><p class="lead">كلّم الورشة اللي بعتتلك اللينك.</p></div></main>';return}
+  SHOP=row;applyBrand();document.querySelector('.status').classList.add('hide');show('vLib');renderTabs();renderGrid();
+}
+
 // ---------- start ----------
-fetch(ASSET+'designs.json').then(r=>r.json()).then(async j=>{D=j;const {data:{session}}=await sb.auth.getSession();if(session)enter();else show('vGate')})
+fetch(ASSET+'designs.json').then(r=>r.json()).then(async j=>{D=j;const w=new URLSearchParams(location.search).get('w');if(w){openShop(w);return}const {data:{session}}=await sb.auth.getSession();if(session)enter();else show('vGate')})
   .catch(()=>{$('aMsg').textContent='حصلت مشكلة في التحميل. جرّب تاني.'});
 </script>
 </body>
