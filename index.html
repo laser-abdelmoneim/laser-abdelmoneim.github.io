@@ -380,9 +380,12 @@ function geo(){
   // 'full': the sizes are the finished leaf with its box frame; 'sheet': the sizes are the bare sheet, the box frame goes round it
   cols.forEach(c=>c.uw=sheet?c.w+2*f:c.w);
   const uh=sheet?lh+2*f+(seat?sh+f:0):lh,tuh=sheet?th+2*f:th;
-  const W=2*a+g+cols.reduce((s,c)=>s+c.uw+g,0);
+  // side clearances: 3 cm between two leaves, 1 cm on a leaf's hinge or lock side, 0.5 cm elsewhere
+  const gaps=[];for(let i=0;i<=cols.length;i++){const L=cols[i-1],Rr=cols[i];
+    gaps.push(L&&Rr&&L.k==='l'&&Rr.k==='l'?3:((L&&L.k==='l')||(Rr&&Rr.k==='l'))?1:g)}
+  const W=2*a+gaps.reduce((s,x)=>s+x,0)+cols.reduce((s,c)=>s+c.uw,0);
   const H=2*a+g+(tr?tuh+g:0)+uh+g;
-  return {f,a,g,sheet,uh,tuh,lw,lh,pw,th,sh,tr,seat,cols,W,H,qty:Math.max(1,Math.round(num('qty',1,999,1)))};
+  return {f,a,g,gaps,sheet,uh,tuh,lw,lh,pw,th,sh,tr,seat,cols,W,H,qty:Math.max(1,Math.round(num('qty',1,999,1)))};
 }
 function refresh(){
   $('sideBox').classList.toggle('hide',S.sides===0);
@@ -408,7 +411,7 @@ function summary(){
   if(G.tr)lines.push('شراعة ارتفاع '+fmt(G.th)+' سم'+(dn('tN')?' (تصميم '+dn('tN')+')':' ('+(TR_STYLES.find(t=>t[0]===S.trStyle)||TR_STYLES[0])[1]+')')+'، '+({one:'قطعة واحدة',mid:'الضلف قطعة والبانوهات لوحدها',each:'كل ضلفة لوحدها'})[S.trSplit]);
   if(G.seat)lines.push('جلسة ارتفاع '+fmt(G.sh)+' سم'+(dn('sN')?' (تصميم '+dn('sN')+')':''));
   if(txText())lines.push('كتابة: '+txText()+' ('+$('txPos').selectedOptions[0].textContent+'، خط '+$('txFont').selectedOptions[0].textContent+'، '+$('txShape').selectedOptions[0].textContent+'، '+$('txLayout').selectedOptions[0].textContent+')');
-  lines.push(box+'، حلق زاوية، وخلوص بين الضلف');
+  lines.push(box+'، حلق زاوية 4 سم، خلوص 3 سم بين الضلفتين و1 سم ناحية المفصلات');
   lines.push('المقاس الكلي تقريباً '+fmt(G.W)+' × '+fmt(G.H)+' سم');
   lines.push('العدد: '+G.qty);
   $('sum').textContent=lines.join('\n');
@@ -662,8 +665,8 @@ function draw(){
   const uh=G.uh*sc,sh=G.seat?Math.min(G.sh*sc,uh*0.45):0;
   const ty=G.tr?y:0,th=G.tr?G.tuh*sc:0;if(G.tr)y+=th+g;
   const lh=uh-2*f-(sh?sh+f:0);
-  let xx=ox+A+g;
-  const C=G.cols.map(c=>{const w=c.uw*sc;const o={c,k:c.k,ux:xx,uw:w,x:xx+f,w:Math.max(4,w-2*f)};xx+=w+g;
+  let xx=ox+A+G.gaps[0]*sc;
+  const C=G.cols.map((c,i)=>{const w=c.uw*sc;const o={c,k:c.k,ux:xx,uw:w,x:xx+f,w:Math.max(4,w-2*f),gl:G.gaps[i]*sc,gr:G.gaps[i+1]*sc};xx+=w+o.gr;
     if(c.k==='l'){if(two&&S.leaves===2){o.s=src(n,c.i?0.5:0,0,0.5,1);o.m=false}else{o.s=src(n);o.m=c.i===1}}
     else{const pn=dn('pN');o.pn=pn;o.s=pn?src(pn):band(n,o.w/lh,'mid');o.m=!!c.r}
     return o});
@@ -684,7 +687,7 @@ function draw(){
   const leaves=C.filter(o=>o.k==='l');
   leaves.forEach((o,k)=>{
     const hingeLeft=leaves.length===2?k===0:true;
-    const hx=hingeLeft?o.ux-g/2:o.ux+o.uw+g/2,hw=Math.max(3,2.2*sc),hh=Math.max(8,11*sc);
+    const hx=hingeLeft?o.ux-o.gl/2:o.ux+o.uw+o.gr/2,hw=Math.max(3,2.2*sc),hh=Math.max(8,11*sc);
     [0.13,0.5,0.87].forEach(t=>{const hy=y+uh*t-hh/2;
       const gr=ctx.createLinearGradient(hx-hw/2,0,hx+hw/2,0);gr.addColorStop(0,'#7d8591');gr.addColorStop(.5,'#d3d8de');gr.addColorStop(1,'#7d8591');
       ctx.fillStyle=gr;ctx.fillRect(hx-hw/2,hy,hw,hh);ctx.fillStyle='#4b525c';ctx.fillRect(hx-hw/2,hy+hh*0.48,hw,Math.max(1,hh*0.04));
