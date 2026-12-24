@@ -340,10 +340,11 @@ async function openDesign(n){
   db.innerHTML='';if(B){if(B.logo){const im=new Image();im.src=B.logo;im.alt=B.name||'';db.appendChild(im)}else db.textContent=B.name||''}
   const cv=$('dCv'),x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);
   const acts=$('dActs');
-  if(SHOP){const ph=normPhone(SHOP.phone||'');acts.innerHTML=ph?'<a class="btn lime" target="_blank" rel="noopener" href="https://wa.me/2'+ph+'?text='+encodeURIComponent('عايز التصميم رقم '+n)+'">عايز التصميم ده، كلّمنا على الواتساب</a>':''}
-  else if(paid){acts.innerHTML='<a class="btn lime" target="_blank" rel="noopener" href="'+wa('محتاج ملف DXF لتصميم رقم '+n+'\nالمقاس: \nالورشة: '+(ME.workshop||''))+'">اطلب ملف DXF بالمقاس</a>'+
+  const code=SHOP?SHOP.code:(isPaid()&&ME&&ME.code?ME.code:'');const bl='../?'+(code?'w='+encodeURIComponent(code)+'&':'')+'n='+n;
+  if(SHOP){const ph=normPhone(SHOP.phone||'');acts.innerHTML='<a class="btn" href="'+bl+'">ظبّط الباب بالمقاس وشوفه</a>'+(ph?'<a class="btn lime" target="_blank" rel="noopener" href="https://wa.me/2'+ph+'?text='+encodeURIComponent('عايز التصميم رقم '+n)+'">عايز التصميم ده، كلّمنا على الواتساب</a>':'')}
+  else if(paid){acts.innerHTML='<a class="btn" href="'+bl+'">ظبّط الباب بالمقاس وشوفه</a>'+'<a class="btn lime" target="_blank" rel="noopener" href="'+wa('محتاج ملف DXF لتصميم رقم '+n+'\nالمقاس: \nالورشة: '+(ME.workshop||''))+'">اطلب ملف DXF بالمقاس</a>'+
       '<p class="note">تحميل الملف بالمقاس من هنا على طول جاي قريب. دلوقتي ابعت المقاس على الواتساب ونبعتلك الملف.</p>';}
-  else{acts.innerHTML='<button class="btn lime" id="dSub">اشترك علشان تاخد الصورة نضيفة باسم ورشتك وملف DXF</button>';$('dSub').onclick=()=>{$('dlg').close();$('sSub').click()}}
+  else{acts.innerHTML='<a class="btn" href="'+bl+'">ظبّط الباب بالمقاس وشوفه</a><button class="btn lime" id="dSub">اشترك علشان تاخد الصورة نضيفة باسم ورشتك وملف DXF</button>';$('dSub').onclick=()=>{$('dlg').close();$('sSub').click()}}
   $('dlg').showModal();
   const im=await sheetImg(r[0]);
   const cx=Math.floor(r[1]/CELL)*CELL,cy=Math.floor(r[2]/CELL)*CELL;
@@ -452,7 +453,7 @@ async function openShop(code){
   const {data,error}=await sb.rpc('shop',{c:code});
   const row=Array.isArray(data)?data[0]:data;
   if(error||!row){document.body.innerHTML='<main><div class="panel" style="max-width:520px;margin:60px auto;text-align:center"><h2>اللينك ده مش شغّال دلوقتي</h2><p class="lead">كلّم الورشة اللي بعتتلك اللينك.</p></div></main>';return}
-  SHOP=row;applyBrand();document.querySelector('.status').classList.add('hide');show('vLib');renderTabs();renderGrid();
+  SHOP=row;SHOP.code=code;applyBrand();document.querySelector('.status').classList.add('hide');show('vLib');renderTabs();renderGrid();
 }
 
 // ---------- start ----------
