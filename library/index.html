@@ -133,8 +133,8 @@ select.in{appearance:auto}
 <!-- ===== gate ===== -->
 <section id="vGate" class="split">
   <div class="panel">
-    <h2>آلاف التصميمات جاهزة لمكنتك</h2>
-    <p class="lead">أبواب وبوابات وشراعات وكتابات إسلامية. دوّر بالرقم أو صوّر أي باب ونطلّعلك أقرب تصميم.</p>
+    <h2>آلاف التصميمات جاهزة، لورشة الحدادة ولماكينة الليزر</h2>
+    <p class="lead">أبواب وبوابات وشراعات وكتابات إسلامية. دوّر بالرقم أو صوّر أي باب ونطلّعلك أقرب تصميم. ولو انت حداد، اكتب مقاس الفتحة ويطلعلك تقطيع الصاج والعلب والحلق.</p>
     <div class="tiers">
       <div class="tier"><h3>المعاينة <span class="tag">ببلاش</span></h3>
         <ul><li>تتفرّج على المكتبة كلها وتدوّر بالرقم</li><li>الصور عليها علامة ليزر عبد المنعم</li></ul></div>
@@ -154,6 +154,8 @@ select.in{appearance:auto}
     <div id="fUp" class="hide">
       <label for="uName">اسمك</label><input class="in" id="uName" autocomplete="name">
       <label for="uShop">اسم الشركة أو المحل</label><input class="in" id="uShop" autocomplete="organization">
+      <label>شغلك إيه؟</label>
+      <div class="sw" id="uKind" role="group" aria-label="نوع الشغل"><button data-v="smith" aria-pressed="false">صاحب ورشة حدادة</button><button data-v="laser" aria-pressed="false">صاحب ماكينة ليزر</button></div>
     </div>
     <label for="aPhone">رقم الموبايل</label><input class="in" id="aPhone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx">
     <label for="aPass">كلمة السر</label><input class="in" id="aPass" type="password" autocomplete="current-password" dir="ltr">
@@ -221,7 +223,7 @@ select.in{appearance:auto}
       <fieldset><legend>الخلوصات (سم)</legend>
         <div class="two">
           <div><label for="cGm">بين الضلفتين</label><input class="in" id="cGm" inputmode="decimal" value="3"></div>
-          <div><label for="cGh">ناحية المفصلات</label><input class="in" id="cGh" inputmode="decimal" value="1"></div>
+          <div><label for="cGh">عرض المفصلة</label><input class="in" id="cGh" inputmode="decimal" value="1"></div>
           <div><label for="cGl">ناحية الكالون (ضلفة واحدة)</label><input class="in" id="cGl" inputmode="decimal" value="1"></div>
           <div><label for="cGt">من فوق</label><input class="in" id="cGt" inputmode="decimal" value="1"></div>
           <div><label for="cGb">من تحت</label><input class="in" id="cGb" inputmode="decimal" value="1"></div>
@@ -256,6 +258,9 @@ select.in{appearance:auto}
       <label class="btn ghost" for="mFile" style="cursor:pointer;margin-top:10px">ارفع اللوجو</label><input type="file" id="mFile" accept="image/*" hidden>
       <button class="btn ghost" id="mDel" style="margin-top:10px">شيل اللوجو</button>
       <label for="mName">الاسم اللي يظهر لزباينك</label><input class="in" id="mName">
+      <label>شغلك إيه؟</label>
+      <div class="sw" id="mKind" role="group" aria-label="نوع الشغل"><button data-v="smith" aria-pressed="false">ورشة حدادة</button><button data-v="laser" aria-pressed="false">ماكينة ليزر</button></div>
+      <p class="note" style="margin-top:0">الحداد بيفتح على «مقاسات الحداد»، وصاحب الماكينة بيفتح على المكتبة.</p>
       <button class="btn full" id="mSave">احفظ</button>
       <div class="msg" id="mMsg" role="status"></div>
     </div>
@@ -335,6 +340,7 @@ let mode='in';
 function setMode(m){mode=m;$('tIn').setAttribute('aria-pressed',m==='in');$('tUp').setAttribute('aria-pressed',m==='up');
   $('fUp').classList.toggle('hide',m!=='up');$('aGo').textContent=m==='up'?'اعمل الحساب':'ادخل';
   $('aPass').autocomplete=m==='up'?'new-password':'current-password';$('aMsg').textContent=''}
+let UKIND='';$('uKind').onclick=e=>{const b=e.target.closest('button');if(!b)return;UKIND=b.dataset.v;$('uKind').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))};
 $('tIn').onclick=()=>setMode('in');$('tUp').onclick=()=>setMode('up');
 function say(t,ok){const m=$('aMsg');m.textContent=t;m.className='msg '+(ok?'ok':'bad')}
 $('aGo').onclick=async()=>{
@@ -344,9 +350,10 @@ $('aGo').onclick=async()=>{
   $('aGo').disabled=true;say('ثواني...',true);
   try{
     if(mode==='up'){
-      const name=$('uName').value.trim(),workshop=$('uShop').value.trim();
+      const name=$('uName').value.trim(),workshop=$('uShop').value.trim(),kind=UKIND;
+      if(!kind){say('اختار: صاحب ورشة حدادة ولا صاحب ماكينة ليزر');return}
       if(!name||!workshop){say('اكتب اسمك واسم الشركة أو المحل');return}
-      const {data,error}=await sb.auth.signUp({email:mailOf(phone),password:pass,options:{data:{name,workshop,phone}}});
+      const {data,error}=await sb.auth.signUp({email:mailOf(phone),password:pass,options:{data:{name,workshop,phone,kind}}});
       if(error){say(/registered|exists/i.test(error.message)?'الرقم ده متسجّل قبل كده، ادخل بيه':'حصلت مشكلة: '+error.message);return}
       if(!data.session){say('اتسجّلت، بس الدخول محتاج تفعيل من المصنع. كلّمنا على الواتساب.');return}
     }else{
@@ -360,8 +367,9 @@ $('hOut').onclick=async()=>{await sb.auth.signOut();ME=null;applyBrand();show('v
 
 async function loadMe(){
   const {data:{user}}=await sb.auth.getUser();if(!user)return null;
-  for(let i=0;i<3;i++){const {data}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();if(data)return data;await new Promise(r=>setTimeout(r,700))}
-  const m=user.user_metadata||{};return {id:user.id,name:m.name,workshop:m.workshop,phone:m.phone,plan:'free'};
+  const mk=(user.user_metadata||{}).kind;
+  for(let i=0;i<3;i++){const {data}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();if(data){if(!data.kind&&mk)data.kind=mk;return data}await new Promise(r=>setTimeout(r,700))}
+  const m=user.user_metadata||{};return {id:user.id,name:m.name,workshop:m.workshop,phone:m.phone,plan:'free',kind:m.kind};
 }
 function applyBrand(){
   const B=brand();
@@ -384,6 +392,7 @@ async function enter(){
   $('sUntil').textContent=paid&&ME.plan_until?'الاشتراك لحد '+fmt(ME.plan_until):'';
   $('sSub').classList.toggle('hide',paid);
   applyBrand();show('vLib');renderTabs();renderGrid();
+  if(ME.kind==='smith')openCut(); // a smith lands on the sizes page, a laser owner on the library
 }
 
 // ---------- library ----------
@@ -475,7 +484,7 @@ async function loadAdmin(){
   ROWS=data;const t=todayISO();const paidN=data.filter(r=>r.plan==='paid'&&(!r.plan_until||r.plan_until>=t)).length;
   $('adCount').textContent=data.length+' ورشة متسجّلة، منهم '+paidN+' مشترك';
   $('adRows').innerHTML=data.map(r=>{const on=r.plan==='paid'&&(!r.plan_until||r.plan_until>=t);const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-    return '<tr><td><b>'+esc(r.workshop)+'</b>'+(r.is_admin?' <span class="tag">المصنع</span>':'')+'</td><td>'+esc(r.name)+'</td><td dir="ltr"><a href="https://wa.me/2'+esc(r.phone)+'" target="_blank" rel="noopener">'+esc(r.phone)+'</a></td>'+
+    return '<tr><td><b>'+esc(r.workshop)+'</b>'+(r.is_admin?' <span class="tag">المصنع</span>':'')+(r.kind?'<br><span class="note">'+(r.kind==='smith'?'ورشة حدادة':'ماكينة ليزر')+'</span>':'')+'</td><td>'+esc(r.name)+'</td><td dir="ltr"><a href="https://wa.me/2'+esc(r.phone)+'" target="_blank" rel="noopener">'+esc(r.phone)+'</a></td>'+
       '<td><span class="pill '+(r.blocked?'blk':on?'paid':'free')+'">'+(r.blocked?'بلوك':on?'مشترك':'ببلاش')+'</span></td><td>'+(on?fmt(r.plan_until)+' <b>('+left(r.plan_until)+')</b>':'')+'</td>'+
       '<td><div class="acts2"><button class="btn lime" data-a="y" data-id="'+r.id+'">+ يوم</button><button class="btn lime" data-a="w" data-id="'+r.id+'">+ أسبوع</button><button class="btn lime" data-a="m" data-id="'+r.id+'">+ شهر</button>'+(on?'<button class="btn ghost" data-a="d" data-id="'+r.id+'">- شهر</button><button class="btn ghost" data-a="s" data-id="'+r.id+'">إيقاف</button>':'')+(r.is_admin?'':'<button class="btn '+(r.blocked?'lime':'bad')+'" data-a="b" data-id="'+r.id+'">'+(r.blocked?'فك البلوك':'بلوك')+'</button>')+'</div></td></tr>'}).join('');
 }
@@ -507,7 +516,7 @@ $('pay').addEventListener('click',e=>{if(e.target===$('pay'))$('pay').close()});
 let NEWLOGO;
 function shareLink(){return location.origin+location.pathname+'?w='+(ME.code||'')}
 function fillMine(){
-  NEWLOGO=undefined;$('mName').value=ME.workshop||'';$('mMsg').textContent='';
+  NEWLOGO=undefined;$('mName').value=ME.workshop||'';$('mMsg').textContent='';MKIND=ME.kind||'';markKind();
   const box=$('mLogo').parentElement;if(ME.logo){$('mLogo').src=ME.logo;box.classList.add('has')}else box.classList.remove('has');
   const L=ME.code?shareLink():'';$('mLink').value=L||'اللينك بيتجهّز...';
   $('mWa').href='https://wa.me/?text='+encodeURIComponent('اتفرّج على تصميماتنا واختار اللي يعجبك:\n'+L);$('mOpen').href=L||'#';
@@ -518,7 +527,10 @@ async function logoData(file){const im=await createImageBitmap(file);const k=Mat
   let d=c.toDataURL('image/png');if(d.length>120000)d=c.toDataURL('image/jpeg',.85);return d}
 $('mFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{NEWLOGO=await logoData(f);$('mLogo').src=NEWLOGO;$('mLogo').parentElement.classList.add('has');$('mMsg').textContent='دوس «احفظ» علشان اللوجو يتسجّل';$('mMsg').className='msg ok'}catch(_){$('mMsg').textContent='الصورة ما اتقرتش، جرّب صورة تانية';$('mMsg').className='msg bad'}};
 $('mDel').onclick=()=>{NEWLOGO=null;$('mLogo').parentElement.classList.remove('has');$('mMsg').textContent='دوس «احفظ» علشان اللوجو يتشال';$('mMsg').className='msg ok'};
+let MKIND='';function markKind(){$('mKind').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===MKIND)))}
+$('mKind').onclick=e=>{const b=e.target.closest('button');if(!b)return;MKIND=b.dataset.v;markKind();$('mMsg').textContent='دوس «احفظ»';$('mMsg').className='msg ok'};
 $('mSave').onclick=async()=>{const upd={workshop:$('mName').value.trim()||ME.workshop};if(NEWLOGO!==undefined)upd.logo=NEWLOGO;
+  if(MKIND&&MKIND!==ME.kind){try{await sb.auth.updateUser({data:{kind:MKIND}})}catch(_){}ME.kind=MKIND;await sb.from('profiles').update({kind:MKIND}).eq('id',ME.id)}
   $('mSave').disabled=true;const {error}=await sb.from('profiles').update(upd).eq('id',ME.id);$('mSave').disabled=false;
   if(error){$('mMsg').textContent='مشكلة: '+error.message;$('mMsg').className='msg bad';return}
   Object.assign(ME,upd);NEWLOGO=undefined;applyBrand();$('sShop').textContent=ME.workshop||'';$('mMsg').textContent='اتحفظ';$('mMsg').className='msg ok'};
@@ -613,7 +625,7 @@ function cutText(G,L){const o=[];o.push('مقاسات الباب ('+(G.n===2?'ض
   const nN=+digits($('cN').value);if(nN)o.push('تصميم رقم '+nN);
   o.push('الفتحة: '+cm(G.OW)+' × '+cm(G.OH));o.push('الحلق من بره: '+cm(G.W0)+' × '+cm(G.H0)+' (زاوية '+G.a+'×'+G.a+'، '+(G.s4?'4 جناب':'3 جناب')+')');
   o.push('الضلفة بالعلبة: '+cm(G.LW)+' × '+cm(G.LZ)+' (علبة '+G.bname+')');
-  o.push('الخلوص: '+(G.n===2?G.gm+' بين الضلفتين، ':'')+G.gh+' ناحية المفصلات'+(G.n===1?'، '+G.gl+' ناحية الكالون':'')+'، '+G.gt+' فوق، '+G.gb+' تحت');
+  o.push('الخلوص: '+(G.n===2?G.gm+' بين الضلفتين، ':'')+'عرض المفصلة '+G.gh+(G.n===1?'، '+G.gl+' ناحية الكالون':'')+'، '+G.gt+' فوق، '+G.gb+' تحت');
   o.push('');o.push('الصاج:');L.sht.forEach(r=>o.push('- '+r.name+': '+r.cnt+' × ('+cm(r.w)+' × '+cm(r.len)+')'));
   o.push('');o.push('العلب '+G.bname+(CUT.join==='m'?' (شطف 45)':' (تقفيل عدل)')+':');L.box.forEach(r=>o.push('- '+r.name+': '+r.cnt+' × '+cm(r.len)));
   o.push('');o.push('زاوية الحلق '+G.a+'×'+G.a+':');L.ang.forEach(r=>o.push('- '+r.name+': '+r.cnt+' × '+cm(r.len)));
