@@ -201,7 +201,7 @@ legend{font-weight:800;font-size:17px;color:var(--navy);padding:0 0 0 8px}
       <fieldset><legend>الإطار والعدد</legend>
         <div class="two">
           <div><label for="box">مقاس العلبة</label>
-            <select class="in" id="box"><option value="4">علبة 4×8</option><option value="4b">علبة 4×4</option><option value="6">علبة 6×6</option><option value="8">علبة 8×8</option></select></div>
+            <select class="in" id="box"><option value="4x4">علبة 4×4</option><option value="4x6">علبة 4×6</option><option value="4x7">علبة 4×7</option><option value="4x8" selected>علبة 4×8</option><option value="4x10">علبة 4×10</option><option value="6x6">علبة 6×6</option><option value="8x8">علبة 8×8</option></select></div>
           <div><label for="qty">عدد القطع</label><input class="in" id="qty" type="number" inputmode="numeric" min="1" max="999" value="1"></div>
         </div>
       </fieldset>
@@ -368,7 +368,7 @@ if(document.fonts)document.fonts.ready.then(()=>{if(!$('vBuild').classList.conta
 const num=(id,lo,hi,def)=>{let v=parseFloat(String($(id).value).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[,٫]/,'.'));if(!isFinite(v))v=def;return Math.min(hi,Math.max(lo,v))};
 const dn=id=>{const n=+digits($(id).value);return n>=1&&n<=D.length?n:0};
 function geo(){
-  const f=({'4':4,'4b':4,'6':6,'8':8})[$('box').value]||4;
+  const f=Math.max(...$('box').value.split('x').map(Number))||8; // the wider side of the box is the face you see
   const lw=num('lw',20,400,80),lh=num('lh',40,600,200),pw=num('pw',10,200,30),th=num('th',10,300,60),sh=num('sh',5,150,25);
   const tr=$('tr').checked,seat=$('seat').checked;
   const cols=[];
@@ -733,7 +733,7 @@ function openFromLink(){if(!(QN>=1&&QN<=D.length&&D[QN-1]))return;openDesign(QN)
   if(g('lw'))$('lw').value=g('lw');if(g('lh'))$('lh').value=g('lh');
   const lv=+QS.get('lv');if(lv===1||lv===2)S.leaves=lv;const ps=+QS.get('ps');if(ps>=0&&ps<=2)S.sides=ps;if(g('pw'))$('pw').value=g('pw');
   $('tr').checked=!!g('th');if(g('th'))$('th').value=g('th');$('seat').checked=!!g('sh');if(g('sh'))$('sh').value=g('sh');
-  const bx=QS.get('bx');if(bx&&[...$('box').options].some(o=>o.value===bx))$('box').value=bx;
+  const bx=({'4':'4x8','4b':'4x4','6':'6x6','8':'8x8'})[QS.get('bx')]||QS.get('bx');if(bx&&[...$('box').options].some(o=>o.value===bx))$('box').value=bx;
   if(QS.get('sz')==='sheet'||QS.get('sz')==='full')S.size=QS.get('sz');
   updLeaves();updSides();updSize();refresh()}
 async function brandStart(){
