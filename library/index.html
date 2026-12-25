@@ -299,9 +299,10 @@ select.in{appearance:auto}
   <p class="count" id="mxCount"></p>
   <div class="tw"><table><thead><tr><th>الباب</th><th>جوه الدايرة</th><th>بره الدايرة</th><th>طلبات</th><th>زباين</th><th>الحالة</th><th></th></tr></thead><tbody id="mxRows"></tbody></table></div>
   <div class="bar" style="margin-top:26px"><h2 style="margin:0;flex:1">رفع ملفات DXF للمشتركين</h2></div>
-  <p class="note" style="margin-top:0">اختار فولدر «ملفات DXF» من اللاب (D &gt; work &gt; الكتالوج الجديد &gt; ملفات DXF). الملفات بتتضغط وتترفع لوحدها، واللي اترفع قبل كده بيتعدّى. سيب الصفحة مفتوحة لحد ما يخلص.</p>
+  <p class="note" style="margin-top:0">اختار فولدر «ملفات DXF» من اللاب (D &gt; work &gt; الكتالوج الجديد &gt; ملفات DXF). الملفات بتتضغط وتترفع لوحدها، ولو وقف في النص، شيل علامة «بدّل الملفات القديمة» واختار نفس الفولدر، وهو يكمّل الباقي بس. سيب الصفحة مفتوحة لحد ما يخلص.</p>
+  <label style="display:flex;gap:8px;align-items:center;margin:0 0 10px"><input type="checkbox" id="upAll" checked style="width:22px;height:22px"> بدّل الملفات القديمة بالجديدة</label>
   <label class="btn" for="upDir" style="cursor:pointer">📁 اختار فولدر ملفات DXF</label><input type="file" id="upDir" webkitdirectory multiple hidden>
-  <p class="count" id="upMsg"></p>
+  <p class="count" id="upMsg" style="white-space:pre-line"></p>
   <div class="bar" style="margin-top:26px"><h2 style="margin:0;flex:1">ملفات ضافها الزباين</h2><button class="btn" id="sbAll">نزّل كل الجديد</button></div>
   <p class="count" id="sbCount"></p>
   <div class="tw"><table><thead><tr><th>التاريخ</th><th>مين</th><th>ملاحظة</th><th>الملفات</th><th></th></tr></thead><tbody id="sbRows"></tbody></table></div>
@@ -486,7 +487,7 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 
 // ---------- photo search ----------
 let FEATZ=null;
-async function loadFeat(){if(FEATZ)return FEATZ;const b=new Uint8Array(await (await fetch(ASSET+'feat.bin?v=251226e')).arrayBuffer());const N=Math.min(D.length,b.length/256|0);
+async function loadFeat(){if(FEATZ)return FEATZ;const b=new Uint8Array(await (await fetch(ASSET+'feat.bin?v=251226f')).arrayBuffer());const N=Math.min(D.length,b.length/256|0);
   const z=new Float32Array(N*256);for(let n=0;n<N;n++){let m=0;for(let i=0;i<256;i++)m+=b[n*256+i];m/=256;let s=0;
     for(let i=0;i<256;i++){const v=b[n*256+i]-m;z[n*256+i]=v;s+=v*v}s=Math.sqrt(s)||1;for(let i=0;i<256;i++)z[n*256+i]/=s}
   FEATZ={z,N};return FEATZ}
@@ -599,13 +600,14 @@ $('upDir').onchange=async()=>{const m=$('upMsg');
   const files=[...$('upDir').files].map(f=>({f,n:+((f.name.match(/^(\d+)\.dxf$/i)||[])[1]||0)})).filter(x=>x.n>0&&x.n<=D.length&&D[x.n-1]);
   if(!files.length){m.textContent='ما لقيتش ملفات بأرقام زي 1.dxf في الفولدر ده';return}
   m.textContent='بشوف اللي اترفع قبل كده...';let have;try{have=await dxfHave()}catch(e){m.textContent='مش قادر أشوف مكان الملفات في Supabase. الغلط: '+((e&&(e.message||e.error||e.statusCode))||e);return}
-  const todo=files.filter(x=>!have.has(x.n+'.dxf.gz'));let done=0,bad=[],bytes=0;const all=todo.length;
+  const todo=files.filter(x=>$('upAll').checked||!have.has(x.n+'.dxf.gz'));let done=0,bad=[],bytes=0;const all=todo.length;
   const show=()=>m.textContent='اترفع '+done+' من '+all+' (اتعدّى '+(files.length-all)+' مرفوعين قبل كده)'+(bad.length?' — ما اترفعش: '+bad.length:'')+' · '+(bytes/1048576).toFixed(0)+' ميجا';
   show();
   const work=async()=>{while(todo.length){const x=todo.shift();try{const z=await gz(x.f);bytes+=z.size;const {error}=await sb.storage.from('dxf').upload(x.n+'.dxf.gz',z,{upsert:true,contentType:'application/gzip'});if(error)throw error}catch(e){bad.push(x.n)}done++;show()}};
   await Promise.all([work(),work(),work()]);
   m.textContent='خلص ✓ اترفع '+(done-bad.length)+' ملف ('+(bytes/1048576).toFixed(0)+' ميجا)'+(bad.length?'، وما اترفعش '+bad.length+': '+bad.slice(0,30).join('، ')+' — اختار الفولدر تاني علشان يكمّلهم':'');
-  $('upDir').value=''};
+  $('upDir').value='';
+  try{const h=await dxfHave(),no=[];D.forEach((d,i)=>{if(d&&!h.has((i+1)+'.dxf.gz'))no.push(i+1)});m.textContent+='\n'+(no.length?'لسه ناقص من الكتالوج '+no.length+' ملف من '+D.filter(Boolean).length+'. أولهم: '+no.slice(0,12).join('، '):'الكتالوج كله موجود على المخزن ✓')}catch(e){}};
 $('hAdmin').onclick=()=>{show('vAdmin');loadAdmin();loadSubs();loadMix();loadLog();loadSay()};
 $('adBack').onclick=()=>{show('vLib');renderGrid()};
 
@@ -785,7 +787,7 @@ async function openShop(code){
 
 // ---------- start ----------
 async function normalStart(){const {data:{session}}=await sb.auth.getSession();if(session)enter();else show('vGate')}
-fetch(ASSET+'designs.json?v=251226e').then(r=>r.json()).then(async j=>{D=j;const w=new URLSearchParams(location.search).get('w');if(w){openShop(w);return}normalStart()})
+fetch(ASSET+'designs.json?v=251226f').then(r=>r.json()).then(async j=>{D=j;const w=new URLSearchParams(location.search).get('w');if(w){openShop(w);return}normalStart()})
   .catch(()=>{$('aMsg').textContent='حصلت مشكلة في التحميل. جرّب تاني.'});
 
 // ---------- add a design to the catalog (uploads go to the factory for review) ----------
@@ -827,7 +829,7 @@ function dxfPic(txt){ // black metal, white holes: what lies inside an odd numbe
   for(let i=0;i<N;i++){const v=dep[i]===-2||dep[i]===-1?(line[i]?0:255):dep[i]%2?0:255;p[i*4]=p[i*4+1]=p[i*4+2]=v;p[i*4+3]=255}
   x.putImageData(im,0,0);const o=document.createElement('canvas');o.width=W-6;o.height=H-6;o.getContext('2d').drawImage(cv,-3,-3);return o}
 let DUPF=null;
-async function dupFeat(){if(DUPF)return DUPF;const b=new Uint8Array(await(await fetch(ASSET+'feat.bin?v=251226e')).arrayBuffer()),N=Math.min(D.length,b.length/256|0),z=new Float32Array(N*256);
+async function dupFeat(){if(DUPF)return DUPF;const b=new Uint8Array(await(await fetch(ASSET+'feat.bin?v=251226f')).arrayBuffer()),N=Math.min(D.length,b.length/256|0),z=new Float32Array(N*256);
   for(let n=0;n<N;n++){let m=0,s=0;for(let i=0;i<256;i++)m+=b[n*256+i];m/=256;for(let i=0;i<256;i++){const v=b[n*256+i]-m;z[n*256+i]=v;s+=v*v}s=Math.sqrt(s)||1;for(let i=0;i<256;i++)z[n*256+i]/=s}return DUPF={z,N}}
 function dupVec(im,sx,sy,sw,sh,t,W,H){ // picture turned t quarter turns (t>3: mirrored), as a normalised W x H vector
   const S=3,a=document.createElement('canvas');a.width=W*S;a.height=H*S;const x=a.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.translate(W*S/2,H*S/2);if(t>3)x.scale(-1,1);x.rotate((t%4)*Math.PI/2);const q=t%2,w=(q?H:W)*S,h=(q?W:H)*S;x.drawImage(im,sx,sy,sw,sh,-w/2,-h/2,w,h);
