@@ -642,7 +642,7 @@ if(G.arc)lines.push('دوران من فوق: العالي '+fmt(G.rawArc.hi)+'،
   lines.push('العدد: '+G.qty);
   $('sum').textContent=lines.join('\n');
   const who=store.get('aem_who')||{};
-  $('order').href=waLink(WA,'طلب باب من الأبلكيشن\n'+lines.join('\n')+(who.name?'\nالاسم: '+who.name:'')+(who.phone?'\nالرقم: '+who.phone:'')+(BRAND?'':'\nالباب زي ما اختاره، وملف القص: '+location.origin+location.pathname+dlCode()));
+  $('order').href=waLink(WA,'طلب باب من الأبلكيشن\n'+lines.join('\n')+(who.name?'\nالاسم: '+who.name:'')+(who.phone?'\nالرقم: '+who.phone:'')+'\nالباب زي ما اختاره، وملف القص: '+location.origin+location.pathname+(BRAND?'?w='+encodeURIComponent(WCODE):'')+dlCode());
   $('tW').textContent='العرض '+fmt(G.W)+' سم';$('tH').textContent='الارتفاع '+fmt(G.H)+' سم';
   $('tA').textContent=fmt(G.W*G.H/1e4*G.qty)+' م²';
 }
@@ -1419,7 +1419,7 @@ const FREG=[];for(const R of[[0,0,1,1],[0,0,.5,1],[.5,0,.5,1]])for(const a of[-.
 // the door in the photo can be longer, shorter or cropped compared with the drawing
 for(const R of[[0,0,1,1],[0,0,.5,1],[.5,0,.5,1]]){for(const[y,k]of[[0,.9],[.1,.9],[.05,.9],[0,.82],[.18,.82],[.09,.82],[-.06,1.12],[0,1.12],[-.12,1.12]])FREG.push([R[0],y,R[2],k])}for(const[x,k]of[[0,.88],[.12,.88],[-.08,1.16]])FREG.push([x,0,k,1]);
 let fdIx;
-function fdLoad(){return fdIx||(fdIx=fetch('find.bin?v=251226e').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{
+function fdLoad(){return fdIx||(fdIx=fetch('find.bin?v=251226f').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{
 const h=new Uint32Array(b,0,2),N=h[0],K=h[1];let o=8;const mu=new Float32Array(b,o,FN);o+=FN*4;const sc=new Float32Array(b,o,K);o+=K*4;const id=new Uint16Array(b,o,N);o+=N*2;
 const P=new Int8Array(b,o,K*FN);o+=K*FN;const I=new Int8Array(b,o,N*K),nr=new Float32Array(N);for(let i=0;i<N;i++){let s=0;for(let k=0;k<K;k++)s+=I[i*K+k]**2;nr[i]=1/Math.sqrt(s||1)}
 return{N,K,mu,sc,id,P,I,nr,N0:N}}).then(lnMix).catch(e=>{fdIx=null;throw e}))}
@@ -1586,7 +1586,7 @@ function normalStart(){
   if(allowed()){notify('open');enterApp();openFromLink()}else{show('vGate');if(blocked())gateMsg('الدخول موقوف لهذا الرقم. كلم المصنع')}
 }
 $('count').textContent='جاري تحميل التصميمات…';
-Promise.all([fetch('designs.json?v=251226e').then(r=>r.json()),fetch('blocked.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([j,bl])=>{D=j;BLOCKED=(bl||[]).map(normPhone);start()}).catch(()=>{$('count').textContent='حصلت مشكلة في التحميل. جرّب تاني.';start()});
+Promise.all([fetch('designs.json?v=251226f').then(r=>r.json()),fetch('blocked.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([j,bl])=>{D=j;BLOCKED=(bl||[]).map(normPhone);start()}).catch(()=>{$('count').textContent='حصلت مشكلة في التحميل. جرّب تاني.';start()});
 show(allowed()||WCODE?'vBrowse':'vGate');
 // ---------- add a design to the catalog (uploads go to the factory for review) ----------
 // ---------- before an upload: is this drawing already in the catalog? (runs on the customer's own device) ----------
@@ -1627,7 +1627,7 @@ function dxfPic(txt){ // black metal, white holes: what lies inside an odd numbe
   for(let i=0;i<N;i++){const v=dep[i]===-2||dep[i]===-1?(line[i]?0:255):dep[i]%2?0:255;p[i*4]=p[i*4+1]=p[i*4+2]=v;p[i*4+3]=255}
   x.putImageData(im,0,0);const o=document.createElement('canvas');o.width=W-6;o.height=H-6;o.getContext('2d').drawImage(cv,-3,-3);return o}
 let DUPF=null;
-async function dupFeat(){if(DUPF)return DUPF;const b=new Uint8Array(await(await fetch(''+'feat.bin?v=251226e')).arrayBuffer()),N=Math.min(D.length,b.length/256|0),z=new Float32Array(N*256);
+async function dupFeat(){if(DUPF)return DUPF;const b=new Uint8Array(await(await fetch(''+'feat.bin?v=251226f')).arrayBuffer()),N=Math.min(D.length,b.length/256|0),z=new Float32Array(N*256);
   for(let n=0;n<N;n++){let m=0,s=0;for(let i=0;i<256;i++)m+=b[n*256+i];m/=256;for(let i=0;i<256;i++){const v=b[n*256+i]-m;z[n*256+i]=v;s+=v*v}s=Math.sqrt(s)||1;for(let i=0;i<256;i++)z[n*256+i]/=s}return DUPF={z,N}}
 function dupVec(im,sx,sy,sw,sh,t,W,H){ // picture turned t quarter turns (t>3: mirrored), as a normalised W x H vector
   const S=3,a=document.createElement('canvas');a.width=W*S;a.height=H*S;const x=a.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.translate(W*S/2,H*S/2);if(t>3)x.scale(-1,1);x.rotate((t%4)*Math.PI/2);const q=t%2,w=(q?H:W)*S,h=(q?W:H)*S;x.drawImage(im,sx,sy,sw,sh,-w/2,-h/2,w,h);
