@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@700&family=Rakkas&family=Katibeh&family=Lalezar&family=Marhey:wght@700&family=Scheherazade+New:wght@700&family=Mirza:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@700&family=Rakkas&family=Katibeh&family=Lalezar&family=Marhey:wght@700&family=Scheherazade+New:wght@700&family=Mirza:wght@700&family=El+Messiri:wght@700&family=Changa:wght@700&family=Lemonada:wght@700&family=Noto+Kufi+Arabic:wght@700&family=Noto+Nastaliq+Urdu:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--navy:#1b2a3e;--navy2:#26384f;--lime:#dade55;--cream:#f0f3de;--ink:#17202c;--gray:#6e7680;--bg:#eef1f4;--card:#fff;--metal:#22262d}
 *{box-sizing:border-box;min-width:0}
@@ -88,6 +88,7 @@ label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
 .find{display:flex;gap:8px;margin-bottom:12px}
 .find .in{flex:1}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+@media(max-width:350px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dc{background:var(--cream);border:2px solid var(--lime);border-radius:14px;padding:8px;text-align:center;cursor:pointer;color:var(--ink)}
 .dc:hover{border-color:var(--navy)}
 .dc .th{width:100%;aspect-ratio:1;background-repeat:no-repeat;border-radius:8px}
@@ -116,13 +117,13 @@ label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
   <div class="find">
     <input class="in" id="fNum" inputmode="numeric" dir="ltr" placeholder="رقم التصميم">
     <button class="btn" id="fGo">افتح</button>
+    <button type="button" class="btn lime" id="vaOpen" style="display:flex;align-items:center;gap:6px;padding:0 10px;line-height:1.2;font-size:15px;text-align:right;white-space:nowrap;flex:none"><svg viewBox="34 0 52 60" width="26" height="30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><rect x="50" y="5" width="20" height="31" rx="10" fill="currentColor"/><path d="M40 26v2a20 20 0 0 0 40 0v-2M60 48v8M49 56h22"/></g></svg><span>اعمل بابك<br>بصوتك</span></button>
   </div>
   <label class="picFind" for="fdIn"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 15h8l4-6h12l4 6h8v24H5z"/><circle cx="22" cy="26" r="7"/><path d="M27.500 31.500l6 6"/></g></svg><span><b>دوّر بصورة</b><small>عندك صورة باب؟ هنطلّعلك أقرب تصميم ليه</small></span></label>
   <input type="file" id="fdIn" accept="image/*" class="fileHide">
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
   <div class="more" id="pager" role="navigation" aria-label="الصفحات"></div>
-  <div class="addcard" id="vaCard"><div><b>اعمل بابك بصوتك</b><span>الأبلكيشن يسألك سؤال سؤال، وإنت ترد بالكلام، والباب يطلع قدامك.</span></div><button class="btn lime" id="vaOpen">🎤 يلا نبدأ</button></div>
   <div class="addcard"><div><b>مش لاقي التصميم اللي عايزه؟</b><span>ارفع ملفه أو صورته، ونضيفه للكتالوج علشان تلاقيه هنا وتطلبه بمقاسك في أي وقت.</span><span style="display:block;margin-top:6px;font-weight:700">لو عندك تصميمات جديدة كتير وهتحتاجها بعد كده، نزّلها هنا وهتلاقيها المرة الجاية.</span></div><button class="btn lime" id="addBtn">📤 ضيف تصميم</button></div>
 </section>
 <div id="vaBox" class="hide" role="dialog" aria-labelledby="vaQ" style="position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.3);padding:14px 16px calc(14px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto">
@@ -162,7 +163,7 @@ fieldset{border:0;border-top:2px solid #e3e8ee;margin:14px 0 0;padding:10px 0 0}
 legend{font-weight:800;font-size:17px;color:var(--navy);padding:0 0 0 8px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{flex:1 1 80px;min-height:44px;border-radius:10px;border:0;background:#e3e8ee;color:var(--navy);font-weight:700}
-.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+#txNudge button,#kbS button,#kbM5 button{flex-basis:56px}#kbN button{flex-basis:40%}.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .two label{margin-top:6px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.three label{font-size:14px;white-space:nowrap}
@@ -178,6 +179,7 @@ legend{font-weight:800;font-size:17px;color:var(--navy);padding:0 0 0 8px}
     <div class="stage">
       <canvas id="cv" width="800" height="900" aria-label="شكل الباب"></canvas>
       <div class="tot"><span id="tW"></span><span id="tH"></span><span id="tA"></span></div>
+      <button type="button" class="btn ghost" id="nbBtn" aria-pressed="false" style="margin:6px 0 0;width:100%;min-height:44px;padding:4px 10px">شيل العلب</button>
     </div>
     <div class="panel form">
       <h2>تصميم رقم <b id="bNum"></b></h2>
@@ -200,6 +202,36 @@ legend{font-weight:800;font-size:17px;color:var(--navy);padding:0 0 0 8px}
 <div id="arcMsg" class="msg bad hide"></div>
         </div>
       </fieldset>
+      <fieldset id="trSet"><legend>الشراعة</legend>
+        <input type="checkbox" id="tr" hidden><div class="seg" id="trSeg"><button type="button" data-t="0">من غير شراعة</button><button type="button" data-t="1">فيه شراعة فوق</button></div><p class="note hide" id="trArc" style="margin:0">التصميم ده واخد دوران من فوق، وعشان كده مالوش شراعة. لو عايزه مستقيم وفوقه شراعة، شيل العلامة من «الباب واخد دوران من فوق».</p>
+        <div id="trBox">
+        <div class="seg" id="sTrSplit" style="margin-top:10px"><button data-v="one">قطعة واحدة</button><button data-v="mid">الضلف قطعة والبانوهات لوحدها</button><button data-v="each">كل ضلفة لوحدها</button></div>
+        <div class="two">
+          <div><label for="th">ارتفاع الشراعة (سم)</label><input class="in" id="th" type="number" inputmode="decimal" min="10" max="300" value="60"></div>
+        </div>
+        <b class="pl">رسمة الشراعة</b><div class="seg" id="tNMode"><button type="button" data-m="0">من نفس روح الرسمة</button><button type="button" data-m="1" id="tNAlt">بانوهات على مقاسك</button></div>
+        <div id="tSame"><div class="tiles" id="trTiles"></div>
+        <button type="button" class="btn ghost wide hide" id="trFlip" aria-pressed="false" style="margin:0 0 10px">اقلب الشراعة 180 درجة</button></div>
+        <div id="tNRow" class="pr"><label for="tN" id="tNCnt"></label><div class="pk"><button type="button" class="pb" data-for="tN" data-d="1" aria-label="اللي بعده">‹</button><input class="in" id="tN" inputmode="numeric" dir="ltr" placeholder="نفس التصميم"><button type="button" class="pb" data-for="tN" data-d="-1" aria-label="اللي قبله">›</button></div></div>
+        </div>
+      </fieldset>
+      <fieldset id="bdSet" class="hide"><legend>التصميم ده له كينار</legend>
+        <div class="seg" id="bdM"><button type="button" data-v="0">زي ما هو</button><button type="button" data-v="1">غيّر الرسمة وسيب الكينار</button><button type="button" data-v="2">غيّر الكينار وسيب الرسمة</button></div>
+        <div id="bdRow" class="pr hide"><label for="bI">الرسمة اللي جوه الكينار (اكتب رقم أي تصميم أو قلّب بالأسهم)</label><div class="pk"><button type="button" class="pb" data-for="bI" data-d="1" aria-label="اللي بعده">‹</button><input class="in" id="bI" inputmode="numeric" dir="ltr"><button type="button" class="pb" data-for="bI" data-d="-1" aria-label="اللي قبله">›</button></div></div>
+      </fieldset>
+      <fieldset id="kbSet"><legend>كينار حوالين الرسمة</legend>
+        <div class="seg" id="kbOn"><button type="button" data-v="0">من غير كينار</button><button type="button" data-v="1">كينار مسمط</button><button type="button" data-v="2">كينار بزخرفة</button></div>
+        <div id="kbBox">
+          <b class="pl">عايز الكينار من كام ناحية؟</b><div class="seg" id="kbN"><button type="button" data-v="4">الأربع نواحي</button><button type="button" data-v="3">3 نواحي</button><button type="button" data-v="2">ناحيتين</button><button type="button" data-v="1">ناحية واحدة</button></div>
+          <div id="kbWh"><b class="pl">أنهي ناحية؟</b><div class="seg" id="kbS"><button type="button" data-v="1">فوق</button><button type="button" data-v="2">تحت</button><button type="button" data-v="4">يمين</button><button type="button" data-v="8">شمال</button></div></div>
+          <div id="kbDeco"><b class="pl">شكل الزخرفة</b><div class="tiles" id="kbT"></div>
+            <div id="kNRow" class="pr hide"><label for="kN" id="kNCnt"></label><div class="pk"><button type="button" class="pb" data-for="kN" data-d="1" aria-label="اللي بعده">‹</button><input class="in" id="kN" inputmode="numeric" dir="ltr"><button type="button" class="pb" data-for="kN" data-d="-1" aria-label="اللي قبله">›</button></div><p class="note" id="kNMsg" role="status" style="margin:4px 0 0"></p></div>
+            <label for="kbW">عرض الزخرفة (سم)</label><input class="in" id="kbW" type="number" inputmode="decimal" min="2" max="30" value="6"></div>
+          <label for="kbM" id="kbMl">عايز الكينار المسمط كام سنتي؟</label><input class="in" id="kbM" type="number" inputmode="decimal" min="0" max="60" value="0">
+          <div class="seg" id="kbM5" style="margin-top:6px"><button type="button" data-v="3">3 سم</button><button type="button" data-v="5">5 سم</button><button type="button" data-v="8">8 سم</button><button type="button" data-v="10">10 سم</button></div>
+          <label class="chk" id="kbAllR" style="margin-top:10px"><input type="checkbox" id="kbAll" checked> على البانوهات والشراعة كمان</label>
+        </div>
+      </fieldset>
       <fieldset id="arcSwap" class="hide"><legend>غيّر الدايرة</legend>
         <b class="pl">اللي جوه الدايرة</b>
         <div class="seg" id="mxMode"><button type="button" data-m="0">زي التصميم</button><button type="button" data-m="1">دايرة من باب تاني</button><button type="button" data-m="2">أي رسمة</button></div>
@@ -214,19 +246,6 @@ legend{font-weight:800;font-size:17px;color:var(--navy);padding:0 0 0 8px}
         </div>
         <div id="pPick"><b class="pl">رسمة البانوه</b><div class="seg" id="pNMode"><button type="button" data-m="0">من نفس روح الرسمة</button><button type="button" data-m="1" id="pNAlt">بانوهات على مقاسك</button></div><div id="pNRow" class="pr"><label for="pN" id="pNCnt"></label><div class="pk"><button type="button" class="pb" data-for="pN" data-d="1" aria-label="اللي بعده">‹</button><input class="in" id="pN" inputmode="numeric" dir="ltr" placeholder="نفس التصميم"><button type="button" class="pb" data-for="pN" data-d="-1" aria-label="اللي قبله">›</button></div></div></div>
       </fieldset>
-<fieldset id="trSet"><legend>الشراعة</legend>
-        <label class="chk"><input type="checkbox" id="tr"> فيه شراعة فوق</label>
-        <div id="trBox">
-        <div class="seg" id="sTrSplit" style="margin-top:10px"><button data-v="one">قطعة واحدة</button><button data-v="mid">الضلف قطعة والبانوهات لوحدها</button><button data-v="each">كل ضلفة لوحدها</button></div>
-        <div class="two">
-          <div><label for="th">ارتفاع الشراعة (سم)</label><input class="in" id="th" type="number" inputmode="decimal" min="10" max="300" value="60"></div>
-        </div>
-        <b class="pl">رسمة الشراعة</b><div class="seg" id="tNMode"><button type="button" data-m="0">من نفس روح الرسمة</button><button type="button" data-m="1" id="tNAlt">بانوهات على مقاسك</button></div>
-        <div id="tSame"><div class="tiles" id="trTiles"></div>
-        <button type="button" class="btn ghost wide hide" id="trFlip" aria-pressed="false" style="margin:0 0 10px">اقلب الشراعة 180 درجة</button></div>
-        <div id="tNRow" class="pr"><label for="tN" id="tNCnt"></label><div class="pk"><button type="button" class="pb" data-for="tN" data-d="1" aria-label="اللي بعده">‹</button><input class="in" id="tN" inputmode="numeric" dir="ltr" placeholder="نفس التصميم"><button type="button" class="pb" data-for="tN" data-d="-1" aria-label="اللي قبله">›</button></div></div>
-        </div>
-      </fieldset>
       <fieldset><legend>الجلسات</legend>
         <label class="chk"><input type="checkbox" id="seat"> فيه جلسة تحت الضلف والبانوهات</label>
         <div class="two" id="seatBox">
@@ -234,21 +253,26 @@ legend{font-weight:800;font-size:17px;color:var(--navy);padding:0 0 0 8px}
           <div><label for="sN">تصميم الجلسة (غيّره بالأسهم)</label><div class="pk"><button type="button" class="pb" data-for="sN" data-d="1" aria-label="اللي بعده">‹</button><input class="in" id="sN" inputmode="numeric" dir="ltr" placeholder="نفس التصميم"><button type="button" class="pb" data-for="sN" data-d="-1" aria-label="اللي قبله">›</button></div><button type="button" class="same" data-for="sN">رجّعه زي التصميم</button></div>
         </div>
       </fieldset>
-      <fieldset><legend>كتابة على الضلفة</legend>
+      <fieldset><legend>كتابة على الباب</legend>
         <div class="two">
           <div><label for="txSel">الكلام</label>
-            <select class="in" id="txSel"><option value="">من غير كتابة</option><option>بسم الله الرحمن الرحيم</option><option>ما شاء الله</option><option>بسم الله ما شاء الله</option><option>لا إله إلا الله</option><option>الله أكبر</option><option value="*">أكتب كلام تاني</option></select></div>
+            <select class="in" id="txSel"><option value="">من غير كتابة</option><option>بسم الله الرحمن الرحيم</option><option>ما شاء الله</option><option>بسم الله ما شاء الله</option><option>لا إله إلا الله</option><option>الله أكبر</option><option>الله</option><option>محمد رسول الله</option><option>الحمد لله</option><option>هذا من فضل ربي</option><option>ما شاء الله لا قوة إلا بالله</option><option>وما توفيقي إلا بالله</option><option>توكلت على الله</option><option>ادخلوها بسلام آمنين</option><option>سبحان الله وبحمده</option><option>أهلًا وسهلًا</option><option value="*">أكتب كلام تاني</option></select></div>
           <div id="txOwnBox"><label for="txOwn">اكتب الكلام</label><input class="in" id="txOwn" placeholder="مثلاً: فيلا الحاج محمد"></div>
         </div>
         <div class="two"><div><label for="txShape">شكل الكتابة</label>
-            <select class="in" id="txShape"><option value="halo">ملفوفة حوالين الحروف</option><option value="medal">دايرة</option><option value="oval">بيضاوي</option><option value="square">مربع بزخرفة</option><option value="plate">شريط</option></select></div><div><label for="txLayout">ترتيب الكلام</label>
-            <select class="in" id="txLayout"><option value="stack">فوق بعض</option><option value="inline">جنب بعض</option></select></div></div>
+            <select class="in" id="txShape"><option value="halo">ملفوفة حوالين الحروف</option><option value="medal">دايرة</option><option value="oval">بيضاوي</option><option value="square">مربع بزخرفة</option><option value="plate">شريط</option><option value="rect">مستطيل</option><option value="hex">مستطيل بطرفين مدببين</option><option value="dia">معين</option><option value="star">نجمة</option><option value="arch">قبة</option></select></div><div><label for="txLayout">ترتيب الكلام</label>
+            <select class="in" id="txLayout"><option value="stack">فوق بعض</option><option value="inline">جنب بعض</option><option value="three">3 سطور</option></select></div></div>
         <div class="two" id="txOpt">
           <div><label for="txPos">مكانها</label>
-            <select class="in" id="txPos"><option value="auto">أحسن مكان (تلقائي)</option><option value="tr">في الشراعة</option><option value="split">مقسومة على الضلفتين</option><option value="span">على الضلفتين مع بعض</option><option value="mid">في نص كل ضلفة</option><option value="top">فوق في كل ضلفة</option></select></div>
+            <select class="in" id="txPos"><option value="auto">أحسن مكان (تلقائي)</option><option value="pt">👆 أنا أشاور على المكان</option><option value="tr">في الشراعة</option><option value="split">مقسومة على الضلفتين</option><option value="span">على الضلفتين مع بعض</option><option value="mid">في نص كل ضلفة</option><option value="top">فوق في كل ضلفة</option><option value="bot">تحت في كل ضلفة</option></select></div>
           <div><label for="txFont">شكل الخط</label>
-            <select class="in" id="txFont"><option value="Amiri">نسخ</option><option value="Aref Ruqaa">رقعة</option><option value="Reem Kufi">كوفي</option><option value="Rakkas">ركّاس</option><option value="Katibeh">كاتبة</option><option value="Lalezar">لاله زار</option><option value="Marhey">مرحي</option><option value="Scheherazade New">شهرزاد</option><option value="Mirza">ميرزا</option><option value="Cairo">عادي</option></select></div>
+            <select class="in" id="txFont"><option value="Amiri">نسخ</option><option value="Aref Ruqaa">رقعة</option><option value="Reem Kufi">كوفي</option><option value="Rakkas">ركّاس</option><option value="Katibeh">كاتبة</option><option value="Lalezar">لاله زار</option><option value="Marhey">مرحي</option><option value="Scheherazade New">شهرزاد</option><option value="Mirza">ميرزا</option><option value="Noto Nastaliq Urdu">فارسي</option><option value="El Messiri">المسيري</option><option value="Changa">عريض حديث</option><option value="Lemonada">ليمونادة</option><option value="Noto Kufi Arabic">كوفي حديث</option><option value="Cairo">عادي</option></select></div>
         </div>
+        <div id="txMore"><div id="txPtBox" class="hide" style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--cream)"><b>دوس بصباعك على الباب في الصورة، في المكان اللي عايز الكلام فيه.</b><p class="note" style="margin:4px 0 8px">وتقدر تسحب الكلام بصباعك، أو تظبطه بالزراير، كل دوسة سنتي واحد.</p>
+          <div class="seg" id="txNudge"><button type="button" data-x="0" data-y="-1" aria-label="فوق سنتي">▲</button><button type="button" data-x="0" data-y="1" aria-label="تحت سنتي">▼</button><button type="button" data-x="1" data-y="0" aria-label="يمين سنتي">▶</button><button type="button" data-x="-1" data-y="0" aria-label="شمال سنتي">◀</button></div>
+          <label class="chk" id="txDupR" style="margin-top:8px"><input type="checkbox" id="txDup"> كررها على الضلفة التانية</label></div>
+        <div class="two" style="margin-top:8px"><div><label for="txSize">حجم الكتابة: <span id="txSizeV">100%</span></label><input type="range" id="txSize" min="50" max="200" step="5" value="100" style="width:100%;height:44px;accent-color:var(--navy)"></div>
+          <div><label for="txRot">ميل الكتابة: <span id="txRotV">مستقيم</span></label><input type="range" id="txRot" min="-90" max="90" step="5" value="0" style="width:100%;height:44px;accent-color:var(--navy)"></div></div></div>
       </fieldset>
       <fieldset><legend>الإطار والعدد</legend>
         <div class="two">
@@ -268,7 +292,7 @@ legend{font-weight:800;font-size:17px;color:var(--navy);padding:0 0 0 8px}
 <p class="note" style="margin:6px 0 0">صوّر مدخل بيتك أو اختار صورة، وشوف الباب متركّب في مكانه.</p>
       <div style="margin-top:14px"><a class="btn lime wide" id="order" href="#">ابعت الطلب على الواتساب</a>
 <div id="cxBox" class="hide" style="margin-top:14px;padding:12px;border:1px solid #d5dbe3;border-radius:14px"><b>ملف القص للباب كله</b><p class="note" style="margin:4px 0 8px">كل القطع بمقاسها في ملف DXF واحد: الضلف والبانوهات والشراعة والجلسات.</p>
-<label for="cxOv">زيادة الصاج على العلبة من كل ناحية (مم)</label><input class="in" id="cxOv" type="number" inputmode="decimal" min="0" max="60" value="0">
+<label for="cxKm">عايز كينار مسمط حوالين الرسمة كام سنتي؟ (صفر يعني من غير)</label><input class="in" id="cxKm" type="number" inputmode="decimal" min="0" max="60" value="0">
 <button type="button" class="btn lime wide" id="cxGo" style="margin-top:10px">اعمل ملف القص</button><div id="cxMsg" role="status" class="note" style="margin-top:8px;white-space:pre-line"></div><canvas id="cxPv" class="hide" style="width:100%;border-radius:10px;margin-top:8px;background:#fff"></canvas></div></div>
 <div style="margin-top:10px"><a class="btn ghost wide" href="https://maps.app.goo.gl/fuzDVedts2eDpWZ36" target="_blank" rel="noopener">موقع المصنع على الخريطة</a></div>
       <p class="note">الشكل تقريبي للتوضيح. المقاسات النهائية بتتأكد مع المصنع قبل التنفيذ.</p>
@@ -433,7 +457,13 @@ $('gEnter').addEventListener('click',()=>{
 
 // ---------- browse ----------
 let sec=0,pg=1,list=[];
+// pictures whose loose outer frame is left out, and pictures of a door with its panel: a clear gap is shown between the two
+const RNG={3636:1,3684:1,3669:2,3648:2},JNT=[3644,3677,3604,705,707,710,883,886,1413,2753,3603,712,714,3585];
+function thX(n,px){const r=D[n-1];if(!r)return'';if(RNG[n]){const v=LV[n],T=TOP[n],two=RNG[n]>1,x0=v[0],x1=two?v[4]+v[6]:v[0]+v[2],y0=Math.min(v[1],v[5]),y1=Math.max(v[1]+v[3],v[5]+v[7]),rx=r[1]+r[3]*x0/1000,ry=r[2]+r[4]*y0/1000,rw=r[3]*(x1-x0)/1000,rh=r[4]*(y1-y0)/1000,k=Math.min(px/rw,px/rh)*.97,P=[],leaf=(j,t)=>{t.forEach((q,i)=>P.push([(v[j]+v[j+2]*i/(t.length-1)-x0)/(x1-x0),(v[j+1]+v[j+3]*q/1000-y0)/(y1-y0)]))};leaf(0,T[0]);if(two)leaf(4,T[1]||T[0]);P.push([1,1],[0,1]);
+  return'<i style="position:absolute;left:'+(px-rw*k)/2+'px;top:'+(px-rh*k)/2+'px;width:'+rw*k+'px;height:'+rh*k+'px;background:url(s'+String(r[0]).padStart(2,'0')+'.png) '+(-rx*k)+'px '+(-ry*k)+'px/'+SHEET*k+'px auto no-repeat;clip-path:polygon('+P.map(p=>(p[0]*100).toFixed(1)+'% '+(p[1]*100).toFixed(1)+'%').join()+')"></i>'}
+  if(JNT.includes(n)&&OPC[n]){const v=LV[n],o=OPC[n],c=o[0]>v[0]?(v[0]+v[2]+o[0])/2:(o[0]+o[2]+v[0])/2,s=px/CELL,x=(r[1]%CELL+r[3]*c/1000)*s;return'<i style="position:absolute;left:'+(x-px*.02)+'px;top:0;width:'+px*.04+'px;height:100%;background:#fff"></i>'}return''}
 function thumbStyle(n,px){
+if(RNG[n])return'background-color:#fff';
   const r=D[n-1];if(!r)return'';
   const cx=Math.floor(r[1]/CELL)*CELL,cy=Math.floor(r[2]/CELL)*CELL,s=px/CELL;
   return 'background-image:url(s'+String(r[0]).padStart(2,'0')+'.png);background-size:'+(SHEET*s)+'px auto;background-position:'+(-cx*s)+'px '+(-cy*s)+'px';
@@ -446,7 +476,7 @@ function renderGrid(){
   const pages=Math.max(1,Math.ceil(list.length/PER));if(pg>pages)pg=pages;
   $('count').textContent=list.length+' تصميم'+(pages>1?' · صفحة '+pg+' من '+pages:'');
   const g=$('grid');const w=g.clientWidth||600;const cols=Math.max(2,Math.floor((w+12)/162));const px=Math.floor((w-(cols-1)*12)/cols)-20;
-  g.innerHTML=list.slice((pg-1)*PER,pg*PER).map(n=>'<div class="dc" role="button" tabindex="0" data-n="'+n+'"><div class="th" style="'+thumbStyle(n,px)+'"></div><span>'+NO(n)+'</span></div>').join('');
+  g.innerHTML=list.slice((pg-1)*PER,pg*PER).map(n=>'<div class="dc" role="button" tabindex="0" data-n="'+n+'"><div class="th" style="'+thumbStyle(n,px)+'">'+thX(n,px)+'</div><span>'+NO(n)+'</span></div>').join('');
   renderPager(pages);
 }
 function renderPager(pages){const el=$('pager');if(pages<2){el.innerHTML='';return}
@@ -478,8 +508,9 @@ function seg(id,key){
 }
 $('trFlip').addEventListener('click',()=>{S.trFlip=!S.trFlip;refresh()});
 const updLeaves=seg('sLeaves','leaves'),updSides=seg('sSides','sides');updSize();
+$('trSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('tr').checked=b.dataset.t==='1';$('tr').dispatchEvent(new Event('input',{bubbles:true}))});
 function openDesign(n,from){
-  S.n=n;S.from=from||'';$('bBack').textContent=from==='find'?'رجوع لنتيجة البحث':'رجوع للتصميمات';S.trStyle='band';S.trFlip=false;S.pm=S.tm=0;S.im=0;$('mxMsg').textContent='';$('cxMsg').textContent='';$('cxPv').classList.add('hide');subCheck();pkLoad();$('bNum').textContent=NO(n);$('arcSwap').classList.toggle('hide',!circ(n));['pN','tN','sN','oN','iN'].forEach(i=>$(i).value='');
+  S.n=n;S.from=from||'';$('bBack').textContent=from==='find'?'رجوع لنتيجة البحث':'رجوع للتصميمات';S.trStyle='band';S.trFlip=false;S.pm=S.tm=0;S.im=0;S.kb='';S.bd=0;S.kn=4;S.ks=15;$('kbM').value=0;$('kbW').value=6;$('mxMsg').textContent='';$('cxMsg').textContent='';$('cxPv').classList.add('hide');subCheck();pkLoad();$('bNum').textContent=NO(n);$('arcSwap').classList.toggle('hide',!circ(n));['pN','tN','sN','oN','iN','bI','kN'].forEach(i=>$(i).value='');$('kNMsg').textContent='';
 S.leaves=ONES.has(n)?1:2;S.midOwn=false;
 const T=TOP[n];$('arc').checked=!!T;
 if(T){const hi=num('lh',40,600,200);$('aHi').value=hi;$('aLo').value=Math.round(hi*(1-Math.max(...T[0])/1000))}
@@ -544,6 +575,7 @@ function pickUI(){for(const id of['pN','tN']){
 for(const id of['pN','tN']){$(id+'Mode').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(id,+b.dataset.m)});$(id).addEventListener('input',()=>{S[MD[id]]=1;refresh()})}
 $('vBuild').addEventListener('change',e=>{if(!MD[e.target.id])refit()});$('vBuild').addEventListener('click',e=>{if(e.target.closest('.seg'))refit()});
 function stepDesign(id,d){
+  if(id==='bI'||id==='kN'){const L=id==='bI'?bdList():KNL,i=L.indexOf(id==='bI'?dn(id):kbRing()),n=L[i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length];if(id==='kN')kbFrom(n);else $(id).value=NO(n);$('kNMsg').textContent='';refresh();return}
   if(id==='oN'||id==='iN'){mxAsk().then(ok=>{if(!ok)return;const L=mxList(id),i=L.indexOf(dn(id));$(id).value=NO(L[i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length]);refresh()});return}
   if(MD[id])S[MD[id]]=2;const L=MD[id]?pickList(id).l:TRL;const cur=dn(id);let i=L.indexOf(cur);
   i=i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length;
@@ -568,6 +600,151 @@ let A=1,B=40,k=2;for(let i=0;i<60;i++){k=(A+B)/2;if(Math.pow(1-Math.pow(.5,k),1/
 return u=>lo+(hi-lo)*Math.pow(1-Math.pow(1-u,k),1/k);
 }
 const arcMid=(w,hi,lo)=>{const s=hi-lo;if(s<=0)return hi;if(s>=w)return lo+s*.866;const r=(w*w+s*s)/(2*s);return hi-(r-Math.sqrt(r*r-w*w/4))};
+// ---------- designs measured again: arched tops, two leaves drawn as one picture, and doors that carry a border of their own ----------
+Object.assign(TOP,{5354:[[93,72,54,35,21,13,8,0,0,0,8,13,21,35,54,72,93]],5406:[[102,78,55,35,22,13,8,0,0,0,8,13,22,35,55,78,102]],5252:[[51,42,32,21,14,8,8,0,0,0,8,8,14,21,32,42,51]],5259:[[72,55,40,26,17,8,8,0,0,0,8,8,17,26,40,55,72]],5276:[[136,94,62,39,24,13,8,0,0,0,8,13,24,39,62,94,136]],5277:[[89,70,51,34,21,13,8,0,0,0,8,13,21,34,51,70,89]],5377:[[110,86,58,38,25,13,8,0,0,0,8,13,25,38,58,86,110]],5381:[[47,35,26,17,13,8,8,0,0,0,8,8,13,17,26,35,47]],5419:[[34,30,21,13,8,8,0,0,0,0,0,8,8,13,21,30,34]],5431:[[233,154,101,68,42,23,11,7,0,7,11,23,42,68,101,154,233]],5435:[[55,44,34,21,13,8,8,0,0,0,8,8,13,21,34,44,55]],5455:[[140,97,66,41,25,13,8,0,0,0,8,13,25,41,66,97,140]],5468:[[91,71,49,34,21,13,8,0,0,0,8,13,21,34,49,71,91]],5482:[[76,59,42,30,17,8,8,0,0,0,8,8,17,30,42,59,76]],5536:[[81,65,47,30,19,13,8,0,0,0,8,13,19,30,47,65,81]],3720:[[93,72,52,34,21,13,8,0,0,0,8,13,21,34,52,72,93]],3721:[[89,68,48,32,21,10,8,0,0,0,8,10,21,32,48,68,89]],3749:[[136,103,72,49,30,17,8,0,0,0,8,17,30,49,72,103,136]],3761:[[72,57,40,26,17,9,8,0,0,0,8,9,17,26,40,57,72]],3592:[[51,39,29,21,13,8,8,0,0,0,8,8,13,21,29,39,51]],4151:[[199,113,69,44,26,17,8,4,0,4,8,17,26,44,69,113,199]],5346:[[303,210,158,124,97,69,45,21,0,21,45,69,97,124,158,210,303]],3599:[[55,44,34,21,15,8,8,0,0,0,8,8,15,21,34,44,55]],5340:[[131,119,78,51,30,17,8,0,0,0,8,17,30,51,78,119,131]],3757:[[38,30,21,17,8,8,4,0,0,0,4,8,8,17,21,30,38]],3821:[[200,146,104,68,40,21,8,0,0,0,8,21,40,68,104,146,200]],5376:[[250,226,204,182,162,143,125,108,92,77,63,50,38,27,17,8,0]],5470:[[178,178,174,165,153,142,127,110,91,68,50,34,21,13,8,7,0]],5601:[[119,106,92,79,68,59,47,38,30,25,17,13,8,8,8,0,0]],5268:[[119,107,93,76,64,52,42,34,25,21,13,8,8,8,0,0,0]],5269:[[0,0,0,8,8,8,13,21,25,34,42,52,64,76,93,107,119]],5281:[[0,0,0,0,0,6,8,8,13,20,25,35,44,58,72,94,110]],5297:[[203,179,153,130,110,93,76,63,49,38,25,20,13,8,8,0,0]],3688:[[0,0,4,8,8,8,13,17,23,30,34,42,49,55,66,76,85]],5516:[[34,30,25,21,19,17,13,13,8,8,8,8,8,0,0,0,0]]});Object.assign(PT,{3744:[[0,497],[503,1000]],5404:[[0,500],[500,1000]],5295:[[0,500],[500,1000]],3634:[[0,500],[500,1000]]});
+Object.assign(LV,{3636:[149,72,702,856,149,72,702,856],3684:[126,51,747,898,126,51,747,898],3669:[87,64,235,881,436,55,477,890],3648:[70,59,413,881,517,59,413,881],3677:[273,0,727,1000,273,0,727,1000],3716:[304,246,696,754,304,246,696,754],3762:[0,0,736,1000,0,0,736,1000],3787:[487,59,513,941,487,59,513,941],3604:[326,0,674,1000,326,0,674,1000],3529:[112,110,358,890,493,110,351,890],884:[343,358,487,642,343,358,487,642],912:[164,199,300,801,540,199,300,801],2809:[177,292,319,708,504,292,323,708],2848:[24,4,435,809,500,4,435,809],3306:[195,256,301,744,504,256,305,744],3328:[212,261,305,739,530,261,305,739],3516:[299,42,266,958,729,42,271,958],3528:[135,153,341,847,524,153,341,847],3530:[233,292,251,695,511,292,256,695],3584:[136,203,335,797,524,203,340,797],3594:[0,132,419,868,581,132,419,868],3598:[0,0,555,1000,0,0,555,1000],3626:[250,0,254,722,513,0,254,722],3643:[284,180,216,805,521,180,212,805],3679:[258,262,229,724,521,276,220,692],675:[4,46,470,954,4,46,470,954],705:[258,6,742,994,258,6,742,994],707:[339,6,661,994,339,6,661,994],709:[309,6,691,994,309,6,691,994],710:[309,6,691,994,309,6,691,994],712:[322,6,678,987,322,6,678,987],714:[347,6,653,987,347,6,653,987],875:[4,11,788,989,4,11,788,989],880:[318,6,364,994,318,6,364,994],881:[318,6,364,994,318,6,364,994],883:[335,6,665,994,335,6,665,994],886:[4,7,695,993,4,7,695,993],889:[4,37,292,963,703,5,297,957],1058:[258,6,492,994,258,6,492,994],1062:[403,206,475,774,403,206,475,774],1180:[4,7,280,993,716,7,284,993],3651:[195,0,301,1000,504,0,301,1000],1413:[284,4,716,996,284,4,716,996],2072:[7,229,410,771,583,229,417,771],2753:[8,4,699,992,8,4,699,992],2889:[46,140,414,860,539,140,421,860],3351:[7,267,489,733,504,267,481,733],3392:[8,233,426,767,574,233,426,767],3455:[320,4,680,996,320,4,680,996],3557:[393,4,607,945,393,4,607,945],3585:[333,153,667,847,333,153,667,847],3603:[324,0,676,1000,324,0,676,1000],2218:[119,4,373,996,513,4,369,996],2075:[165,4,326,996,513,4,326,996],3591:[0,0,428,1000,572,0,428,1000],3602:[0,0,491,1000,509,0,491,1000],3605:[0,0,492,1000,508,0,492,1000],3606:[0,0,492,1000,508,0,492,1000],3610:[0,0,492,1000,508,0,492,1000],3621:[0,0,472,1000,528,0,472,1000],3690:[0,0,496,1000,504,0,496,1000],3696:[0,0,485,1000,515,0,485,1000],3702:[0,0,486,1000,514,0,486,1000],3758:[0,0,461,975,622,4,378,996],2216:[4,4,496,996,504,4,496,996],3644:[0,0,703,1000,0,0,703,1000],2752:[148,5,351,990,499,5,351,990]});Object.assign(TOP,{3636:[[74,67,47,32,20,12,5,2,0,2,5,12,22,32,47,67,79]],3684:[[47,38,28,19,9,5,0,0,0,0,0,5,9,19,28,38,47]],3669:[[48,48,44,38,34,29,26,24,19,14,13,10,6,5,0,0,0],[0,0,0,0,0,0,5,5,10,14,19,25,33,39,48,57,62]],3648:[[125,117,102,87,76,62,53,43,34,24,19,14,10,5,0,0,0],[0,0,0,5,10,14,19,24,34,43,53,62,76,87,102,117,125]],2848:[[73,73,63,57,48,42,37,31,26,21,16,12,10,10,10,0,0],[0,0,10,10,10,12,16,21,26,31,37,42,48,57,63,73,73]],3530:[[91,86,77,67,55,45,37,30,24,18,12,12,12,0,0,0,0],[0,0,0,0,12,12,12,18,24,30,37,49,55,67,76,91,98]],3626:[[115,106,95,81,68,54,47,41,30,25,20,14,14,14,0,0,0],[0,0,0,14,14,14,20,25,30,41,47,59,68,81,95,106,115]],3643:[[30,26,24,18,18,12,12,12,12,12,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,12,12,12,12,12,18,18,24,27,30]],880:[[88,71,51,35,24,12,12,0,0,0,12,12,18,35,51,71,82]],881:[[122,94,62,37,23,12,12,0,0,0,12,12,23,43,64,100,128]],3651:[[176,176,169,162,153,141,126,106,85,67,49,33,21,14,14,0,0],[0,0,14,14,21,33,49,67,85,106,126,141,153,162,169,176,176]],3392:[[83,75,50,32,19,11,11,0,0,0,11,11,19,32,50,80,88],[83,75,50,32,17,11,11,0,0,0,11,11,19,32,50,80,88]]});const OPC={3677:[0,0,250,1000],3716:[0,246,228,754],3762:[816,0,184,1000],3787:[0,0,273,1000],3604:[0,0,312,1000],884:[114,373,225,622],912:[0,343,117,648],2809:[4,292,128,708],3306:[4,256,174,744],3328:[47,261,123,739],3516:[5,4,187,992],3528:[43,153,48,847],3530:[5,373,210,627],3584:[0,203,110,797],3598:[597,0,403,1000],3626:[4,98,85,624],3643:[0,176,191,824],3679:[0,226,178,774],705:[4,6,246,994],707:[4,6,331,994],709:[4,6,275,994],710:[4,6,301,994],712:[4,6,305,994],714:[4,13,326,987],875:[801,11,199,979],880:[4,105,309,895],881:[4,173,301,827],883:[4,6,301,994],886:[720,7,280,993],889:[373,117,280,766],1058:[4,236,203,758],1062:[165,219,216,748],3651:[0,42,186,958],1413:[10,4,265,996],2753:[714,4,286,996],3455:[8,4,266,996],3557:[9,4,299,996],3585:[0,153,291,847],3603:[0,0,302,1000],2218:[4,4,102,996],2075:[4,4,140,996],3644:[719,0,281,1000],2752:[4,10,140,990]},OTC={3716:[304,0,696,208],3529:[7,4,993,102],3306:[4,4,996,242],3528:[5,4,995,110],3584:[94,0,812,165],3594:[0,0,1000,92],3679:[0,0,1000,190],3351:[7,4,993,258],3585:[0,0,1000,148]};[3669,3648,3529,912,2809,2848,3306,3328,3516,3528,3530,3584,3594,3626,3643,3679,889,1180,3651,2072,2889,3351,3392,2218,2075,3591,3602,3605,3606,3610,3621,3690,3696,3702,3758,2216,2752].forEach(n=>ONES.delete(n));[3636,3684,3677,3716,3762,3787,3604,884,3598,675,705,707,709,710,712,714,875,880,881,883,886,1058,1062,1413,2753,3455,3557,3585,3603,3644].forEach(n=>{ONES.add(n);FLP.add(n)}); // several pieces in one picture: leaves, side panel, transom
+const ownP=n=>OPC[n]&&src(n,...OPC[n].map(v=>v/1000)),ownT=()=>OTC[S.n]&&!(S.bd===1&&dn('bI'))&&!dn('pN')&&S.trStyle==='band'?src(S.n,...OTC[S.n].map(v=>v/1000)):null;
+[3634,3744,5295,5404].forEach(n=>{PK.add(n);ONES.delete(n)});[3688,5268,5269,5281,5297,5376,5470,5516,5601].forEach(n=>ONES.delete(n));
+const HM=new Set([5269,5281,3688]); // half of an arched pair, high on its left: the left leaf is the mirrored one
+const KN={6:[127,68,873,932],1261:[127,64,873,936],5200:[178,72,822,928],5331:[161,81,839,919],3503:[119,42,881,941],3588:[138,72,862,928],5530:[109,59,891,941],5491:[135,64,865,936],5229:[144,68,856,932],5266:[164,93,836,903],5271:[169,93,845,907],5272:[220,89,780,907],5290:[122,59,878,936],5296:[154,55,846,936],5303:[145,76,855,924],5337:[144,59,856,936],5343:[129,81,871,919],5385:[174,81,835,919],5403:[155,64,845,936],5413:[104,51,896,949],5420:[178,102,822,898],5425:[69,34,931,966],5430:[152,68,848,932],5474:[152,64,837,936],5506:[104,55,896,945],3631:[143,47,857,953],3685:[144,59,856,941],3719:[134,55,866,945],3754:[153,68,847,932],5401:[118,72,882,928],3500:[173,72,837,932],482:[196,81,814,915],1239:[157,72,843,928],2040:[147,72,853,928],4529:[118,59,882,936],5187:[163,59,847,936],1244:[206,93,804,907],1373:[88,38,882,949],1474:[98,47,902,953],1574:[157,81,843,919],1675:[157,81,843,924],1863:[176,72,824,928],1896:[196,76,804,924],1299:[206,97,794,907],1920:[147,72,863,928],1929:[196,97,814,898],1949:[157,81,843,924],1952:[225,89,784,911],2067:[127,64,882,941],2546:[169,93,831,911],3317:[103,51,897,949],3369:[153,81,847,919],3521:[168,76,841,928],3524:[158,68,842,932],3536:[144,72,856,928],3561:[186,93,814,907],2990:[138,102,854,894],3724:[121,89,879,911],3547:[84,72,916,928]};const KNL=Object.keys(KN).map(Number); // where the inside of the border starts, in thousandths: left, top, right, bottom
+const knOf=n=>KN[n]&&!TOP[n]&&!PT[n]&&!LV[n]?KN[n]:null;
+// the drawing a leaf shows: its own, only the inside of it, or another design set inside its border
+const bdN=()=>S.bd===1&&dn('bI')||S.n;
+function bdSrc(o,c){const n=S.n,k=knOf(n);if(S.bd&&k){const m=S.bd===1&&dn('bI');if(m){o.s=PT[m]?src(m,PT[m][PK.has(m)?c.i:0][0]/1000,0,(PT[m][PK.has(m)?c.i:0][1]-PT[m][PK.has(m)?c.i:0][0])/1000,1):leaf(m,c.i);if(PK.has(m)||LV[m])o.m=false}else{const z=o.s;o.s={im:z.im,mix:z.mix,x:z.x+z.w*k[0]/1000,y:z.y+z.h*k[1]/1000,w:z.w*(k[2]-k[0])/1000,h:z.h*(k[3]-k[1])/1000}}}if(HM.has(n)&&!(S.bd&&k))o.m=!o.m;return o}
+const kbRing=()=>S.kb&&S.kb[0]==='K'?+S.kb.slice(1):0;
+// ---------- border (kinar) round any drawing, on the sides the customer picks ----------
+// S.kb = pattern ('' = none), S.ks = sides: 1 top, 2 bottom, 4 right (hinge side when there are two leaves), 8 left (handle side); S.kn = how many sides were asked for
+const KBT=[['dots','دواير'],['dia','معينات'],['star','نجوم'],['leaf','ورق شجر'],['tri','مثلثات'],['slot','خطوط']],KBS=[1,2,4,8];
+const kbBits=n=>KBS.filter(b=>n&b).length;
+function kbSide(k,i){ // k: l leaf, p panel, t transom; i: 0 left one, 1 right one -> [top,bottom,left,right]
+  const s=S.ks,two=S.leaves===2;return[!!(s&1),!!(s&2),!!(k==='t'&&two?s&4:two&&!i?s&4:s&8),!!(k==='t'&&two?s&4:two&&!i?s&8:s&4)]}
+function kbMotif(t,b,p){ // one opening round 0,0: x along the border, y across it
+  const C=(r,n)=>Array.from({length:n},(_,i)=>[r*Math.cos(i*2*Math.PI/n),r*Math.sin(i*2*Math.PI/n)]);
+  if(t==='dots')return C(b*.3,48);if(t==='dia')return[[Math.min(b*.42,p*.42),0],[0,b*.31],[-Math.min(b*.42,p*.42),0],[0,-b*.31]];
+  if(t==='star')return Array.from({length:16},(_,i)=>{const r=b*(i%2?.235:.345),a=i*Math.PI/8;return[r*Math.cos(a),r*Math.sin(a)]});
+  if(t==='leaf'){const L=p*.42,o=[];for(let i=0;i<=20;i++)o.push([-L+2*L*i/20,b*.27*Math.sin(Math.PI*i/20)]);for(let i=19;i>0;i--)o.push([-L+2*L*i/20,-b*.27*Math.sin(Math.PI*i/20)]);return o}
+  if(t==='tri')return[[-p*.62,b*.28],[p*.62,b*.28],[0,-b*.3]];
+  if(t==='slot'){const L=(p-b*.8)/2,r=b*.13,o=[];for(let i=0;i<=12;i++){const a=-Math.PI/2+Math.PI*i/12;o.push([L-r+r*Math.cos(a),r*Math.sin(a)])}for(let i=0;i<=12;i++){const a=Math.PI/2+Math.PI*i/12;o.push([-L+r+r*Math.cos(a),r*Math.sin(a)])}return o}
+  return null}
+function kbGeo(k,i,w,h,F,ov=0){ // all in cm, y down from the top of a w x h box; F(u) = height of the piece above its bottom (arched tops)
+  if(!S.kb||(k!=='l'&&!$('kbAll').checked))return null;const rg=kbRing(),kn=rg&&knOf(rg);if(rg&&!kn)return null;const sd=kbSide(k,i),[T,B,L,R]=sd;if(!T&&!B&&!L&&!R)return null;
+  const top=F||(()=>h),pl=S.kb==='plain',cap=Math.min((w-2*ov)*(L&&R?.35:.5),(Math.min(top(0),top(1))-2*ov)*(T&&B?.35:.5)),b0=pl?num('kbM',.5,60,5):num('kbW',2,30,6),m0=pl?0:num('kbM',0,60,0),ks=Math.min(1,cap/(b0+m0)),b=b0*ks,o1=ov+m0*ks,q=b+o1,c=o1+b/2,x0=L?q:0,x1=w-(R?q:0),bt=B?q:0,tt=T?q:0,N=F?80:1;
+  const SA=F?Array.from({length:241},(_,j)=>[w*j/240,top(j/240)]):null,env=(x,d)=>{let v=top(Math.min(1,Math.max(0,x/w)))-d;for(const p of SA){const e=Math.abs(p[0]-x);if(e<=d)v=Math.min(v,p[1]-Math.sqrt(d*d-e*e))}return v};
+  const line=(a,z,d)=>Array.from({length:N+1},(_,j)=>{const x=a+(z-a)*j/N;return[x,F&&d?h-env(x,d):h-top(x/w)+d]});
+  const out=[...line(0,w,0),[w,h],[0,h]],inn=[...line(x0,x1,tt),[x1,h-bt],[x0,h-bt]],holes=[],ring=[];let at=null,PL=0;
+  if(F&&T){const P=[];if(L)P.push([c,h-(B?q:0)]);for(let j=0;j<=120;j++){const x=(L?c:0)+(w-(R?c:0)-(L?c:0))*j/120;P.push([x,h-env(x,c)])}if(R)P.push([w-c,h-(B?q:0)]);const S0=[0];for(let j=1;j<P.length;j++)S0.push(S0[j-1]+Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1]));PL=S0[S0.length-1];
+    const pos=s=>{s=Math.min(PL,Math.max(0,s));let a=1,z=P.length-1;while(a<z){const m=(a+z)>>1;S0[m]<s?a=m+1:z=m}const f=(s-S0[a-1])/(S0[a]-S0[a-1]||1);return[P[a-1][0]+(P[a][0]-P[a-1][0])*f,P[a-1][1]+(P[a][1]-P[a-1][1])*f]};
+    at=(s,t)=>{const p=pos(s),a=pos(s-b*.35),z=pos(s+b*.35),l=Math.hypot(z[0]-a[0],z[1]-a[1])||1;return[p[0]+(z[1]-a[1])/l*t,p[1]-(z[0]-a[0])/l*t,Math.atan2(z[1]-a[1],z[0]-a[0])]}}
+  if(rg){const d=D[rg-1],kx0=kn[0]/1000,ky0=kn[1]/1000,kx1=kn[2]/1000,ky1=kn[3]/1000,yb=h-o1-b,ey=o=>o?q:0;
+    const strip=(hz,x,y,len,sx,sy,sw,sh)=>{if(len<=0)return;const nat=hz?sw*d[3]/(sh*d[4])*b:sh*d[4]/(sw*d[3])*b,k=Math.max(1,Math.round(len/nat)),u=Math.min(1,len/k/nat),f=u<.75?u:1;for(let i=0;i<k;i++)ring.push(hz?{r:[sx+sw*(1-f)/2,sy,sw*f,sh],x:x+i*len/k,y,w:len/k,h:b}:{r:[sx,sy+sh*(1-f)/2,sw,sh*f],x,y:y+i*len/k,w:b,h:len/k})};
+    if(at){const nat=(kx1-kx0)*d[3]/(ky0*d[4])*b,k=Math.max(1,Math.round(PL/nat));for(let i=0;i<k;i++)ring.push({r:[kx0,0,kx1-kx0,ky0],s0:i*PL/k,s1:(i+1)*PL/k,x:0,y:0,w:PL/k,h:b,bend:1})}else if(T)strip(1,ey(L),o1,w-ey(L)-ey(R),kx0,0,kx1-kx0,ky0);if(B)strip(1,ey(L),yb,w-ey(L)-ey(R),kx0,ky1,kx1-kx0,1-ky1);
+    const vy=x=>(T?o1+b:0)+(F?h-top(x/w):0);if(!at&&L)strip(0,o1,vy(o1+b/2),h-ey(B)-vy(o1+b/2),0,ky0,kx0,ky1-ky0);if(!at&&R)strip(0,w-o1-b,vy(w-o1-b/2),h-ey(B)-vy(w-o1-b/2),kx1,ky0,1-kx1,ky1-ky0);
+    [[!at&&T&&L,o1,o1,0,0,kx0,ky0,1],[!at&&T&&R,w-o1-b,o1,kx1,0,1-kx1,ky0,1],[B&&L,o1,yb,0,ky1,kx0,1-ky1],[B&&R,w-o1-b,yb,kx1,ky1,1-kx1,1-ky1]].forEach(z=>{if(z[0])ring.push({r:z.slice(3,7),x:z[1],y:z[2],w:b,h:b,t:z[7]})});
+    }
+  else if(!pl){const pit=b*({dots:.95,dia:1.05,star:1.02,leaf:1.7,tri:.8,slot:5}[S.kb]);
+    const run=P=>{const D=[0];for(let j=1;j<P.length;j++)D.push(D[j-1]+Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1]));const len=D[D.length-1];if(len<b*.7)return;const m=Math.max(1,Math.round(len/pit)),p=len/m;
+      for(let k=0,j=1;k<m;k++){const s=(k+.5)*p;while(j<P.length-1&&D[j]<s)j++;const A=P[j-1],Z=P[j],f=(s-D[j-1])/(D[j]-D[j-1]||1),dx=(Z[0]-A[0])/(D[j]-D[j-1]||1),dy=(Z[1]-A[1])/(D[j]-D[j-1]||1),x=A[0]+(Z[0]-A[0])*f,y=A[1]+(Z[1]-A[1])*f,g=S.kb==='tri'&&k%2?-1:1;holes.push(kbMotif(S.kb,b,p).map(z=>[x+z[0]*dx-z[1]*g*dy,y+z[0]*dy+z[1]*g*dx]))}};
+    const e=(on)=>on?q:ov+b*.12,yT=x=>h-top(x/w);
+    if(at)run(Array.from({length:301},(_,j)=>at(PL*j/300,0)));else if(T)run([0,1].map(t=>[e(L)+(w-e(R)-e(L))*t,c]));if(B)run([[e(L),h-c],[w-e(R),h-c]]);
+    if(!at&&L)run([[c,yT(c)+e(T)],[c,h-e(B)]]);if(!at&&R)run([[w-c,yT(w-c)+e(T)],[w-c,h-e(B)]]);
+    const cr=S.kb==='dia'||S.kb==='star'?S.kb:'dots';[[!at&&T&&L,c,c],[!at&&T&&R,w-c,c],[B&&L,c,h-c],[B&&R,w-c,h-c]].forEach(z=>{if(z[0])holes.push(kbMotif(cr,b*.9,b).map(a=>[a[0]+z[1],a[1]+z[2]]))})}
+  return{x:x0,y:tt,w:x1-x0,h:h-tt-bt,bt,F:F?v=>(tt?env(x0+v*(x1-x0),tt):top((x0+v*(x1-x0))/w))-bt:null,at,out,inn,holes,ring,rg,b,o1,W:w,H:h}}
+const kbLine=K=>{const g=Math.min(.6,K.b*.12),n=K.inn.length-2,A=K.inn;return[K.inn,A.map((z,i)=>[z[0]+(z[0]<K.x+K.w/2?(K.x?-g:0):(K.W-K.x-K.w>.01?g:0)),z[1]+(i<n?(K.y?-g:0):(K.bt?g:0))])]}
+function kbDraw(ctx,K,x,y,sc){ // the border over the picture: metal dark, openings light
+  if(!K)return;const P=q=>{q.forEach((z,i)=>ctx[i?'lineTo':'moveTo'](x+z[0]*sc,y+z[1]*sc));ctx.closePath()};
+  ctx.save();ctx.fillStyle='#050506';ctx.beginPath();P(K.out);P(K.inn);ctx.fill('evenodd');ctx.fillStyle='#dfe7ee';ctx.beginPath();K.holes.forEach(P);ctx.fill();
+  if(K.rg){for(const z of K.ring){const s=src(K.rg,...z.r);if(!z.bend){part(ctx,s,x+z.x*sc,y+z.y*sc,z.w*sc,z.h*sc);continue}
+      ctx.save();ctx.beginPath();P(K.out);P(K.inn);ctx.clip('evenodd');const n=Math.max(4,Math.round(z.w*sc/2));for(let i=0;i<n;i++){const p=K.at(z.s0+(z.s1-z.s0)*(i+.5)/n,0),W=z.w*sc/n*1.6;ctx.save();ctx.translate(x+p[0]*sc,y+p[1]*sc);ctx.rotate(p[2]);part(ctx,{im:s.im,x:s.x+s.w*i/n,y:s.y,w:s.w/n,h:s.h},-W/2,-z.h*sc/2,W,z.h*sc);ctx.restore()}ctx.restore()}ctx.fillStyle='#050506';ctx.beginPath();kbLine(K).forEach(P);ctx.fill('evenodd')}
+  ctx.restore()}
+function kbUI(){const m=!S.kb?0:S.kb==='plain'?1:2,rg=kbRing();$('kbOn').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===m)));$('kbBox').classList.toggle('hide',!m);
+  $('arcSwap').classList.toggle('hide',!circ(S.n)||(S.bd===1&&!!dn('bI')));const k=knOf(S.n);$('bdSet').classList.toggle('hide',!k);if(k){$('bdM').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===(S.bd||0))));$('bdRow').classList.toggle('hide',S.bd!==1)}
+  if(!m)return;$('kbDeco').classList.toggle('hide',m!==2);$('kbMl').textContent=m===1?'عايز الكينار المسمط كام سنتي؟':'مسمط بره الزخرفة كام سنتي؟ (صفر يعني من غير)';
+  $('kbN').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===S.kn)));$('kbWh').classList.toggle('hide',S.kn===4);
+  const two=S.leaves===2;$('kbS').querySelectorAll('button').forEach(b=>{const v=+b.dataset.v;b.setAttribute('aria-pressed',String(!!(S.ks&v)));if(v===4)b.textContent=two?'ناحية المفصلة':'يمين';if(v===8)b.textContent=two?'ناحية المقبض':'شمال'});
+  $('kbAllR').classList.toggle('hide',!S.sides&&!($('tr').checked&&!$('arc').checked));$('kbT').querySelectorAll('button').forEach(b=>{const on=b.dataset.v==='K'?!!rg:b.dataset.v===S.kb;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+  $('kNRow').classList.toggle('hide',!rg);if(rg){const i=KNL.indexOf(rg);$('kNCnt').textContent='كينار باب من الكتالوج، قلّب بالأسهم ('+(i+1)+' من '+KNL.length+')'}}
+const kbNat=n=>{const k=knOf(n),G=geo(),w=G.cols.find(c=>c.k==='l').uw-2*G.f;return k?Math.round(Math.min(20,Math.max(3,(k[0]+1000-k[2])/2000*w))*10)/10:6};
+function kbFrom(n){S.kb='K'+n;$('kN').value=NO(n);$('kbW').value=kbNat(n)}
+function bdSet(v){const was=S.bd;S.bd=v;if(v===1){kbFrom(S.n);S.kn=4;S.ks=15;$('kbM').value=0;if(!dn('bI')){const L=bdList();$('bI').value=NO(L[0])}}else if(v===2){if(!S.kb||kbRing()===S.n){S.kb='dots';$('kbW').value=6;$('kbM').value=0}if(!S.kn){S.kn=4;S.ks=15}}else if(was)S.kb=''}
+let BDL=null;function bdList(){if(!BDL||BDL.n!==S.n){const t=tall(S.n);BDL={n:S.n,l:O_ONE.filter(n=>n!==S.n&&D[n-1]&&!TOP[n]&&!NOP.has(n)&&!knOf(n)&&Math.abs(Math.log(tall(n)/t))<.3)}}return BDL.l}
+function kbTiles(){const t=$('kbT'),o=[S.kb,S.ks,S.leaves],wv=$('kbW').value;t.textContent='';for(const[v,n]of[...KBT,['K','من باب تاني']]){const b=document.createElement('button');b.type='button';b.className='tile';b.dataset.v=v;const c=document.createElement('canvas');c.width=240;c.height=90;c.setAttribute('aria-hidden','true');if(v==='K'&&!D.length)continue;S.kb=v==='K'?'K5385':v;S.ks=1;S.leaves=1;$('kbW').value=6;const mv=$('kbM').value;$('kbM').value=0;const x=c.getContext('2d');x.fillStyle='#dfe7ee';x.fillRect(0,0,240,90);if(v==='K'){const im=sheet(D[5384][0]),go=()=>{const q=[S.kb,S.ks,S.leaves,$('kbW').value,$('kbM').value];S.kb='K5385';S.ks=1;S.leaves=1;$('kbW').value=6;$('kbM').value=0;kbDraw(x,kbGeo('l',0,24,60),0,15,10);[S.kb,S.ks,S.leaves]=q;$('kbW').value=q[3];$('kbM').value=q[4]};if(im.complete&&im.naturalWidth)go();else im.addEventListener('load',go,{once:true})}else kbDraw(x,kbGeo('l',0,24,60),0,15,10);$('kbM').value=mv;b.append(c,n);t.append(b)}[S.kb,S.ks,S.leaves]=o;$('kbW').value=wv}
+const kbDef={4:15,3:13,2:3,1:1};function kbSet(n){S.kn=n;if(n===0){S.kb='';return}if(!S.kb)S.kb='dots';if(kbBits(S.ks)!==n)S.ks=kbDef[n]}
+$('kbOn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v;if(!v){S.kb='';S.bd=0}else{kbSet(S.kn||4);if(v===1){if(S.kb!=='plain'){S.kb='plain';if(num('kbM',0,60,0)<1)$('kbM').value=5}}else if(S.kb==='plain'){S.kb='dots';$('kbM').value=0}if(knOf(S.n)&&!S.bd)S.bd=2}refresh()});
+$('kbN').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kbSet(+b.dataset.v);refresh()});
+let kbLast=[];$('kbS').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v;if(S.ks&v)return;let has=KBS.filter(z=>S.ks&z).sort((a,z)=>kbLast.indexOf(a)-kbLast.indexOf(z));while(has.length>=S.kn)has.shift();S.ks=has.reduce((a,z)=>a|z,v);kbLast=kbLast.filter(z=>z!==v).concat(v);refresh()});
+$('kbT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='K')kbFrom(kbRing()||(knOf(S.n)&&S.bd!==2?S.n:KNL[0]));else S.kb=b.dataset.v;refresh()});
+const kbTxt=()=>{if(!S.kb)return'';const rg=kbRing(),pl=S.kb==='plain',m=num('kbM',0,60,pl?5:0);return'كينار '+(pl?'مسمط '+fmt(m)+' سم':(rg?'من تصميم '+TX(rg):KBT.find(z=>z[0]===S.kb)[1])+' عرض '+fmt(num('kbW',2,30,6))+' سم'+(m?'، وبراه مسمط '+fmt(m)+' سم':''))+'، '+(S.kn===4?'من الأربع نواحي':'من '+KBS.filter(b=>S.ks&b).map(b=>({1:'فوق',2:'تحت',4:S.leaves===2?'ناحية المفصلة':'اليمين',8:S.leaves===2?'ناحية المقبض':'الشمال'})[b]).join(' و'))};
+const bdTxt=()=>knOf(S.n)?S.bd===1&&dn('bI')?'الرسمة اللي جوه الكينار: تصميم '+TX(dn('bI')):S.bd===2?'من غير الكينار الأصلي للتصميم':'':'';
+$('kbM5').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('kbM').value=b.dataset.v;refresh()});
+$('bdM').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bdSet(+b.dataset.v);refresh()});
+$('kN').addEventListener('change',()=>{const n=dn('kN');if(n&&knOf(n)){$('kNMsg').textContent='';kbFrom(n)}else $('kNMsg').textContent='التصميم ده مالوش كينار لوحده. قلّب بالأسهم وهتلاقي اللي ليهم.';refresh()});
+['kbW','kbM','bI','txSize','txRot'].forEach(i=>$(i).addEventListener('input',()=>refresh()));$('kbAll').addEventListener('change',()=>refresh());$('txDup').addEventListener('change',()=>refresh());
+// without the box frames: the sheets alone, close together, at the same scale
+function geoV(){const G=geo();if(!S.nb)return G;const f=1,F=G.f,cols=G.cols.map(c=>({...c,uw:c.uw-2*F+2*f})),uh=G.lhIn+2*f+(G.seat?G.sh+f:0),tuh=G.tuh-2*F+2*f,W=cols.reduce((s,c)=>s+c.uw,0),H=uh+(G.tr?tuh:0);return{...G,f,a:0,g:0,gaps:G.gaps.map(()=>0),cols,uh,tuh,W,H,lW:W-2*f*cols.length,lH:G.lhIn+(G.seat?G.sh:0)+(G.tr?tuh-2*f:0)}}
+$('nbBtn').addEventListener('click',()=>{S.nb=S.nb?0:1;$('nbBtn').textContent=S.nb?'رجّع العلب':'شيل العلب';$('nbBtn').setAttribute('aria-pressed',String(!!S.nb));draw();summary()});
+
+// ---------- writing: one plan of where every word goes, used by the picture and by the cutting file ----------
+function wrBoxes(G,ox,oy,sc){ // the sheets of the door; x,y,w,h = where words may go (inside the border), X,Y = the sheet's own corner
+  const A=G.a,g=G.g,f=G.f,B=[],y=A+g+(G.tr?G.tuh+g:0),iy=y+f,sh=G.seat?Math.min(G.sh,G.uh*.45):0,lh=G.uh-2*f-(sh?sh+f:0);let xx=A+G.gaps[0];
+  const add=(nm,k,i,x,y,w,h,Y)=>{const K=k==='s'?null:kbGeo(k,i,w,h);B.push({nm,k,i,X:ox+x*sc,Y:oy+(Y===undefined?y:Y)*sc,x:ox+(x+(K?K.x:0))*sc,y:oy+(y+(K?K.y:0))*sc,w:(K?K.w:w)*sc,h:(K?K.h:h)*sc})};
+  const C=G.cols.map((c,i)=>{const o={k:c.k,c,x:xx,u:c.uw};xx+=c.uw+G.gaps[i+1];return o});
+  C.forEach((o,i)=>{const c=o.c,w=c.uw-2*f,ly=G.arc?iy+G.arc.hi-G.arc.lo:iy;add(c.k==='p'?'PANEL '+(c.r?2:1):'LEAF '+(c.i+1),c.k,c.k==='p'?+!!c.r:c.i,o.x+f,ly,w,lh-(ly-iy),c.k==='l'?iy:ly);if(sh)add('SEAT '+(i+1),'s',0,o.x+f,iy+lh+f,w,sh)});
+  if(G.tr){const Q=trGroups(C,S.trSplit);Q.forEach((c,i)=>{const one=Q.length===1,x=one?A+g+f:c[0].x+f,e=one?G.W-A-g-f:c[c.length-1].x+c[c.length-1].u-f;const s=kbTr(c);add('TRANSOM'+(one?'':' '+(i+1)),s[0],s[1],x,A+g+f,e-x,G.tuh-2*f)})}
+  return B}
+const kbTr=c=>c.length===1?[c[0].k==='p'?'p':'l',c[0].k==='p'?+!!c[0].c.r:c[0].c.i]:['t',0];
+const wrOne=t=>t.replace(/\s+/g,' ').trim();
+function wrThree(t){const w=wrOne(t).split(' ');if(w.length<3)return medLines(t);let b=null,bd=1e9;for(let i=1;i<w.length-1;i++)for(let j=i+1;j<w.length;j++){const L=[w.slice(0,i),w.slice(i,j),w.slice(j)].map(z=>z.join(' ')),d=Math.max(...L.map(z=>z.length))*3-Math.min(...L.map(z=>z.length));if(d<bd){bd=d;b=L}}return b}
+let WRC=null;const wrCtx=()=>WRC||(WRC=document.createElement('canvas').getContext('2d'));
+const wrFont=(x,fs,font)=>x.font='700 '+fs+'px "'+font+'", Amiri, Cairo, serif';
+function wrSize(l,font){const x=wrCtx();wrFont(x,200,font);x.textBaseline='alphabetic';x.textAlign='center';x.direction='rtl';const m=x.measureText(l),a=m.actualBoundingBoxAscent,d=m.actualBoundingBoxDescent,L=m.actualBoundingBoxLeft,R=m.actualBoundingBoxRight;return{w:Math.max(1,L+R)/200,h:Math.max(1,a+d)/200,dy:(a-d)/2/200,dx:(L-R)/2/200}} // per 1px of type; dx,dy bring the ink to the middle
+// half the width free for words, at a height dy from the middle
+const WRH={medal:(d,x,y)=>.8*x*Math.sqrt(Math.max(.08,1-d*d/(y*y*.72))),halo:(d,x,y)=>x*Math.sqrt(Math.max(.3,1-d*d/(y*y*1.4))),square:(d,x,y)=>x-Math.min(x,y)*.26,rect:(d,x,y)=>x-Math.min(x,y)*.26,plate:(d,x,y)=>x-y*.75,dia:(d,x,y)=>Math.max(x*.12,x*.9*(1-d/y)),star:(d,x,y)=>.72*x*Math.sqrt(Math.max(.1,1-d*d/(y*y*.6))),arch:(d,x,y)=>x*.84,hex:(d,x,y)=>x*.9-Math.min(x*.45,y)*.8*d/y};
+WRH.oval=WRH.medal;
+function wrPath(c,s,x,y){c.beginPath();if(s==='medal'||s==='oval')c.ellipse(0,0,x,y,0,0,7);
+  else if(s==='square'||s==='rect'){const r=s==='rect'?Math.min(x,y)*.35:Math.min(x,y)*.12;c.moveTo(-x+r,-y);c.arcTo(x,-y,x,y,r);c.arcTo(x,y,-x,y,r);c.arcTo(-x,y,-x,-y,r);c.arcTo(-x,-y,x,-y,r)}
+  else if(s==='plate'){const r=Math.min(y,x/2);c.moveTo(-x+r,-y);c.lineTo(x-r,-y);c.quadraticCurveTo(x,-y,x,0);c.quadraticCurveTo(x,y,x-r,y);c.lineTo(-x+r,y);c.quadraticCurveTo(-x,y,-x,0);c.quadraticCurveTo(-x,-y,-x+r,-y)}
+  else if(s==='dia'){c.moveTo(0,-y);c.lineTo(x,0);c.lineTo(0,y);c.lineTo(-x,0)}
+  else if(s==='star'){for(let i=0;i<16;i++){const a=i*Math.PI/8-Math.PI/2,r=i%2?.765:1;c[i?'lineTo':'moveTo'](x*r*Math.cos(a),y*r*Math.sin(a))}}
+  else if(s==='arch'){c.moveTo(-x,y);c.lineTo(-x,-y*.25);c.quadraticCurveTo(-x*.95,-y*.72,0,-y);c.quadraticCurveTo(x*.95,-y*.72,x,-y*.25);c.lineTo(x,y)}
+  else if(s==='hex'){const q=Math.min(x*.45,y);c.moveTo(-x+q,-y);c.lineTo(x-q,-y);c.lineTo(x,0);c.lineTo(x-q,y);c.lineTo(-x+q,y);c.lineTo(-x,0)}
+  c.closePath()}
+function wrWords(j){ // size and place of each line inside the shape, round 0,0
+  const n=j.lines.length,s=j.shape,y=s==='arch'?j.ry*.8:j.ry,off=s==='arch'?j.ry*.16:0,slot=(s==='halo'?{1:1.75,2:.95,3:.64}:s==='plate'?{1:1.15,2:.72,3:.5}:{1:1.12,2:.68,3:.46})[n]*y,pos=(s==='halo'?{1:[0],2:[-.5,.5],3:[-.68,0,.68]}:{1:[0],2:[-.38,.4],3:[-.54,0,.54]})[n];
+  return j.lines.map((l,i)=>{const m=wrSize(l,j.font),cy=pos[i]*y;let fs=slot/m.h;for(let k=0;k<6;k++){const hw=WRH[s](Math.abs(cy)+Math.min(slot,m.h*fs)*.3,j.rx,y)*(s==='halo'?.93:1);if(m.w*fs>2*hw)fs=2*hw/m.w}return{l,fs,x:m.dx*fs,y:cy+off+m.dy*fs,w:m.w*fs,h:m.h*fs,cy:cy+off}})}
+function wrPlan(G,ox,oy,sc){const tx=txText();if(!tx)return[];const font=$('txFont').value,shape=$('txShape').value,lay=$('txLayout').value,z=num('txSize',40,220,100)/100,rot=num('txRot',-90,90,0)*Math.PI/180,B=wrBoxes(G,ox,oy,sc),J=[];let pos=$('txPos').value;
+  const L=B.filter(b=>/^LEAF/.test(b.nm)).sort((a,b)=>b.x-a.x),T=B.filter(b=>/^TRANSOM/.test(b.nm)),ML=t=>lay==='inline'?[wrOne(t)]:lay==='three'?wrThree(t):medLines(t),HV=lay==='inline'?splitWords(tx):medLines(tx),raw=splitRaw(tx);
+  if(pos==='auto')pos=T.length?'tr':L.length>1?(HV.length>1?'split':'mid'):'mid';if(pos==='tr'&&!T.length)pos='mid';if((pos==='split'||pos==='span')&&L.length<2)pos='mid';if(pos==='split'&&HV.length<2)pos='span';if(pos==='span'&&raw.length<2)pos='mid';if(pos==='pt'&&!S.tx)pos='mid';
+  const put=(b,lines,rx,ry,cx,cy)=>{ // keep it whole inside its sheet
+    if(shape==='square'){rx*=.95;ry*=lines.length===1?.85:.95}else if(shape==='oval'&&Math.abs(rx-ry)<1e-6)ry=rx*.68;else if(shape==='rect')ry*=lines.length===1?.8:.75;else if(shape==='dia'){rx*=1.15;ry*=1.1}else if(shape==='star')rx=ry=Math.min(rx,ry)*1.12;else if(shape==='hex')ry*=.85;else if(shape==='arch'&&lines.length===1)rx=Math.min(rx,ry*1.4);
+    if(shape==='plate'){const m=lines.map(l=>wrSize(l,font)),r=Math.max(...m.map(a=>a.w))/Math.max(...m.map(a=>a.h));ry=Math.min(ry,rx/Math.max(1.6,r*.62*(lines.length===1?1:.6)+.75))}
+    const c=Math.abs(Math.cos(rot)),s=Math.abs(Math.sin(rot)),e=k=>[(c*rx+s*ry)*k,(s*rx+c*ry)*k],m=Math.min(b.w,b.h)*.03,[a,d]=e(1),k=Math.min(z,(b.w/2-m)/a,(b.h/2-m)/d),[ex,ey]=e(k);
+    J.push({shape,font,lines,rx:rx*k,ry:ry*k,rot,cx:Math.min(b.x+b.w-m-ex,Math.max(b.x+m+ex,cx)),cy:Math.min(b.y+b.h-m-ey,Math.max(b.y+m+ey,cy==='top'?0:cy)),ex,ey,on:[b]})};
+  const leaf=(b,lines,cx,cy)=>{const one=lines.length===1&&lines[0].length>4;let rx=Math.min(b.w*.38,b.h*.19),ry=rx;if(one){rx=Math.min(b.w*.45,b.h*.22);ry=rx*.62}put(b,lines,rx,ry,cx??b.x+b.w/2,cy??(pos==='top'?'top':pos==='bot'?1e9:b.y+b.h*.32))};
+  const wide=(b,lines,cx,cy)=>{const ry=Math.min(b.h*.43,b.w*.4),rx=Math.min(b.w*.44,ry*1.9);put(b,lines,rx,ry,cx??b.x+b.w/2,cy??b.y+b.h/2)};
+  const span=(R,Q,cy)=>{const W=R.x+R.w-Q.x,ly=Math.max(R.y,Q.y),lh=Math.min(R.h,Q.h),cut=(R.x+Q.x+Q.w)/2,gap=(R.x-Q.x-Q.w)/2;
+    if(shape==='halo'){raw.forEach((t,i)=>{const b=i?Q:R,rx=Math.min(b.w*.44,lh*.22);put(b,[t],rx,Math.min(rx*.55,lh*.4),i?b.x+b.w:b.x,cy)});return}
+    let r=Math.min(W*.3,lh*.16);if(lh<W*.6)r=lh*.45;let rx=Math.min(W*.46,(r*1.5+gap)),ry=Math.min(r*.85,lh*.44);const k=Math.min(z,W*.47/rx,lh*.46/ry);rx*=k;ry*=k;J.push({shape,font,lines:raw,half:gap,rx,ry,rot:0,cx:cut,cy:Math.min(ly+lh-ry*1.05,Math.max(ly+ry*1.05,cy)),ex:rx,ey:ry,on:[R,Q]})};
+  if(pos==='pt'){const b=B.find(z=>z.nm===S.tx[0])||L[0],x=b.x+b.w*S.tx[1],y=b.y+b.h*S.tx[2],go=(b,x)=>/^LEAF/.test(b.nm)?leaf(b,ML(tx),x,y):wide(b,ML(tx),x,y);go(b,x);if($('txDup').checked&&L.length>1&&L.includes(b)){const o=L[1-L.indexOf(b)];go(o,o.x+o.w-(x-b.x))}}
+  else if(pos==='tr'){const mid=T.find(b=>b.x<=ox+G.W*sc/2&&b.x+b.w>=ox+G.W*sc/2);if(mid||T.length===1)wide(mid||T[0],ML(tx));else{const S2=T.slice().sort((a,b)=>Math.abs(a.x+a.w/2-ox-G.W*sc/2)-Math.abs(b.x+b.w/2-ox-G.W*sc/2)).slice(0,2).sort((a,b)=>b.x-a.x);if(raw.length>1)raw.forEach((t,i)=>wide(S2[i],[t]));else S2.forEach(b=>wide(b,[tx]))}}
+  else if(pos==='span')span(L[0],L[1],L[0].y+L[0].h*.32);else if(pos==='split')HV.slice(0,2).forEach((t,i)=>leaf(L[i],[t]));else L.forEach(b=>leaf(b,ML(tx)));
+  return J}
+const wrHit=(B,x,y)=>B.map(b=>[Math.max(b.x-x,0,x-b.x-b.w)+Math.max(b.y-y,0,y-b.y-b.h),b]).sort((a,b)=>a[0]-b[0])[0][1];
+function wrInk(c,j,k,ox,oy,ink,part){ // k: scale; part 1 = the solid metal behind the words, 2 = the letters (cut through), 0 = both
+  const q=k===1?j:{...j,rx:j.rx*k,ry:j.ry*k,half:j.half===undefined?undefined:j.half*k};c.save();c.translate((j.cx-ox)*k,(j.cy-oy)*k);if(j.rot)c.rotate(j.rot);c.textAlign='center';c.textBaseline='alphabetic';c.direction='rtl';c.lineJoin=c.lineCap='round';let W;
+  if(q.half!==undefined){const e=WRH[q.shape](q.ry*.3,q.rx,q.ry),a=q.half+(e-q.half)*.1,hw=Math.max(q.rx*.1,(e-a)/2*.94);W=q.lines.map((l,i)=>{const m=wrSize(l,q.font),fs=Math.min(q.ry*1.05/m.h,2*hw/m.w),s=i?-1:1;return{l,fs,x:s*(a+(e-a)/2)+m.dx*fs,y:m.dy*fs+(q.shape==='arch'?q.ry*.16:0)}})}else W=wrWords(q);
+  if(part!==2){c.fillStyle=c.strokeStyle=ink[0];if(q.shape==='halo')W.forEach(w=>{wrFont(c,w.fs,q.font);c.lineWidth=w.fs*.42;c.strokeText(w.l,w.x,w.y);c.fillText(w.l,w.x,w.y)});else{wrPath(c,q.shape,q.rx,q.ry);c.fill()}}
+  if(part!==1){c.fillStyle=ink[1];W.forEach(w=>{wrFont(c,w.fs,q.font);c.fillText(w.l,w.x,w.y)})}c.restore()}
+function wrDraw(ctx,G,ox,oy,sc){for(const j of wrPlan(G,ox,oy,sc)){ctx.save();ctx.beginPath();j.on.forEach(b=>ctx.rect(b.x,b.y,b.w,b.h));ctx.clip();wrInk(ctx,j,1,0,0,['#030304','#dde6ee'],0);ctx.restore()}}
+// pointing: tap the door, or drag the words with a finger
+let CVG=null,wrRaf=0;const wrPt=()=>$('txPos').value==='pt'&&!!txText();
+const wrAt=(B,x,y)=>{const b=wrHit(B,x,y),q=v=>Math.round(Math.min(1,Math.max(0,v))*1e4)/1e4;return[b.nm,q((x-b.x)/b.w),q((y-b.y)/b.h)]};
+function wrMove(e){const c=$('cv'),r=c.getBoundingClientRect(),g=CVG;if(!g)return;const x=(e.clientX-r.left)*g.w/r.width,y=(e.clientY-r.top)*g.h/r.height;S.tx=wrAt(wrBoxes(g.G,g.ox,g.oy,g.sc),x,y);if(!wrRaf)wrRaf=requestAnimationFrame(()=>{wrRaf=0;drawOn('cv')})}
+{const c=$('cv');let on=false;c.addEventListener('pointerdown',e=>{if(!wrPt())return;on=true;try{c.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();wrMove(e)});c.addEventListener('pointermove',e=>{if(on)wrMove(e)});const up=()=>{if(on){on=false;refresh()}};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up)}
+$('txPos').addEventListener('change',()=>{if($('txPos').value==='pt'&&!S.tx){S.tx=['LEAF 1',.5,.32]}refresh()});
+$('txNudge').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S.tx)return;const G=geo(),J=wrPlan(G,0,0,1);if(J[0])S.tx=wrAt(J[0].on,J[0].cx+ +b.dataset.x,J[0].cy+ +b.dataset.y);refresh()});
+function wrUI(){const t=!!txText()||$('txSel').value==='*',pt=$('txPos').value==='pt';$('txMore').classList.toggle('hide',!t);$('txPtBox').classList.toggle('hide',!pt);$('txDupR').classList.toggle('hide',S.leaves<2);$('cv').style.touchAction=wrPt()?'none':'';$('cv').style.cursor=wrPt()?'crosshair':'';$('txSizeV').textContent=$('txSize').value+'%';$('txRotV').textContent=+$('txRot').value?$('txRot').value+' درجة':'مستقيم'}
+
+let kbTd=0;function txUI(){if(document.activeElement!==$('cxKm'))$('cxKm').value=S.kb?$('kbM').value:0;if(!kbTd&&D.length){kbTd=1;kbTiles()}kbUI();wrUI();$('nbBtn').textContent=S.nb?'رجّع العلب':'شيل العلب'}
 function leafTop(G,i){
 if(!G.arc)return ()=>G.lhIn;
 const a=G.arc;
@@ -607,12 +784,12 @@ const lh=arc?arc.hi:lhF;
   return {arc,rawArc,bad,lhIn,f,a,g,gaps,sheet,uh,tuh,lw,lh,pw,th,sh,tr,seat,cols,W,H,qty:Math.max(1,Math.round(num('qty',1,999,1)))};
 }
 function refresh(){
-const ar=$('arc').checked;$('arcBox').classList.toggle('hide',!ar);$('lhBox').classList.toggle('hide',ar);$('trSet').classList.toggle('hide',ar);
+const ar=$('arc').checked;$('arcBox').classList.toggle('hide',!ar);$('lhBox').classList.toggle('hide',ar);$('trSeg').classList.toggle('hide',ar);$('trArc').classList.toggle('hide',!ar);$('trSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.t==='1')===$('tr').checked)));
 $('arcNote').textContent=S.leaves===2?'قيس كل مقاس من الأرض لفوق: العالي عند مقابلة الضلفتين، والواطي عند المفصلة، والتالت في نص عرض الضلفة.':'قيس كل مقاس من الأرض لفوق: العالي في نص الباب، والواطي عند الجنب، والتالت في نص المسافة بينهم.';
 const bad=geo().bad;$('arcMsg').classList.toggle('hide',!bad);$('arcMsg').textContent=bad;
 $('order').style.pointerEvents=bad?'none':'';$('order').style.opacity=bad?.45:'';
   $('sideBox').classList.toggle('hide',S.sides===0);
-  $('trBox').classList.toggle('hide',!$('tr').checked);
+  $('trBox').classList.toggle('hide',!$('tr').checked||ar);
   $('trFlip').classList.toggle('hide',S.trStyle!=='lay'||!!dn('tN'));$('trFlip').setAttribute('aria-pressed',String(S.trFlip));
   $('seatBox').classList.toggle('hide',!$('seat').checked);
   $('txOwnBox').classList.toggle('hide',$('txSel').value!=='*');
@@ -623,7 +800,7 @@ $('order').style.pointerEvents=bad?'none':'';$('order').style.opacity=bad?.45:''
     if((S.trSplit==='mid'&&S.sides===0)||(S.trSplit==='each'&&S.leaves<2&&S.sides===0))S.trSplit='one';
     sp.classList.toggle('hide',S.leaves<2&&S.sides===0);
     [...sp.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.trSplit))}
-  pickUI();mxUI();draw();drawTiles();summary();
+  pickUI();mxUI();txUI();draw();drawTiles();summary();
 }
 const txText=()=>{const v=$('txSel').value;return (v==='*'?$('txOwn').value:v).trim()};
 const fmt=x=>(Math.round(x*10)/10).toString();
@@ -636,14 +813,15 @@ if(G.arc)lines.push('دوران من فوق: العالي '+fmt(G.rawArc.hi)+'،
   if(S.sides)lines.push((S.sides===2?'بانوهين':'بانوه واحد')+' عرض '+fmt(G.pw)+' سم'+(dn('pN')?'، تصميم '+TX(dn('pN')):''));
   if(G.tr)lines.push('شراعة ارتفاع '+fmt(G.th)+' سم'+(dn('tN')?'، تصميم '+TX(dn('tN'))+(tall(dn('tN'))>=2?' (نايم بالعرض)':''):' ('+(TR_STYLES.find(t=>t[0]===S.trStyle)||TR_STYLES[0])[1]+(S.trStyle==='lay'&&S.trFlip?'، مقلوبة 180 درجة':'')+')')+'، '+({one:'قطعة واحدة',mid:'الضلف قطعة والبانوهات لوحدها',each:'كل ضلفة لوحدها'})[S.trSplit]);
   if(G.seat)lines.push('جلسة ارتفاع '+fmt(G.sh)+' سم'+(dn('sN')?'، تصميم '+TX(dn('sN')):''));
-  if(txText())lines.push('كتابة: '+txText()+' ('+$('txPos').selectedOptions[0].textContent+'، خط '+$('txFont').selectedOptions[0].textContent+'، '+$('txShape').selectedOptions[0].textContent+'، '+$('txLayout').selectedOptions[0].textContent+')');
+  if(bdTxt())lines.push(bdTxt());if(S.kb)lines.push(kbTxt()+(($('kbAll').checked&&(S.sides||G.tr))?'، على البانوهات والشراعة كمان':''));
+  if(txText())lines.push('كتابة: '+txText()+' ('+$('txPos').selectedOptions[0].textContent.replace('👆 أنا أشاور على المكان','في المكان اللي شاور عليه')+'، خط '+$('txFont').selectedOptions[0].textContent+'، '+$('txShape').selectedOptions[0].textContent+'، '+$('txLayout').selectedOptions[0].textContent+(+$('txSize').value!==100?'، حجم '+$('txSize').value+'%':'')+(+$('txRot').value?'، ميل '+$('txRot').value+' درجة':'')+')');
   lines.push(box+'، حلق زاوية 4 سم، خلوص 3 سم بين الضلفتين، وعرض المفصلة 1 سم');
   lines.push('المقاس الكلي تقريباً '+fmt(G.W)+' × '+fmt(G.H)+' سم');
   lines.push('العدد: '+G.qty);
   $('sum').textContent=lines.join('\n');
   const who=store.get('aem_who')||{};
   $('order').href=waLink(WA,'طلب باب من الأبلكيشن\n'+lines.join('\n')+(who.name?'\nالاسم: '+who.name:'')+(who.phone?'\nالرقم: '+who.phone:'')+'\nالباب زي ما اختاره، وملف القص: '+location.origin+location.pathname+(BRAND?'?w='+encodeURIComponent(WCODE):'')+dlCode());
-  $('tW').textContent='العرض '+fmt(G.W)+' سم';$('tH').textContent='الارتفاع '+fmt(G.H)+' سم';
+  const V=geoV();$('tW').textContent=(V.lW?'عرض الصاج ':'العرض ')+fmt(V.lW||G.W)+' سم';$('tH').textContent=(V.lH?'ارتفاع الصاج ':'الارتفاع ')+fmt(V.lH||G.H)+' سم';
   $('tA').textContent=fmt(G.W*G.H/1e4*G.qty)+' م²';
 }
 // source rectangle of a design in its sheet, optionally a part of it (fractions)
@@ -756,6 +934,7 @@ function oneFit(s,aspect){
   return s;
 }
 function band(n,aspect,where){
+if(where==='mid'&&OPC[n])return oneFit(ownP(n),aspect);
 const l=leaf(n,0),a=l.w/l.h;
 if(aspect>=a){const h=l.h*Math.min(1,a/aspect);return{im:l.im,x:l.x,y:l.y+(where==='bottom'?l.h-h:(l.h-h)/2),w:l.w,h}}
 const w=l.w*Math.min(1,aspect/a);return{im:l.im,x:l.x+(l.w-w)/2,y:l.y,w,h:l.h};
@@ -765,8 +944,8 @@ function makeCols(G,sc,ox,f){
   const n=S.n,two=![48,49,50,51,52,70,127,128,129,60,107,110,125,126,130,131,132,133,134,135,136,140,404,419,420].includes(n)&&n>=TWO[0]&&n<=TWO[1],lh=G.lh*sc;
   let xx=ox+f;
   return G.cols.map(c=>{const w=c.w*sc;const o={c,k:c.k,x:xx,w};xx+=w+f;
-if(c.k==='l'){const fm=FLP.has(n)&&c.i===1,pt=PT[n];if(LV[n]){o.s=leaf(n,c.i);o.m=fm}else if(pt){const q=S.leaves===2&&PK.has(n)?pt[c.i]:pt.reduce((a,b)=>b[1]-b[0]>a[1]-a[0]?b:a);o.s=src(n,q[0]/1000,0,(q[1]-q[0])/1000,1);o.m=PK.has(n)?fm:c.i===1}else if(two&&S.leaves===2){o.s=src(n,c.i?0.5:0,0,0.5,1);o.m=fm}else{o.s=src(n);o.m=c.i===1}if(circ(n))o.s=mixSrc(n,o.s)}
-    else{const pn=dn('pN');o.pn=pn;o.s=pn?src(pn):band(n,w/lh,'mid');o.m=!!c.r}
+if(c.k==='l'){const fm=FLP.has(n)&&c.i===1,pt=PT[n];if(LV[n]){o.s=leaf(n,c.i);o.m=fm}else if(pt){const q=S.leaves===2&&PK.has(n)?pt[c.i]:pt.reduce((a,b)=>b[1]-b[0]>a[1]-a[0]?b:a);o.s=src(n,q[0]/1000,0,(q[1]-q[0])/1000,1);o.m=PK.has(n)?fm:c.i===1}else if(two&&S.leaves===2){o.s=src(n,c.i?0.5:0,0,0.5,1);o.m=fm}else{o.s=src(n);o.m=c.i===1}if(circ(n))o.s=mixSrc(n,o.s);bdSrc(o,c)}
+    else{const pn=dn('pN');o.pn=pn;o.s=pn?src(pn):band(bdN(),w/lh,'mid');o.m=!!c.r}
     return o});
 }
 // draw source s turned on its side (its length runs along the box width)
@@ -790,16 +969,18 @@ function trGroups(C,split){
   if(split==='mid'){const g=[];let cur=null;C.forEach(o=>{if(o.k==='l'){if(!cur){cur=[];g.push(cur)}cur.push(o)}else{cur=null;g.push([o])}});return g}
   return [C];
 }
-function transomDraw(ctx,style,C,x,y,w,h,f,split,tn){
+function transomDraw(ctx,style,C,x,y,w,h,f,split,tn,sc){
   const G=trGroups(C,split||'one');
   G.forEach(cols=>{
     const one=G.length===1,gx=one?x:cols[0].x,gw=one?w:cols[cols.length-1].x+cols[cols.length-1].w-cols[0].x;
+    const tk=kbTr(cols),K=sc?kbGeo(tk[0],tk[1],gw/sc,h/sc):null;if(K){const X=gx+K.x*sc,Y=y+K.y*sc,Wd=K.w*sc,Hd=K.h*sc;if(tn&&tall(tn)>=2){if(Wd>Hd)partRot(ctx,oneFit(src(tn),Hd/Wd),X,Y,Wd,Hd,false);else part(ctx,oneFit(src(tn),Wd/Hd),X,Y,Wd,Hd,false)}else if(tn)fitDraw(ctx,tn,X,Y,Wd,Hd,false);else trPiece(ctx,style,cols,X,Y,Wd,Hd,f);kbDraw(ctx,K,gx,y,sc);return}
     if(tn&&tall(tn)>=2){if(gw>h)partRot(ctx,oneFit(src(tn),h/gw),gx,y,gw,h,false);else part(ctx,oneFit(src(tn),gw/h),gx,y,gw,h,false)} // a narrow panel is laid on its side
     else if(tn)fitDraw(ctx,tn,gx,y,gw,h,false);else trPiece(ctx,style,cols,gx,y,gw,h,f);
   });
 }
 function trPiece(ctx,style,cols,x,y,w,h,f){
   const leaf=cols.find(o=>o.k==='l'),pan=cols.find(o=>o.k==='p'),base=leaf||pan;
+  const oT=ownT();if(oT&&cols.length>1||oT&&w>=h*1.3&&style==='band'){part(ctx,oneFit(oT,w/h),x,y,w,h,false);return}
   if(w<h*1.3)style='cont'; // a narrow piece (over a side panel) stays upright, like the panel under it
   if(style==='lay'){ // one leaf only, laid on its side over the whole width; it can be turned 180 degrees
     partRot(ctx,oneFit(base.pn?src(base.pn):base.s,h/w),x,y,w,h,false,S.trFlip);
@@ -879,10 +1060,10 @@ ctx.restore();return h;
 }
 const toJpg=c=>new Promise(r=>c.toBlob(r,'image/jpeg',.92));
 function designPic(){
-const G=geo(),W=1400,sc=Math.min(1120/G.W,1250/G.H),dh=G.H*sc,top=60,c=document.createElement('canvas');c.width=W;c.height=Math.round(top+dh+110+barH(W));
+const G=geoV(),W=1400,sc=Math.min(1120/G.W,1250/G.H),dh=G.H*sc,top=60,c=document.createElement('canvas');c.width=W;c.height=Math.round(top+dh+110+barH(W));
 const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,c.height);g.addColorStop(0,'#dfe7ee');g.addColorStop(1,'#f6f8fa');x.fillStyle=g;x.fillRect(0,0,W,c.height);
 paintDoor(x,G,(W-G.W*sc)/2,top,sc,true);wmark(x,0,0,W,top+dh+20);
-x.fillStyle='#1b2a3e';x.textAlign='center';x.direction='rtl';x.font='800 40px Cairo, sans-serif';x.fillText('العرض '+fmt(G.W)+' سم  ·  الارتفاع '+fmt(G.H)+' سم',W/2,top+dh+70);
+x.fillStyle='#1b2a3e';x.textAlign='center';x.direction='rtl';x.font='800 40px Cairo, sans-serif';x.fillText((G.lW?'صاج من غير علب  ·  ':'')+'العرض '+fmt(G.lW||G.W)+' سم  ·  الارتفاع '+fmt(G.lH||G.H)+' سم',W/2,top+dh+70);
 brand(x,0,c.height-barH(W),W);return c;
 }
 const TY={im:null,q:null,bg:'glass',drag:-1,door:null,raf:0};
@@ -1205,108 +1386,8 @@ function splitWords(t){t=t.replace(/\s+/g,' ').trim();if(t in PH_SPLIT)return PH
   const w=t.split(' ');if(w.length<3)return [t];
   let best=1,bd=1e9;for(let i=1;i<w.length;i++){const d=Math.abs(w.slice(0,i).join(' ').length-w.slice(i).join(' ').length);if(d<bd){bd=d;best=i}}
   return [w.slice(0,best).join(' '),w.slice(best).join(' ')]}
-function plate(ctx,x,y,w,h){ // metal cartouche: pointed-arch ends, thin cut line inside
-  const r=Math.min(h/2,w/4);
-  const path=(i)=>{ctx.beginPath();ctx.moveTo(x+r+i,y+i);ctx.lineTo(x+w-r-i,y+i);ctx.quadraticCurveTo(x+w-i,y+i,x+w-i,y+h/2);ctx.quadraticCurveTo(x+w-i,y+h-i,x+w-r-i,y+h-i);
-    ctx.lineTo(x+r+i,y+h-i);ctx.quadraticCurveTo(x+i,y+h-i,x+i,y+h/2);ctx.quadraticCurveTo(x+i,y+i,x+r+i,y+i);ctx.closePath()};
-  ctx.save();ctx.shadowColor='rgba(0,0,0,0)';ctx.shadowBlur=h*0.12;path(0);ctx.fillStyle='#030304';ctx.fill();ctx.restore();
-
-}
-
 const MED_LINES={'ما شاء الله':['الله','ما شاء'],'بسم الله الرحمن الرحيم':['بسم الله','الرحمن الرحيم'],'بسم الله ما شاء الله':['بسم الله','ما شاء الله'],'لا إله إلا الله':['لا إله','إلا الله'],'الله أكبر':['الله','أكبر']};
 function medLines(t){t=t.replace(/\s+/g,' ').trim();return MED_LINES[t]||splitWords(t)}
-function medal(ctx,cx,cy,rx,ry,lines,font,cut,halo){ // round medallion with a scalloped rim; the words sit inside like the hand-made doors
-  const r=Math.min(rx,ry),n=Math.max(18,Math.round(2*Math.PI*Math.sqrt((rx*rx+ry*ry)/2)/(r*0.32)));
-  ctx.save();ctx.fillStyle='#030304';ctx.shadowColor='rgba(0,0,0,0)';ctx.shadowBlur=r*0.08;
-  if(!halo){ctx.beginPath();ctx.ellipse(cx,cy,rx*1.04,ry*1.04,0,0,7);ctx.fill()}ctx.shadowBlur=0;
-  // frame = a ring of small separate holes (no continuous cut line, so nothing falls out)
-
-  // words: first line a little bigger, each fitted to the width of the circle at its height
-  const ix=rx*(halo?0.95:0.78),iy=ry*(halo?0.95:0.78),k=lines.length,sz=k===1?[1]:[1.0,1.0];
-  let base=iy*(k===1?1.05:0.82);const pos=k===1?[0]:[-0.3,0.4];
-  ctx.fillStyle='#dde6ee';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';
-  lines.forEach((l,i)=>{let fs=base*sz[i];const y=cy+pos[i]*iy*1.05;const dy=Math.abs(y-cy)+fs*0.35;
-    const half=ix*Math.sqrt(Math.max(0.15,1-(dy*dy)/(iy*iy)));
-    ctx.font='700 '+fs+'px "'+font+'", Amiri, Cairo, serif';const w=ctx.measureText(l).width;if(w>half*2.05){fs*=half*2.05/w;ctx.font='700 '+fs+'px "'+font+'", Amiri, Cairo, serif'}
-    if(halo){ctx.save();ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=fs*0.42;ctx.strokeStyle='#030304';ctx.strokeText(l,cx,y+fs*0.08);ctx.restore()}
-    ctx.fillText(l,cx,y+fs*0.08)});
-  ctx.restore();
-  if(cut){ctx.fillStyle='#1a1d22';ctx.fillRect(cut-1,cy-ry*1.12,2,ry*2.24)}
-}
-function squarePlaque(ctx,cx,cy,hw,hh,lines,font,cut){ // square plaque: dotted rim, double inner line, corner rosettes, words fitted inside
-  const r=Math.min(hw,hh),x=cx-hw,y=cy-hh,w=hw*2,h=hh*2,d=r*0.11;
-  ctx.save();ctx.fillStyle='#030304';ctx.shadowColor='rgba(0,0,0,0)';ctx.shadowBlur=r*0.08;ctx.fillRect(x,y,w,h);ctx.shadowBlur=0;
-  ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-d,y-d,w+2*d,h+2*d,d*1.5);else ctx.rect(x-d,y-d,w+2*d,h+2*d);ctx.fill();
-  const iw=hw-r*0.3,ih=hh-r*0.3,k=lines.length,sz=k===1?[1]:[1.0,1.0],pos=k===1?[0]:[-0.42,0.48];
-  ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';ctx.fillStyle='#dde6ee';
-  lines.forEach((l,i)=>{let fs=ih*(k===1?1.1:0.8)*sz[i];ctx.font='700 '+fs+'px "'+font+'", Amiri, Cairo, serif';const tw=ctx.measureText(l).width;if(tw>iw*1.9){fs*=iw*1.9/tw;ctx.font='700 '+fs+'px "'+font+'", Amiri, Cairo, serif'}
-    ctx.fillText(l,cx,cy+pos[i]*ih+fs*0.08)});
-  ctx.restore();if(cut){ctx.fillStyle='#1a1d22';ctx.fillRect(cut-1,y-d*1.2,2,h+d*2.4)}
-}
-function deco(shape,ctx,cx,cy,rx,ry,lines,font,cut){
-  if(shape==='square'){const one=lines.length===1&&lines[0].length>4;return squarePlaque(ctx,cx,cy,one?rx*1.05:rx*0.9,one?ry*0.75:ry*0.9,lines,font,cut)}
-  if(shape==='oval'&&Math.abs(rx-ry)<1)ry=rx*0.68;
-  medal(ctx,cx,cy,rx,ry,lines,font,cut,shape==='halo')}
-function drawWriting(ctx,tx,pos,font,trBox,leaves,shape,layout){
-  if(shape!=='plate'){
-    const inl=layout==='inline',ML=t=>inl?[t.replace(/\s+/g,' ').trim()]:medLines(t);
-    const L=leaves.slice().sort((a,b)=>b.x-a.x);
-    if(pos==='auto')pos=trBox?'tr':(L.length>1?(ML(tx).length>1?'split':'span'):'mid');
-    if(pos==='tr'&&!trBox)pos='mid';
-    if((pos==='split'||pos==='span')&&L.length<2)pos='mid';
-    if(pos==='split'&&(inl?splitWords(tx):medLines(tx)).length<2)pos='span';
-    if(pos==='tr'){const b=trBox,ry=b.h*0.42,rx=Math.min(b.w*0.3,ry*1.9);deco(shape,ctx,b.x+b.w/2,b.y+b.h/2,rx,ry,ML(tx),font);return}
-    if(pos==='span'){const a=L[L.length-1],z=L[0],cut=(L[0].x+L[1].x+L[1].w)/2,r=Math.min((z.x+z.w-a.x)*0.3,a.h*0.16);
-      const ln=ML(tx),one=ln.length===1;deco(shape,ctx,cut,a.y+(pos==='top'?r*1.25:a.h*0.32),one?r*1.35:r,one?r*0.8:r,ln,font,cut);return}
-    const parts=pos==='split'?(inl?splitWords(tx):medLines(tx)).map(x=>[x]):L.map(()=>ML(tx));
-    L.forEach((b,i)=>{if(!parts[i])return;const one=parts[i].length===1&&parts[i][0].length>4;let rx=Math.min(b.w*0.36,b.h*0.17),ry=rx;if(one){rx=Math.min(b.w*0.42,b.h*0.2);ry=rx*0.62}
-      deco(shape,ctx,b.x+b.w/2,pos==='top'?b.y+ry*1.3:b.y+b.h*0.32,rx,ry,parts[i],font)});
-    return;
-  }
-  drawPlates(ctx,tx,pos,font,trBox,leaves);
-}
-function drawPlates(ctx,tx,pos,font,trBox,leaves){
-  const L=leaves.slice().sort((a,b)=>b.x-a.x); // right to left, the way it is read
-  if(pos==='auto')pos=trBox?'tr':(L.length>1?(splitWords(tx).length>1?'split':'span'):'mid');
-  if(pos==='span'&&(L.length<2||splitRaw(tx).length<2))pos='mid';
-  if(pos==='tr'&&!trBox)pos='mid';
-  if(pos==='split'&&(L.length<2||splitWords(tx).length<2))pos='mid';
-  let jobs=[]; // {box, lines}
-  if(pos==='tr')jobs=[{b:trBox,lines:[tx],kind:'tr'}];
-  else if(pos==='span'){const a=L[L.length-1],z=L[0];jobs=[{b:{x:a.x,y:a.y,w:z.x+z.w-a.x,h:a.h},lines:[tx],halves:splitRaw(tx),kind:'span',cut:(L[0].x+L[1].x+L[1].w)/2}]}
-  else if(pos==='split'){const p=splitWords(tx);jobs=[{b:L[0],lines:[p[0]],kind:'leaf'},{b:L[1],lines:[p[1]],kind:'leaf'}]}
-  else jobs=L.map(b=>({b,lines:[tx],kind:'leaf'}));
-  // pick one size for every plate: one line if it reads well, else two balanced lines
-  jobs.forEach(j=>{
-    const maxW=j.kind==='tr'?j.b.w*0.62:j.kind==='span'?j.b.w*0.6:j.b.w*0.6;
-    const cap=j.kind==='tr'?j.b.h*0.48:j.kind==='span'?j.b.w*0.075:j.b.w*0.2;
-    let fs=j.halves?fitText(ctx,j.halves,font,j.b.w*0.3,j.b.w*0.085):fitText(ctx,j.lines,font,maxW,cap);
-    if(j.kind==='leaf'&&fs<cap*0.62&&j.lines.length===1){const two=splitWords(j.lines[0]);if(two.length===2){const f2=fitText(ctx,two,font,maxW,cap*0.8);if(f2>fs){j.lines=two;fs=f2}}}
-    j.fs=fs;j.maxW=maxW;
-  });
-  const fs=Math.min(...jobs.map(j=>j.fs));
-  jobs.forEach(j=>{
-    const b=j.b;ctx.font='700 '+fs+'px "'+font+'", Cairo, sans-serif';
-    if(j.halves){ // one plate over both leaves, each half of the words on its own leaf, split at the meeting line
-      const hw=Math.max(...j.halves.map(l=>ctx.measureText(l).width));const ph=fs*2,half=hw+fs*0.8+ph*0.45,pw=half*2;
-      const cy=pos==='top'?b.y+b.h*0.07+ph/2:b.y+b.h*0.3,px=j.cut-half,py=cy-ph/2;plate(ctx,px,py,pw,ph);
-      ctx.save();ctx.fillStyle='#dde6ee';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';
-      ctx.fillText(j.halves[0],j.cut+(half+fs*0.15)/2,cy+fs*0.06);ctx.fillText(j.halves[1],j.cut-(half+fs*0.15)/2,cy+fs*0.06);ctx.restore();
-      ctx.fillStyle='#1a1d22';ctx.fillRect(j.cut-1,py-2,2,ph+4);return;
-    }
-    const tw=Math.max(...j.lines.map(l=>ctx.measureText(l).width));
-    const lh=fs*1.25,ph=j.lines.length*lh+fs*0.75,pw=Math.min(b.w*0.9,tw+ph*0.9+fs*0.6);
-    let cy;
-    if(j.kind==='tr')cy=b.y+b.h/2;
-    else cy=pos==='top'?b.y+b.h*0.07+ph/2:b.y+b.h*0.3;
-    const px=b.x+(b.w-pw)/2,py=cy-ph/2;
-    plate(ctx,px,py,pw,ph);
-    ctx.save();ctx.fillStyle='#dde6ee';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';
-    j.lines.forEach((l,i)=>ctx.fillText(l,px+pw/2,cy+(i-(j.lines.length-1)/2)*lh+fs*0.06));
-    ctx.restore();
-    if(j.cut){ctx.fillStyle='#1a1d22';ctx.fillRect(j.cut-1,py-2,2,ph+4)} // the leaves meet here
-  });
-}
 function arcFrame(ctx,G,ox,oy,sc){ // angle frame, clearance shadow and box frames that follow the curve
   const bot=oy+(G.H-G.a-G.g-G.f)*sc,L=[];let xx=ox+(G.a+G.gaps[0])*sc;
   G.cols.forEach((c,i)=>{L.push({x:xx+G.f*sc,w:(c.uw-2*G.f)*sc,F:c.k==='l'?leafTop(G,c.i):()=>G.arc.lo});xx+=(c.uw+G.gaps[i+1])*sc});
@@ -1318,11 +1399,11 @@ function paintDoor(ctx,G,ox,oy,sc,handles){
   const dw=G.W*sc,dh=G.H*sc;
   // angle frame (حلق زاوية), then the shadow of the clearance, then each unit with its own box frame
   const A=G.a*sc,g=G.g*sc,f=G.f*sc;
-  if(G.arc)arcFrame(ctx,G,ox,oy,sc);else{
+  if(S.nb&&handles);else if(G.arc)arcFrame(ctx,G,ox,oy,sc);else{
   ctx.fillStyle='#3a3f47';ctx.fillRect(ox,oy,dw,dh);
   ctx.fillStyle='#2b2f36';ctx.fillRect(ox+A*0.35,oy+A*0.35,dw-A*0.7,dh-A*0.7);
   ctx.fillStyle='#0b0d10';ctx.fillRect(ox+A,oy+A,dw-2*A,dh-2*A);}
-  const unit=(x,y,w,h)=>{ctx.fillStyle='#2f343c';ctx.fillRect(x,y,w,h);ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w-1,h-1);
+  const unit=(x,y,w,h)=>{if(S.nb&&handles)return;ctx.fillStyle='#2f343c';ctx.fillRect(x,y,w,h);ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w-1,h-1);
     ctx.strokeStyle='rgba(0,0,0,.35)';ctx.strokeRect(x+f-.5,y+f-.5,w-2*f+1,h-2*f+1)};
   const n=S.n,two=![48,49,50,51,52,70,127,128,129,60,107,110,125,126,130,131,132,133,134,135,136,140,404,419,420].includes(n)&&n>=TWO[0]&&n<=TWO[1];
   let y=oy+A+g;
@@ -1332,12 +1413,12 @@ function paintDoor(ctx,G,ox,oy,sc,handles){
   const lh=uh-2*f-(sh?sh+f:0);
   let xx=ox+A+G.gaps[0]*sc;
   const C=G.cols.map((c,i)=>{const w=c.uw*sc;const o={c,k:c.k,ux:xx,uw:w,x:xx+f,w:Math.max(4,w-2*f),gl:G.gaps[i]*sc,gr:G.gaps[i+1]*sc};xx+=w+o.gr;
-    if(c.k==='l'){const fm=FLP.has(n)&&c.i===1,pt=PT[n];if(LV[n]){o.s=leaf(n,c.i);o.m=fm}else if(pt){const q=S.leaves===2&&PK.has(n)?pt[c.i]:pt.reduce((a,b)=>b[1]-b[0]>a[1]-a[0]?b:a);o.s=src(n,q[0]/1000,0,(q[1]-q[0])/1000,1);o.m=PK.has(n)?fm:c.i===1}else if(two&&S.leaves===2){o.s=src(n,c.i?0.5:0,0,0.5,1);o.m=fm}else{o.s=src(n);o.m=c.i===1}if(circ(n))o.s=mixSrc(n,o.s)}
-    else{const pn=dn('pN');o.pn=pn;o.s=pn?src(pn):band(n,o.w/lh,'mid');o.m=!!c.r}
+    if(c.k==='l'){const fm=FLP.has(n)&&c.i===1,pt=PT[n];if(LV[n]){o.s=leaf(n,c.i);o.m=fm}else if(pt){const q=S.leaves===2&&PK.has(n)?pt[c.i]:pt.reduce((a,b)=>b[1]-b[0]>a[1]-a[0]?b:a);o.s=src(n,q[0]/1000,0,(q[1]-q[0])/1000,1);o.m=PK.has(n)?fm:c.i===1}else if(two&&S.leaves===2){o.s=src(n,c.i?0.5:0,0,0.5,1);o.m=fm}else{o.s=src(n);o.m=c.i===1}if(circ(n))o.s=mixSrc(n,o.s);bdSrc(o,c)}
+    else{const pn=dn('pN');o.pn=pn;o.s=pn?src(pn):band(bdN(),o.w/lh,'mid');o.m=!!c.r}
     return o});
   if(G.tr){
     const tx0=ox+A+g,tw=dw-2*A-2*g;unit(tx0,ty,tw,th);const tn=dn('tN');
-    transomDraw(ctx,S.trStyle,C,tx0+f,ty+f,tw-2*f,Math.max(4,th-2*f),f,S.trSplit,tn);
+    transomDraw(ctx,S.trStyle,C,tx0+f,ty+f,tw-2*f,Math.max(4,th-2*f),f,S.trSplit,tn,sc);
   }
   const trBox=G.tr?{x:ox+A+g+f,y:ty+f,w:dw-2*A-2*g-2*f,h:Math.max(4,th-2*f)}:null;
   const iy=y+f,seatY=iy+lh+f;const leafBoxes=[];
@@ -1345,9 +1426,11 @@ function paintDoor(ctx,G,ox,oy,sc,handles){
     const c=o.c,x=o.x,w=o.w,m=o.m;
     const T=TOP[n],ly=G.arc?iy+(G.arc.hi-G.arc.lo)*sc:iy,lhh=G.arc?lh-(ly-iy):lh;
     if(!G.arc)unit(o.ux,y,o.uw,uh);
-    if(c.k==='l'&&(G.arc||T))warpLeaf(ctx,o.s,T?T[c.i&&T[1]?1:0]:null,x,iy,w,lh,m,leafTop(G,c.i),sc);
-    else if(o.pn)part(ctx,oneFit(src(o.pn),w/lhh),x,ly,w,lhh,m&&w/lhh<.55*o.s.w/o.s.h);
-    else part(ctx,G.arc?band(n,w/lhh,'mid'):o.s,x,ly,w,lhh,m);
+    const wl=c.k==='l'&&(G.arc||T),K=kbGeo(c.k,c.k==='p'?+!!c.r:c.i,w/sc,(wl?lh:lhh)/sc,wl&&G.arc?leafTop(G,c.i):null),dx=K?K.x*sc:0,wi=K?K.w*sc:w,dt=K?K.y*sc:0,hi=K?K.h*sc:lhh;
+    if(wl)warpLeaf(ctx,o.s,T?T[c.i&&T[1]?1:0]:null,x+dx,iy+(K&&!K.F?dt:0),wi,lh-(K?K.bt*sc:0)-(K&&!K.F?dt:0),m,K?K.F||(()=>K.h):leafTop(G,c.i),sc);
+    else if(o.pn)part(ctx,oneFit(src(o.pn),wi/hi),x+dx,ly+dt,wi,hi,m&&wi/hi<.55*o.s.w/o.s.h);
+    else part(ctx,G.arc?band(bdN(),wi/hi,'mid'):c.k==='p'&&K?band(bdN(),wi/hi,'mid'):o.s,x+dx,ly+dt,wi,hi,m);
+    kbDraw(ctx,K,x,wl?iy:ly,sc);
     if(!handles){ // on the customer's photo: a solid rim round the open work
       const F=c.k==='l'?leafTop(G,c.i):()=>G.arc?G.arc.lo:G.lhIn,bt=iy+lh;ctx.strokeStyle='#262a31';ctx.lineWidth=3.2*sc;ctx.beginPath();ctx.moveTo(x,bt);
       for(let i=0;i<=60;i++)ctx.lineTo(x+w*i/60,bt-F(i/60)*sc);ctx.lineTo(x+w,bt);ctx.closePath();ctx.stroke()}
@@ -1355,7 +1438,7 @@ function paintDoor(ctx,G,ox,oy,sc,handles){
     if(sh){const sn=dn('sN');if(sn)fitDraw(ctx,sn,x,seatY,w,sh,m);else part(ctx,band(n,w/sh,'bottom'),x,seatY,w,sh,m)}
   });
   // hinges on the outer side of each leaf, the handle on the side that opens
-  const leaves=handles?C.filter(o=>o.k==='l'):[],hTop=G.arc?(G.arc.hi-G.arc.lo)*sc:0;
+  const leaves=handles&&!S.nb?C.filter(o=>o.k==='l'):[],hTop=G.arc?(G.arc.hi-G.arc.lo)*sc:0;
   leaves.forEach((o,k)=>{
     const hingeLeft=leaves.length===2?k===0:true;
     const hx=hingeLeft?o.ux-o.gl/2:o.ux+o.uw+o.gr/2,hw=Math.max(3,2.2*sc),hh=Math.max(8,11*sc);
@@ -1368,12 +1451,12 @@ function paintDoor(ctx,G,ox,oy,sc,handles){
   });
   // writing: a solid metal cartouche with the letters cut through, placed and sized like a real job
   const tx=txText();
-  if(tx)drawWriting(ctx,tx,$('txPos').value,$('txFont').value,trBox,leafBoxes,$('txShape').value,$('txLayout').value);
+  if(tx)wrDraw(ctx,G,ox,oy,sc);
 }
 function draw(){drawOn('cv');drawOn('cv2');miniLater()}
 function drawOn(id){
   if(!D.length)return;
-const cv=$(id),G=geo();const box=cv.parentElement;
+const cv=$(id),G=geoV();const box=cv.parentElement;
 const cw=Math.max(260,box.clientWidth-24);const small=innerWidth<=820;const maxH=id==='cv2'?Math.min(460,innerHeight*.6):small?Math.max(230,innerHeight*0.38):Math.max(320,innerHeight*0.62);
   const sc=Math.min((cw-70)/G.W,(maxH-60)/G.H);
   const dw=G.W*sc,dh=G.H*sc,cssW=cw,cssH=dh+60;
@@ -1381,15 +1464,15 @@ const dpr=Math.min(id==='cv2'?3:2,devicePixelRatio||1),bh=id==='cv2'?barH(cssW)+
 cv.width=Math.round(cssW*dpr);cv.height=Math.round((cssH+bh)*dpr);cv.style.height=(cssH+bh)+'px';
 const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cssW,cssH+bh);if(bh)brand(ctx,0,cssH+8,cssW);
   const ox=(cssW-dw)/2+18,oy=14;
-paintDoor(ctx,G,ox,oy,sc,true);wmark(ctx,ox,oy,dw,dh);
+if(id==='cv')CVG={ox,oy,sc,G,w:cssW,h:cssH+bh};paintDoor(ctx,G,ox,oy,sc,true);wmark(ctx,ox,oy,dw,dh);
   // size marks
   ctx.strokeStyle='#1b2a3e';ctx.fillStyle='#1b2a3e';ctx.lineWidth=1.5;ctx.font='700 14px Cairo, sans-serif';ctx.textAlign='center';
   const by=oy+dh+22;
   ctx.beginPath();ctx.moveTo(ox,by);ctx.lineTo(ox+dw,by);ctx.moveTo(ox,by-6);ctx.lineTo(ox,by+6);ctx.moveTo(ox+dw,by-6);ctx.lineTo(ox+dw,by+6);ctx.stroke();
-  ctx.fillText(fmt(G.W)+' سم',ox+dw/2,by+20);
+  ctx.fillText(fmt(G.lW||G.W)+' سم'+(G.lW?' صاج':''),ox+dw/2,by+20);
   const bx=ox-22;
   ctx.beginPath();ctx.moveTo(bx,oy);ctx.lineTo(bx,oy+dh);ctx.moveTo(bx-6,oy);ctx.lineTo(bx+6,oy);ctx.moveTo(bx-6,oy+dh);ctx.lineTo(bx+6,oy+dh);ctx.stroke();
-  ctx.save();ctx.translate(bx-10,oy+dh/2);ctx.rotate(-Math.PI/2);ctx.fillText(fmt(G.H)+' سم',0,0);ctx.restore();
+  ctx.save();ctx.translate(bx-10,oy+dh/2);ctx.rotate(-Math.PI/2);ctx.fillText(fmt(G.lH||G.H)+' سم',0,0);ctx.restore();
 }
 
 // ---------- search by picture ----------
@@ -1485,7 +1568,7 @@ const r=FD.res;if(!r)return;const sure=r[0][1]>=.56;
 $('fdH').textContent=sure?'أقرب التصميمات':'مفيش تصميم قريب قوي';
 $('fdNote').textContent=sure?'الأقرب الأول. دوس على التصميم تشوفه بمقاسك.':'دي أقرب حاجة لقيناها. ظبط النقط على الباب بالظبط، أو جرّب صورة أوضح ومن قدام.';
 const G=$('fdGrid'),w=G.clientWidth||340,cols=Math.max(2,Math.floor((w+12)/162)),px=Math.floor((w-(cols-1)*12)/cols)-20;
-G.innerHTML=r.map(([n])=>'<div class="dc" role="button" tabindex="0" data-n="'+n+'"><div class="th" style="'+thumbStyle(n,px)+'"></div><span>'+NO(n)+'</span></div>').join('');
+G.innerHTML=r.map(([n])=>'<div class="dc" role="button" tabindex="0" data-n="'+n+'"><div class="th" style="'+thumbStyle(n,px)+'">'+thX(n,px)+'</div><span>'+NO(n)+'</span></div>').join('');
 }
 function fdDraw(){
 const im=FD.im;if(!im)return;const cv=$('fdCv'),cw=$('fdStage').clientWidth||340,ch=Math.max(240,innerHeight*(innerWidth>820?.62:.42)),s=FD.s=Math.min(cw/im.width,ch/im.height),r=Math.min(2,devicePixelRatio||1);
@@ -1757,12 +1840,44 @@ function cxFinish(name,w,h,M,out,note){ // keep to the outline, a closed 6 mm ri
       if(!best)continue;const[a,b]=best,L=bd||1,u=[(b[0]-a[0])/L,(b[1]-a[1])/L],e=1.5*CXM,v=2*CXM;B.push([[a[0]-u[0]*e-u[1]*v,a[1]-u[1]*e+u[0]*v],[b[0]+u[0]*e-u[1]*v,b[1]+u[1]*e+u[0]*v],[b[0]+u[0]*e+u[1]*v,b[1]+u[1]*e-u[0]*v],[a[0]-u[0]*e+u[1]*v,a[1]-u[1]*e-u[0]*v]].map(z=>z));ties++}
     if(!B.length)break;const fix=B.map(q=>area(q)<0?q.slice().reverse():q);M=cxAnd(cxOr(M,fix),O)}
   return{name,w,h,M,ties,drop,loose:M.filter(q=>area(q)>0).length-1,note}}
+// the words, taken from the very same drawing as on the screen: drawn big, then followed along the edge of the ink
+function wrTrace(a,W,H){ // a = coverage 0..255 -> closed outlines in pixels, even-odd
+  const nx=new Map(),pt=new Map(),v=(x,y)=>x<0||y<0||x>=W||y>=H?0:a[y*W+x],id=(x,y,k)=>((y+1)*(W+2)+x+1)*2+k,T=127.5;
+  const hx=(x,y)=>{const i=id(x,y,0);if(!pt.has(i)){const p=v(x,y),q=v(x+1,y);pt.set(i,[x+(T-p)/(q-p),y])}return i},vy=(x,y)=>{const i=id(x,y,1);if(!pt.has(i)){const p=v(x,y),q=v(x,y+1);pt.set(i,[x,y+(T-p)/(q-p)])}return i};
+  for(let y=-1;y<H;y++)for(let x=-1;x<W;x++){const c=(v(x,y)>T?1:0)|(v(x+1,y)>T?2:0)|(v(x+1,y+1)>T?4:0)|(v(x,y+1)>T?8:0);if(!c||c===15)continue;
+    const t=()=>hx(x,y),b=()=>hx(x,y+1),l=()=>vy(x,y),r=()=>vy(x+1,y),s=(p,q)=>nx.set(p,q);
+    switch(c){case 1:s(l(),t());break;case 2:s(t(),r());break;case 3:s(l(),r());break;case 4:s(r(),b());break;case 5:s(l(),t());s(r(),b());break;case 6:s(t(),b());break;case 7:s(l(),b());break;case 8:s(b(),l());break;case 9:s(b(),t());break;case 10:s(t(),r());s(b(),l());break;case 11:s(b(),r());break;case 12:s(r(),l());break;case 13:s(r(),t());break;case 14:s(t(),l());break}}
+  const out=[];for(const k of[...nx.keys()]){if(!nx.has(k))continue;const q=[];let i=k;while(nx.has(i)){q.push(pt.get(i));const n=nx.get(i);nx.delete(i);i=n}if(q.length>5)out.push(q)}return out}
+function wrThin(q,t){ // drop points that lie within t of a straight line
+  const far=q.reduce((b,p,i)=>{const d=Math.hypot(p[0]-q[0][0],p[1]-q[0][1]);return d>b[0]?[d,i]:b},[0,0])[1],P=[...q,q[0]],keep=new Uint8Array(P.length);keep[0]=keep[far]=keep[P.length-1]=1;const st=[[0,far],[far,P.length-1]];
+  while(st.length){const[a,b]=st.pop();if(b-a<2)continue;const A=P[a],B=P[b],L=Math.hypot(B[0]-A[0],B[1]-A[1])||1e-9;let m=0,k=0;for(let i=a+1;i<b;i++){const d=Math.abs((B[0]-A[0])*(P[i][1]-A[1])-(B[1]-A[1])*(P[i][0]-A[0]))/L;if(d>m){m=d;k=i}}if(m>t){keep[k]=1;st.push([a,k],[k,b])}}
+  return P.slice(0,-1).filter((_,i)=>keep[i])}
+function wrCut(J,nm,ov,w,h){ // words of one sheet: a = metal added behind them, b = letters to open (piece units)
+  let A=[],B=[];for(const j of J){const b=j.on.find(z=>z.nm===nm);if(!b)continue;const m=Math.max(j.ex,j.ey)*.12+8,x0=Math.max(j.cx-j.ex-m,b.X-ov*10),y0=Math.max(j.cy-j.ey-m,b.Y-ov*10),x1=Math.min(j.cx+j.ex+m,b.X-ov*10+w),y1=Math.min(j.cy+j.ey+m,b.Y-ov*10+h),k=Math.min(8,2800/Math.max(x1-x0,y1-y0)),W=Math.ceil((x1-x0)*k),H=Math.ceil((y1-y0)*k);if(W<4||H<4)continue;
+    const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true}),get=p=>{g.clearRect(0,0,W,H);wrInk(g,j,k,x0,y0,['#000','#000'],p);const d=g.getImageData(0,0,W,H).data,a=new Uint8Array(W*H);for(let i=0;i<a.length;i++)a[i]=d[i*4+3];return cxOp('or',wrTrace(a,W,H).map(q=>wrThin(q,.05*k).map(z=>[((z[0]+.5)/k+x0-b.X+ov*10)*CXM,((z[1]+.5)/k+y0-b.Y+ov*10)*CXM])).filter(q=>q.length>2),null,true)};
+    A=cxOr(A,get(1));B=cxOr(B,get(2));c.width=c.height=0}
+  return{a:A,b:B}}
+const cxA=q=>{let s=0;for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length];s+=a[0]*b[1]-b[0]*a[1]}return s/2/CXM/CXM};
+function wrHold(M,A,O){ // the plate must hang on the sheet: if it stands free in an opening, hold it with four 10 mm arms
+  const R=cxSub(O,cxOff(O,-6*CXM)),U=cxOr(cxOr(cxAnd(M,O),A),R),ou=U.filter(q=>cxA(q)>0).sort((a,b)=>cxA(b)-cxA(a)),out=[];let n=0;
+  for(const q of ou.slice(1)){const I=cxAnd([q],A);if(!I.length||I.reduce((s,z)=>s+cxA(z),0)<cxA(q)*.3||cxA(q)<400)continue;let a=1e99,b=1e99,c=-1e99,d=-1e99;for(const z of q){a=Math.min(a,z[0]);c=Math.max(c,z[0]);b=Math.min(b,z[1]);d=Math.max(d,z[1])}
+    const X=(a+c)/2,Y=(b+d)/2,inn=p=>{let t=false;for(const z of U)if(shIn(p,z))t=!t;return t},wd=5*CXM;
+    for(const[dx,dy,s]of[[1,0,c-X],[-1,0,X-a],[0,1,d-Y],[0,-1,Y-b]]){let t=s+CXM;const lim=s+1500*CXM;while(t<lim&&!inn([X+dx*t,Y+dy*t]))t+=CXM;if(t>=lim)continue;t+=3*CXM;out.push(cxRect(Math.min(X,X+dx*t)-(dy?wd:0),Math.min(Y,Y+dy*t)-(dx?wd:0),Math.max(X,X+dx*t)+(dy?wd:0),Math.max(Y,Y+dy*t)+(dx?wd:0))[0]);n++}}
+  return{P:out,n}}
 async function cxBuild(say){ // -> the pieces, following the same rules as the picture on the screen
-  await cxLibLoad();const G=geo();if(G.bad)throw Error('size');const ov=Math.min(60,Math.max(0,parseFloat($('cxOv').value)||0))/10,n=S.n,f=G.f,ids=[n];const mix=mxOn(),pn=S.sides?dn('pN'):0,tn=G.tr?dn('tN'):0,sn=G.seat?dn('sN'):0;
-  for(const k of[mix&&dn('iN'),mix&&dn('oN'),pn,tn,sn])if(k&&!ids.includes(k))ids.push(k);
+  await cxLibLoad();const G=geo();if(G.bad)throw Error('size');const ov=0,n=S.n,f=G.f,ids=[n];const mix=mxOn(),bI=S.bd===1&&knOf(n)?dn('bI'):0,rg=kbRing(),pn=S.sides?dn('pN'):0,tn=G.tr?dn('tN'):0,sn=G.seat?dn('sN'):0;
+  for(const k of[mix&&dn('iN'),mix&&dn('oN'),bI,rg&&knOf(rg)?rg:0,pn,tn,sn])if(k&&!ids.includes(k))ids.push(k);
+  if(bI&&!mix&&rg!==n&&!G.seat)ids.shift();
   const Q={};for(let i=0;i<ids.length;i++){say('بنجيب ملف التصميم '+NO(ids[i])+' ('+(i+1)+' من '+ids.length+')...');Q[ids[i]]=await cxGet(ids[i])}
   say('بنركّب القطع...');await new Promise(k=>setTimeout(k,30));
-  const mm=v=>Math.round((v+2*ov)*100)/10,shp=mix?cxMix(n,Q):Q[n].P,out=[];
+  const mm=v=>Math.round((v+2*ov)*100)/10,shp=mix?cxMix(n,Q):null,out=[],tx=txText(),J=[];let arms=0;if(tx){try{await document.fonts.load('700 40px "'+$('txFont').value+'"',tx)}catch(e){}J.push(...wrPlan(G,0,0,10))}
+  // border and words of a piece go on before it is finished
+  const kbM=(k,i,w,h,F)=>{const K=kbGeo(k,i,w/10,h/10,F,ov);return K&&{x:K.x*10,y:K.y*10,w:K.w*10,h:K.h*10,bt:K.bt*10,F:K.F,K}};
+  const kbOn=(M,B)=>{if(!B)return M;const K=B.K,cm=P=>P.map(q=>q.map(z=>[z[0]*10*CXM,z[1]*10*CXM])),fx=P=>cxOp('or',P,null,true),o=fx(cm([K.out])),i=fx(cm([K.inn])),bd=cxSub(o,i);M=cxAnd(M,i);if(!K.rg)return cxOr(M,cxSub(bd,fx(cm(K.holes))));
+    let R=[];for(const z of K.ring){const[a,b,c,d]=z.r,cl=cxRect(a*CXU,b*CXU,(a+c)*CXU,(b+d)*CXU),f=z.bend?(X,Y)=>{const p=K.at(z.s0+(X/CXU-a)/c*(z.s1-z.s0),z.h/2-(Y/CXU-b)/d*z.h);return[p[0]*10*CXM,p[1]*10*CXM]}:(X,Y)=>[(z.x+(X/CXU-a)/c*z.w)*10*CXM,(z.y+(Y/CXU-b)/d*z.h)*10*CXM];let P=cxAnd(Q[K.rg].P,cl);if(z.bend)P=cxDense(P,CXU*c/60);R=cxOr(R,cxMap(P,f))}
+    const slab=K.ring.map(z=>{if(!z.bend)return[[z.x,z.y],[z.x+z.w,z.y],[z.x+z.w,z.y+z.h],[z.x,z.y+z.h]];const u=[],l=[];for(let j=0;j<=40;j++){const s=z.s0+(z.s1-z.s0)*j/40;u.push(K.at(s,z.h/2).slice(0,2));l.unshift(K.at(s,-z.h/2).slice(0,2))}return[...u,...l]});R=cxOff(R,.06*CXM);
+    const fr=cxSub(bd,cxOp('or',cm(slab).map(q=>cxA(q)<0?q.slice().reverse():q),null)),ln=cxSub(cxOp('or',cm([kbLine(K)[1]]),null),i);return cxOr(M,cxAnd(cxOr(cxOr(fr,R),ln),o))};
+  const fin=(nm,w,h,M,O)=>{const B=J.length?wrCut(J,nm,ov,w,h):null;if(B&&(B.a.length||B.b.length)){const o=O||cxRect(0,0,w*CXM,h*CXM),H=wrHold(M,cxAnd(B.a,o),o);arms+=H.n;let U=cxOr(cxOr(M,B.a),cxOp('or',H.P.map(q=>cxA(q)<0?q.slice().reverse():q),null));const Z=cxAnd(cxOff(B.a,15*CXM),o),op=cxSub(Z,U),big=cxOff(cxOff(cxSub(o,U),-1.5*CXM),1.6*CXM);U=cxOr(U,cxSub(op,big.filter(q=>Math.abs(cxA(q))>40)));M=cxSub(U,B.b)}return cxFinish(nm,w,h,M,O)};
   const frac=s=>{if(s.w===undefined)return null;if(s.mix)return{P:shp,r:[s.x/s.im.width,s.y/s.im.height,s.w/s.im.width,s.h/s.im.height]};
     const cx=s.x+s.w/2,cy=s.y+s.h/2,k=ids.find(k=>{const r=D[k-1];return sheet(r[0])===s.im&&cx>=r[1]&&cx<=r[1]+r[3]&&cy>=r[2]&&cy<=r[2]+r[4]}),r=D[k-1];return{P:Q[k].P,r:[(s.x-r[1])/r[3],(s.y-r[2])/r[4],s.w/r[3],s.h/r[4]]}};
   // one drawn part -> outlines in the piece (mm)
@@ -1770,26 +1885,27 @@ async function cxBuild(say){ // -> the pieces, following the same rules as the p
   const layR=(s,x,y,w,h,m,fl)=>{const{P,r}=frac(s);return cxAnd(cxMap(P,(X,Y)=>{const u=(X/CXU-r[0])/r[2],v=(Y/CXU-r[1])/r[3];let a=v*w,b=h-u*h;if(fl){a=w-a;b=h-b}if(m)a=w-a;return[(x+a)*CXM,(y+b)*CXM]}),cxRect(x*CXM,y*CXM,(x+w)*CXM,(y+h)*CXM))};
   const C=makeCols(G,1,0,0),lh=G.lhIn;
   C.forEach((o,i)=>{const c=o.c,w=mm(c.uw-2*f),lhh=G.arc&&c.k==='p'?lh-(G.arc.hi-G.arc.lo):lh,h=mm(lhh);o.mw=w;
-    if(c.k==='p'){if(!o.pn)o.s=band(n,w/h,'mid');const s=o.pn?oneFit(src(o.pn),w/h):o.s;out.push(cxFinish('PANEL '+(c.r?2:1),w,h,lay(s,0,0,w,h,o.pn?o.m&&w/h<.55*o.s.w/o.s.h:o.m)))}
+    if(c.k==='p'){const B=kbM('p',+!!c.r,w,h),z=B||{x:0,y:0,w,h};if(!o.pn)o.s=band(bdN(),z.w/z.h,'mid');const s=o.pn?oneFit(src(o.pn),z.w/z.h):o.s;out.push(fin('PANEL '+(c.r?2:1),w,h,kbOn(lay(s,z.x,z.y,z.w,z.h,o.pn?o.m&&z.w/z.h<.55*o.s.w/o.s.h:o.m),B)))}
     else{const T=TOP[n],nm='LEAF '+(c.i+1);
-      if(!G.arc&&!T)out.push(cxFinish(nm,w,h,lay(o.s,0,0,w,h,o.m)));
+      const B=kbM('l',c.i,w,h,G.arc?(F=>u=>F(Math.min(1,Math.max(0,u)))+2*ov)(leafTop(G,c.i)):null),z=B||{x:0,y:0,w,h};if(!G.arc&&!T)out.push(fin(nm,w,h,kbOn(lay(o.s,z.x,z.y,z.w,z.h,o.m),B)));
       else{const tp=T?T[c.i&&T[1]?1:0]:null,F=leafTop(G,c.i),t=u=>{if(!tp)return 0;const p=Math.min(.99999,Math.max(0,u))*(tp.length-1),k=Math.floor(p);return(tp[k]+(tp[k+1]-tp[k])*(p-k))/1000},Fm=u=>F(Math.min(1,Math.max(0,u)))*10+20*ov,{P,r}=frac(o.s);
-        const top=[];for(let k=0;k<=160;k++)top.push([w*k/160*CXM,(h-Fm(k/160))*CXM]);const O=[[...top,[w*CXM,h*CXM],[0,h*CXM]]];
-        out.push(cxFinish(nm,w,h,cxMap(cxDense(P,CXU/80),(X,Y)=>{const su=(X/CXU-r[0])/r[2],v=(Y/CXU-r[1])/r[3],u=o.m?1-su:su,tt=t(su);return[u*w*CXM,(h-Fm(u)*(1-(v-tt)/(1-tt)))*CXM]}),O))}}
-    if(G.seat){const h2=mm(G.sh),s=sn?null:band(n,w/h2,'bottom');out.push(cxFinish('SEAT '+(i+1),w,h2,sn?cxTall(sn,w,h2):lay(s,0,0,w,h2,o.m)))}});
+        const top=[];for(let k=0;k<=160;k++)top.push([w*k/160*CXM,(h-Fm(k/160))*CXM]);const O=[[...top,[w*CXM,h*CXM],[0,h*CXM]]],Fk=B?(B.F?u=>B.F(Math.min(1,Math.max(0,u)))*10:()=>B.h):Fm,hb=B?h-B.bt:h;
+        out.push(fin(nm,w,h,kbOn(cxMap(cxDense(cxAnd(P,cxRect(r[0]*CXU,r[1]*CXU,(r[0]+r[2])*CXU,(r[1]+r[3])*CXU)),CXU/80),(X,Y)=>{const su=(X/CXU-r[0])/r[2],v=(Y/CXU-r[1])/r[3],u=o.m?1-su:su,tt=t(su);return[(z.x+u*z.w)*CXM,(hb-Fk(u)*(1-(v-tt)/(1-tt)))*CXM]}),B),O))}}
+    if(G.seat){const h2=mm(G.sh),s=sn?null:band(n,w/h2,'bottom');out.push(fin('SEAT '+(i+1),w,h2,sn?cxTall(sn,w,h2):lay(s,0,0,w,h2,o.m)))}});
   // like fitDraw: repeated side by side in a much wider place, in the middle of a much taller one
   function cxTall(k,w,h){const r=D[k-1],q=(w/h)/(r[3]/r[4]);if(q>1.8){const c=Math.round(q);let M=[];for(let i=0;i<c;i++)M=cxOr(M,lay(src(k),i*w/c,0,w/c,h,false));return M}
     if(q<.55){const hh=Math.min(h,w/(r[3]/r[4])*1.3),y=(h-hh)/2;return cxOr(lay(src(k),0,y,w,hh,false),cxOr(cxRect(0,0,w*CXM,y*CXM),cxRect(0,(y+hh)*CXM,w*CXM,h*CXM)))}return lay(src(k),0,0,w,h,false)}
   if(G.tr){let xx=0;const gp=C.map((o,i)=>{const u=o.c.uw,x=xx;xx+=u+G.gaps[i+1];return{o,x,u}}),h=mm(G.tuh-2*f),groups=trGroups(gp.map(z=>Object.assign(z,{k:z.o.k})),S.trSplit);
-    groups.forEach((cols,gi)=>{const a=cols[0],b=cols[cols.length-1],w=S.trSplit==='one'?mm(G.W-2*G.a-2*G.g-2*f):mm(b.x+b.u-a.x-2*f),nm='TRANSOM'+(groups.length>1?' '+(gi+1):'');let M;
+    groups.forEach((cols,gi)=>{const a=cols[0],b=cols[cols.length-1],w=S.trSplit==='one'?mm(G.W-2*G.a-2*G.g-2*f):mm(b.x+b.u-a.x-2*f),nm='TRANSOM'+(groups.length>1?' '+(gi+1):'');let M;const w0=w,h0=h,tk=kbTr(cols.map(z=>({k:z.k,c:z.o.c}))),B=kbM(tk[0],tk[1],w,h);return trMake(B?B.w:w,B?B.h:h,B?B.x:0);function trMake(w,h,bx){
       if(tn)M=tall(tn)>=2?(w>h?layR(oneFit(src(tn),h/w),0,0,w,h,false,false):lay(oneFit(src(tn),w/h),0,0,w,h,false)):cxTall(tn,w,h);
+      else if(ownT()&&(cols.length>1||w>=h*1.3))M=lay(oneFit(ownT(),w/h),0,0,w,h,false);
       else{let st=S.trStyle;if(w<h*1.3)st='cont';const L=cols.map(z=>z.o),leafO=L.find(o=>o.k==='l'),pan=L.find(o=>o.k==='p'),base=leafO||pan;
         if(st==='lay')M=layR(oneFit(base.pn?src(base.pn):base.s,h/w),0,0,w,h,false,S.trFlip);
-        else if(st==='cont'){M=[];const tot=b.x+b.u-a.x,cut=cols.map((z,i)=>i?(z.x-(G.gaps[C.indexOf(z.o)]||0)/2-a.x)/tot*w:0);cols.forEach((z,i)=>{const x0=cut[i],x1=i<cols.length-1?cut[i+1]:w,s=z.o.s,ch=Math.min(s.h,s.w*h/(x1-x0));M=cxOr(M,lay({im:s.im,x:s.x,y:s.y,w:s.w,h:ch,mix:s.mix},x0,0,x1-x0,h,z.o.m))})}
+        else if(st==='cont'){M=[];const tot=b.x+b.u-a.x,cut=cols.map((z,i)=>i?(z.x-(G.gaps[C.indexOf(z.o)]||0)/2-a.x)/tot*w0-bx:0);cols.forEach((z,i)=>{const x0=cut[i],x1=i<cols.length-1?cut[i+1]:w,s=z.o.s,ch=Math.min(s.h,s.w*h/(x1-x0));M=cxOr(M,lay({im:s.im,x:s.x,y:s.y,w:s.w,h:ch,mix:s.mix},x0,0,x1-x0,h,z.o.m))})}
         else{let s,cw;if(!leafO&&pan){s=pan.pn?src(pan.pn):pan.s;cw=pan.mw}else if(pan&&pan.pn){s=src(pan.pn);cw=pan.mw}else{s=leafO.s;cw=leafO.mw}
           const sw=s.w*Math.min(1,h/cw),ppu=sw/h,Lh=w/2,sl=Math.min(s.h,Lh*ppu),t={im:s.im,x:s.x+(s.w-sw)/2,y:s.y+(s.h-sl)/2,w:sw,h:sl,mix:s.mix};M=cxOr(layR(t,0,0,Lh,h,false),layR(t,Lh,0,Lh,h,true))}}
-      out.push(cxFinish(nm,w,h,M))})}
-  return{G,out,Q,ids}}
+      if(B)M=cxMap(M,(x,y)=>[x+B.x*CXM,y+B.y*CXM]);out.push(fin(nm,w0,h0,kbOn(M,B)))}})}
+  return{G,out,Q,ids,arms}}
 function cxDXF(R){ // R12, closed polylines on layer CUT, names on layer TEXT; mm
   const o=['0','SECTION','2','HEADER','9','$ACADVER','1','AC1009','9','$INSUNITS','70','4','0','ENDSEC','0','SECTION','2','TABLES','0','TABLE','2','LAYER','70','2','0','LAYER','2','CUT','70','0','62','7','6','CONTINUOUS','0','LAYER','2','TEXT','70','0','62','1','6','CONTINUOUS','0','ENDTAB','0','ENDSEC','0','SECTION','2','ENTITIES'];let X=0;const f=v=>(Math.round(v*1e3)/1e3).toString();
   for(const p of R.out){for(const q of p.M){o.push('0','POLYLINE','8','CUT','66','1','10','0','20','0','30','0','70','1');for(const z of q)o.push('0','VERTEX','8','CUT','10',f(X+z[0]/CXM),'20',f(p.h-z[1]/CXM),'30','0');o.push('0','SEQEND','8','CUT')}
@@ -1797,9 +1913,10 @@ function cxDXF(R){ // R12, closed polylines on layer CUT, names on layer TEXT; m
   o.push('0','ENDSEC','0','EOF');return o.join('\r\n')+'\r\n'}
 function cxShow(R){const W=R.out.reduce((t,p)=>t+p.w+60,-60),H=Math.max(...R.out.map(p=>p.h)),c=$('cxPv'),k=Math.min(1400/W,900/H);c.width=Math.ceil(W*k);c.height=Math.ceil(H*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#1b2a3e';let X=0;for(const p of R.out){x.beginPath();for(const q of p.M){q.forEach((z,i)=>x[i?'lineTo':'moveTo']((X+z[0]/CXM)*k,(H-p.h+z[1]/CXM)*k));x.closePath()}x.fill('evenodd');X+=p.w+60}c.classList.remove('hide')}
 const CXN={LEAF:'ضلفة',PANEL:'بانوه',SEAT:'جلسة',TRANSOM:'شراعة'};
+$('cxKm').addEventListener('input',()=>{const v=num('cxKm',0,60,0);if(v>0){if(!S.kb){kbSet(S.kn||4);S.kb='plain';if(knOf(S.n)&&!S.bd)S.bd=2}$('kbM').value=v}else if(S.kb==='plain'){S.kb='';S.bd=0}else $('kbM').value=0;refresh()});
 $('cxGo').addEventListener('click',async()=>{const m=$('cxMsg'),say=t=>m.textContent=t;await subCheck(true);if(!SUBS){say('ملف القص للمشتركين بس.');return}$('cxGo').disabled=true;$('cxPv').classList.add('hide');
   try{const R=await cxBuild(say);cxShow(R);tyDown(new Blob([cxDXF(R)],{type:'application/dxf'}),'باب '+NO(S.n)+' - '+fmt(R.G.lw)+'x'+fmt(R.G.lh)+' - عدد '+R.G.qty+'.dxf');logAdd('cut',S.n,$('sum').textContent,dlCode());
-    const t=R.out.reduce((a,p)=>a+p.ties,0),L=R.out.reduce((a,p)=>a+p.loose,0);say('نزل ✓ راجعه قبل القص.\n'+R.out.map(p=>{const[a,b]=p.name.split(' ');return CXN[a]+(b?' '+b:'')+': '+r2(p.w)+' × '+r2(p.h)+' مم'}).join('\n')+(R.G.qty>1?'\nالعدد المطلوب من كل قطعة '+R.G.qty+'، والملف فيه واحدة.':'')+(t?'\nاتحط '+t+' كوبري 4 مم لحتت كانت هتقع.':'')+(t>40?'\nالكباري كتير في التصميم ده، راجعه كويس.':'')+(L?'\nخد بالك: لسه فيه '+L+' حتة سايبة.':'')+(Object.values(R.Q).some(z=>z.inv)?'\nفيه تصميم صورته معكوسة: الأبيض في الصورة هو الصاج، عشان القطعة تفضل ماسكة.':'')+(txText()?'\nالكتابة «'+txText()+'» مش في الملف، ضيفها بإيدك.':''))}
+    const t=R.out.reduce((a,p)=>a+p.ties,0),L=R.out.reduce((a,p)=>a+p.loose,0);say('نزل ✓ راجعه قبل القص.\n'+R.out.map(p=>{const[a,b]=p.name.split(' ');return CXN[a]+(b?' '+b:'')+': '+r2(p.w)+' × '+r2(p.h)+' مم'}).join('\n')+(R.G.qty>1?'\nالعدد المطلوب من كل قطعة '+R.G.qty+'، والملف فيه واحدة.':'')+(t?'\nاتحط '+t+' كوبري 4 مم لحتت كانت هتقع.':'')+(t>40?'\nالكباري كتير في التصميم ده، راجعه كويس.':'')+(L?'\nخد بالك: لسه فيه '+L+' حتة سايبة.':'')+(Object.values(R.Q).some(z=>z.inv)?'\nفيه تصميم صورته معكوسة: الأبيض في الصورة هو الصاج، عشان القطعة تفضل ماسكة.':'')+(txText()?'\nالكتابة «'+txText()+'» محفورة في الملف زي الصورة، ومعاها كباري عشان بطن الحروف ما تقعش.'+(R.arms?' واتحط '+R.arms+' وصلات 10 مم تمسك لوحة الكلام في الصاج.':''):''))}
   catch(e){const n=e.n?' '+NO(e.n):'';say(e.message==='limit'?'خلصت تنزيلات النهارده. الباب الواحد بيتحسب بعدد التصميمات اللي فيه.':e.message==='plan'?'ملف القص للمشتركين بس.':e.message==='file'?'ملف التصميم'+n+' لسه ما اترفعش على المخزن.':e.message==='bad'?'ملف التصميم'+n+' مش مطابق لصورته، فمش هنطلّع منه ملف قص. راجعه بإيدك.':e.message==='size'?'راجع مقاسات الدوران الأول.':'حصلت مشكلة. اتأكد من النت وجرّب تاني.')}
   $('cxGo').disabled=false});
 // ---------- the record: what each customer did, for the factory to look back at ----------
@@ -1842,11 +1959,14 @@ const VAQ={
   t1:{on:()=>VA.t,q:()=>'ارتفاع الشراعة كام سنتي؟ العرض هيبقى على قد الباب.',s:'قول رقم واحد. مثلًا: خمسين.',c:['40','50','60'],a:t=>{const N=vaNums(t);if(!N.length)return false;const v=Math.min(...N);if(!vaRange(v,10,300))return'ارتفاع الشراعة لازم يكون من 10 لحد 300 سنتي.';vaSet('th',v);refresh();return true}},
   t2:{on:()=>VA.t,q:()=>'الشراعة من نفس روح الرسمة، ولا تصميم رقم كام؟',s:'قول من نفس الروح، أو قول رقم التصميم.',c:['من نفس روح الرسمة','اختار لي واحدة على مقاسي'],a:t=>vaPick('tN',t)},
   s1:{on:()=>VA.s,q:()=>'ارتفاع الجلسة كام سنتي؟',s:'قول رقم واحد. مثلًا: خمسة وعشرين.',c:['25','30','40'],a:t=>{const v=vaNums(t)[0];if(!v)return false;if(!vaRange(v,5,150))return'ارتفاع الجلسة لازم يكون من 5 لحد 150 سنتي.';vaSet('sh',v);refresh();return true}},
+  k1:{q:()=>'تحب كينار حوالين الرسمة؟ مسمط، ولا بزخرفة، ولا من غير؟',s:'قول مسمط، أو بزخرفة، أو من غير.',c:['من غير','مسمط','بزخرفة'],a:t=>{const x=vaNorm(t);if(/مسمط|مصمت|ساده|سادا/.test(x)){S.kb='plain';S.kn=S.kn||4;S.ks=S.ks||15;if(num('kbM',0,60,0)<1)$('kbM').value=5}else if(/زخرف|نقش|شكل|منقوش|دواير|نجوم/.test(x)||(VAY.test(x)&&!VANO.test(x))){S.kb=/نجوم/.test(x)?'star':'dots';S.kn=S.kn||4;S.ks=S.ks||15;$('kbM').value=0}else if(VANO.test(x))S.kb='';else return false;if(!S.kb)S.bd=0;else if(knOf(S.n)&&!S.bd)S.bd=2;refresh();return true}},
+  k2:{on:()=>!!S.kb,q:()=>'الكينار من كام ناحية؟',s:'قول أربعة، أو تلاتة، أو اتنين، أو واحدة.',c:['الأربع نواحي','3 نواحي','ناحيتين','ناحية واحدة'],a:t=>{const x=vaNorm(t),v=/كل|اربع/.test(x)?4:/ناحيتين|جنبين/.test(x)?2:/تلات|ثلاث/.test(x)?3:/واحد/.test(x)?1:vaNums(t)[0];if(![1,2,3,4].includes(v))return false;kbSet(v);refresh();return true}},
+  k3:{on:()=>S.kb==='plain',q:()=>'عايز الكينار المسمط كام سنتي؟',s:'قول رقم واحد. مثلًا: خمسة.',c:['3','5','8','10'],a:t=>{const v=vaNums(t)[0];if(!v)return false;if(!vaRange(v,1,60))return'الكينار المسمط لازم يكون من 1 لحد 60 سنتي.';vaSet('kbM',v);refresh();return true}},
   q:{q:()=>'عايز كام باب بالمقاس ده؟',s:'قول العدد بس.',c:['1','2','3'],a:t=>{const v=/بابين/.test(vaNorm(t))?2:/باب واحد|^باب$/.test(vaNorm(t))?1:vaNums(t)[0];if(!v)return false;vaSet('qty',Math.min(999,Math.max(1,Math.round(v))));refresh();return true}},
-  ok:{q:()=>'كده الباب: '+vaSum()+'. تمام كده؟ ولا تحب تغيّر حاجة؟',s:'لو تمام قول آه. لو عايز تغيّر، قول التصميم، أو المقاس، أو البانوه، أو الشراعة، أو الجلسة، أو العدد.',c:['تمام','غيّر المقاس','غيّر التصميم'],a:t=>{const x=vaNorm(t),g=/عدد|كام باب/.test(x)?'q':/بانو|بنو/.test(x)?'pt':/شراع/.test(x)?(VA.t?'t1':'pt'):/جلس/.test(x)?(VA.s?'s1':'pt'):/مقاس|عرض|ارتفاع|طول/.test(x)?'sz':/تصميم|رسمه|شكل|رقم/.test(x)?'n':/ضلف|درف/.test(x)?'lv':'';if(g){VA.edit=g;vaAsk(g);return null}if(VANO.test(x))return'تحب تغيّر إيه؟ التصميم، ولا المقاس، ولا البانوه، ولا الشراعة، ولا الجلسة، ولا العدد؟';if(!VAY.test(x))return false;vaDone();return null}}};
-const VAO=['n','lv','sz','pt','p1','p2','p3','t1','t2','s1','q','ok'];
+  ok:{q:()=>'كده الباب: '+vaSum()+'. تمام كده؟ ولا تحب تغيّر حاجة؟',s:'لو تمام قول آه. لو عايز تغيّر، قول التصميم، أو المقاس، أو البانوه، أو الشراعة، أو الجلسة، أو العدد.',c:['تمام','غيّر المقاس','غيّر التصميم'],a:t=>{const x=vaNorm(t),g=/عدد|كام باب/.test(x)?'q':/كينار|كنار|برواز/.test(x)?'k1':/بانو|بنو/.test(x)?'pt':/شراع/.test(x)?(VA.t?'t1':'pt'):/جلس/.test(x)?(VA.s?'s1':'pt'):/مقاس|عرض|ارتفاع|طول/.test(x)?'sz':/تصميم|رسمه|شكل|رقم/.test(x)?'n':/ضلف|درف/.test(x)?'lv':'';if(g){VA.edit=g;vaAsk(g);return null}if(VANO.test(x))return'تحب تغيّر إيه؟ التصميم، ولا المقاس، ولا البانوه، ولا الشراعة، ولا الجلسة، ولا العدد؟';if(!VAY.test(x))return false;vaDone();return null}}};
+const VAO=['n','lv','sz','pt','p1','p2','p3','t1','t2','s1','k1','k2','k3','q','ok'];
 function vaPick(id,t){const x=vaNorm(t),v=vaNums(t)[0];if(v){const n=idOf(Math.round(v));if(!n)return'مفيش تصميم بالرقم ده. قول رقم تاني، أو قول من نفس الروح.';$(id).value=NO(n);S[MD[id]]=1;refresh();return true}if(/اختار|مقاسي|اي حاجه|اي واحد|علي ذوقك/.test(x)){setMode(id,1);return true}if(VASM.test(x)||VAY.test(x)){setMode(id,0);return true}return false}
-const vaSum=()=>'تصميم رقم '+NO(S.n)+'، '+(S.leaves===2?'ضلفتين':'ضلفة واحدة')+'، مقاس الضلفة '+$('lw').value+' في '+$('lh').value+' سنتي'+(S.sides?'، '+(S.sides===2?'بانوهين':'بانوه')+' عرض '+$('pw').value:'')+($('tr').checked?'، وشراعة ارتفاع '+$('th').value:'')+($('seat').checked?'، وجلسة ارتفاع '+$('sh').value:'')+'، والعدد '+$('qty').value;
+const vaSum=()=>'تصميم رقم '+NO(S.n)+'، '+(S.leaves===2?'ضلفتين':'ضلفة واحدة')+'، مقاس الضلفة '+$('lw').value+' في '+$('lh').value+' سنتي'+(S.sides?'، '+(S.sides===2?'بانوهين':'بانوه')+' عرض '+$('pw').value:'')+($('tr').checked?'، وشراعة ارتفاع '+$('th').value:'')+($('seat').checked?'، وجلسة ارتفاع '+$('sh').value:'')+(S.kb?'، و'+kbTxt():'')+'، والعدد '+$('qty').value;
 const vaSR=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
 function vaSay(t,then){$('vaQ').textContent=t;vaStop();const go=()=>{if(VA&&then)then()};if(vaMute||!window.speechSynthesis){go();return}
   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';const v=speechSynthesis.getVoices().filter(z=>/^ar/i.test(z.lang));u.voice=v.find(z=>/EG/i.test(z.lang))||v[0]||null;u.rate=1;let d=false;const end=()=>{if(!d){d=true;clearTimeout(k);go()}};u.onend=u.onerror=end;const k=setTimeout(end,Math.min(20000,2500+t.length*110));speechSynthesis.speak(u)}
@@ -1859,7 +1979,7 @@ function vaListen(){const R=vaSR();if(!VA)return;if(!R){$('vaSt').textContent='�
     VA.quiet=(VA.quiet||0)+1;if(VA.quiet<3)vaSay('مش سامعك. '+VAQ[VA.k].q(),vaListen);else $('vaSt').textContent='دوس على المايك لما تبقى جاهز، أو اكتب ردك.'};
   try{x.start();$('vaMic').style.background='#ff7a59';$('vaSt').textContent='سامعك، اتكلم...'}catch(e){$('vaSt').textContent='دوس على المايك واتكلم.'}}
 function vaAsk(k,pre){VA.k=k;VA.bad=0;$('vaT').value='';$('vaSt').textContent='';const Q=VAQ[k];$('vaCh').textContent='';Q.c.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='btn ghost';b.style.cssText='margin:0;min-height:44px;padding:0 14px';b.textContent=t;b.onclick=()=>{vaStop();vaAnswer([t])};$('vaCh').append(b)});vaSay((pre?pre+' ':'')+Q.q(),vaListen)}
-function vaNext(){if(VA.edit){const e=VA.edit,g={pt:['p1','p2','p3','t1','t2','s1'],t1:['t2']}[e]||[];VA.edit='';VA.left=g.filter(k=>!VAQ[k].on||VAQ[k].on())}
+function vaNext(){if(VA.edit){const e=VA.edit,g={pt:['p1','p2','p3','t1','t2','s1'],t1:['t2'],k1:['k2','k3']}[e]||[];VA.edit='';VA.left=g.filter(k=>!VAQ[k].on||VAQ[k].on())}
   if(VA.left&&VA.left.length){const k=VA.left.shift();vaAsk(k);return}VA.left=null;if(VA.was){vaAsk('ok');return}
   let i=VAO.indexOf(VA.k)+1;while(VAQ[VAO[i]].on&&!VAQ[VAO[i]].on())i++;if(VAO[i]==='ok')VA.was=true;VA.path.push(VA.k);vaAsk(VAO[i])}
 function vaAnswer(L){if(!VA)return;const k=VA.k,T=L.map(vaNorm).filter(Boolean);if(!T.length)return;const t0=T[0];
@@ -1878,10 +1998,10 @@ const vaType=()=>{const t=$('vaT').value;if(t.trim()){vaStop();vaAnswer([t])}};$
 $('vaRe').addEventListener('click',()=>{if(VA)vaSay(VAQ[VA.k].q(),vaListen)});$('vaBk').addEventListener('click',()=>{if(VA&&VA.path.length){VA.left=null;vaAsk(VA.path.pop())}});$('vaMu').addEventListener('click',()=>{vaMute=!vaMute;$('vaMu').setAttribute('aria-pressed',String(vaMute));$('vaMu').textContent=vaMute?'شغّل الصوت':'اكتم الصوت';if(vaMute&&window.speechSynthesis)speechSynthesis.cancel()});
 $('bBack').addEventListener('click',()=>{if(VA)vaClose()});
 // ---------- the order link: opens the very same door again, with all its sizes and choices ----------
-const DLF=['lw','lh','pw','th','sh','box','qty','aHi','aLo','aMid','txSel','txOwn','txPos','txFont','txShape','txLayout'],DLC=['tr','seat','arc'],DLD=['pN','tN','sN','iN','oN'],DLS=['leaves','sides','trStyle','trSplit','trFlip','size','pm','tm','im'];
+const DLF=['lw','lh','pw','th','sh','box','qty','aHi','aLo','aMid','txSel','txOwn','txPos','txFont','txShape','txLayout','txSize','txRot','kbW','kbM'],DLC=['tr','seat','arc','txDup','kbAll'],DLD=['pN','tN','sN','iN','oN','bI','kN'],DLS=['leaves','sides','trStyle','trSplit','trFlip','size','pm','tm','im','tx','kb','ks','kn','bd','nb'];
 function dlCode(){const o={n:S.n,f:DLF.map(i=>$(i).value),c:DLC.map(i=>$(i).checked?1:0),d:DLD.map(i=>dn(i)||0),s:DLS.map(k=>S[k]===undefined?0:S[k])};return'#d='+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function dlLoad(c){let o;try{o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))))}catch(e){return}if(!o||!D[o.n-1])return;openDesign(o.n);
-  DLF.forEach((i,k)=>{const e=$(i),v=String((o.f||[])[k]??'');if(e.tagName!=='SELECT'||[...e.options].some(z=>z.value===v))e.value=v});DLC.forEach((i,k)=>$(i).checked=!!(o.c||[])[k]);DLD.forEach((i,k)=>{const n=(o.d||[])[k];$(i).value=n&&D[n-1]?NO(n):''});DLS.forEach((k,i)=>{if((o.s||[])[i]!==undefined)S[k]=o.s[i]});S.midOwn=true;mxOk.add(o.n);updLeaves();updSides();updSize();refresh()}
+  DLF.forEach((i,k)=>{if((o.f||[])[k]===undefined)return;const e=$(i),v=String((o.f||[])[k]??'');if(e.tagName!=='SELECT'||[...e.options].some(z=>z.value===v))e.value=v});DLC.forEach((i,k)=>{if((o.c||[])[k]!==undefined)$(i).checked=!!o.c[k]});DLD.forEach((i,k)=>{const n=(o.d||[])[k];$(i).value=n&&D[n-1]?NO(n):''});DLS.forEach((k,i)=>{if((o.s||[])[i]!==undefined)S[k]=o.s[i]});S.midOwn=true;mxOk.add(o.n);updLeaves();updSides();updSize();refresh()}
 
 }
 </script>
