@@ -373,7 +373,9 @@ const fmt=d=>d?d.split('-').reverse().join('/'):'';
 
 let D=[],ME=null,sec=0,pg=1,list=[];
 let SHOP=null;
-const isPaid=()=>!!SHOP||(!!ME&&ME.plan==='paid'&&(!ME.plan_until||ME.plan_until>=todayISO())&&(typeof ME.trial_uses!=='number'||ME.trial_uses+(ME.trial_photos||0)>0));
+// the end of a subscription: the end of its last day, or the exact hour when the factory set one
+const endOf=r=>r.plan_at?new Date(r.plan_at):r.plan_until?new Date(Date.parse(r.plan_until)+864e5):null,liveSub=r=>r.plan==='paid'&&(!r.plan_until||r.plan_until>=todayISO())&&(!r.plan_at||Date.parse(r.plan_at)>Date.now()),fmtEnd=r=>r.plan_at?new Date(r.plan_at).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):fmt(r.plan_until);
+const isPaid=()=>!!SHOP||(!!ME&&liveSub(ME)&&(typeof ME.trial_uses!=='number'||ME.trial_uses+(ME.trial_photos||0)>0));
 // plans: basic (300), pro (600), max (900). The daily limits themselves are kept in the database, not here
 const isTrial=m=>!!(m&&(typeof m.trial_uses==='number'||(m.trial_until&&m.plan_until&&m.plan_until<=m.trial_until))),isPro=m=>!!m&&(m.tier==='pro'||m.tier==='max')&&!isTrial(m);
 const brand=()=>SHOP?{name:SHOP.workshop,logo:SHOP.logo,phone:SHOP.phone}:(isPaid()&&ME?{name:ME.workshop,logo:ME.logo,phone:ME.phone}:null);
@@ -433,7 +435,7 @@ async function enter(){
   const paid=isPaid();
   $('sShop').textContent=ME.workshop||ME.name||'';
   $('sPlan').textContent=!paid?'معاينة مجانية':isTrial(ME)?'تجربة مجانية'+(typeof ME.trial_uses==='number'?trialTxt():''):isPro(ME)?(ME.tier==='max'?'الباقة الاحترافية':'الباقة المتقدمة'):'الباقة الأساسية';$('sPlan').className='pill '+(paid?'paid':'free');
-  $('sUntil').textContent=paid&&ME.plan_until?'الاشتراك لحد '+fmt(ME.plan_until):'';
+  $('sUntil').textContent=paid&&ME.plan_until?'الاشتراك لحد '+fmtEnd(ME):'';
   $('sSub').classList.toggle('hide',paid&&((isPro(ME)&&ME.tier==='max')||!!ME.is_admin));$('sSub').textContent=paid&&!isTrial(ME)?(isPro(ME)?'كبّر لباقة 900':'كبّر لباقة 600'):'اشترك دلوقتي';
   applyBrand();show('vLib');renderTabs();renderGrid();
 }
@@ -539,32 +541,39 @@ async function loadLog(){const {data,error}=await sb.rpc('log_people');$('lgOne'
 $('lgRows').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const r=LOG[+b.dataset.k],{data,error}=await sb.rpc('log_list',{p_who:r.who});if(error)return;$('lgName').textContent='سجل '+(r.name||r.phone||'العميل');
   $('lgList').innerHTML=(data||[]).map(x=>'<tr><td>'+lgT(x.at)+'</td><td>'+LK[x.kind]+(x.n?' ('+NO(x.n)+')':'')+'</td><td style="white-space:pre-line">'+escH(x.info)+'</td><td>'+(/^#[dsm]=[\w.=-]+$/.test(x.link||'')?'<a class="btn ghost" style="min-height:40px" target="_blank" rel="noopener" href="../'+escH(x.link)+'">افتحه</a>':'')+'</td></tr>').join('');$('lgOne').classList.remove('hide');$('lgOne').scrollIntoView({block:'start'})});
 // what the talking app did not understand; the factory writes what it means
-const SYQ={n:'رقم التصميم',lv:'ضلفة ولا ضلفتين',sz:'مقاس الضلفة',pt:'بانوه وشراعة وجلسة',p1:'كام بانوه',p2:'عرض البانوه',p3:'رسمة البانوه',t1:'ارتفاع الشراعة',t2:'رسمة الشراعة',s1:'ارتفاع الجلسة',q:'العدد',ok:'تمام كده؟'};let SAY=[];
-async function loadSay(){const {data,error}=await sb.rpc('say_list');if(error){$('syCount').textContent='الجزء ده محتاج ملف «الباقات» يتشغّل في Supabase.';$('syRows').innerHTML='';return}SAY=data||[];$('syCount').textContent=SAY.length?'اكتب معنى الكلمة بشكل بسيط، زي «ضلفتين» أو «من غير»، والأبلكيشن يفهمها المرة الجاية. سيبها فاضية لو مالهاش معنى.':'مفيش كلام مش مفهوم';
-  $('syRows').innerHTML=SAY.map((r,k)=>'<tr><td>'+(SYQ[r.step]||escH(r.step))+'</td><td>'+escH(r.heard)+'</td><td>'+r.times+'</td><td><input class="in" style="min-width:140px" aria-label="المعنى" value="'+escH(r.guess||'')+'"></td><td><button class="btn lime" data-k="'+k+'" style="min-height:40px">احفظ</button></td></tr>').join('')}
-$('syRows').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const r=SAY[+b.dataset.k];b.disabled=true;const {error}=await sb.rpc('say_set',{p_step:r.step,p_heard:r.heard,p_meant:b.closest('tr').querySelector('input').value});if(error){b.disabled=false;return}loadSay()});
+const SYQ={hi:'تحب نعمل إيه؟',k1:'الكينار',k2:'الكينار من كام ناحية',k3:'عرض الكينار المسمط',n:'رقم التصميم',lv:'ضلفة ولا ضلفتين',sz:'مقاس الضلفة',pt:'بانوه وشراعة وجلسة',p1:'كام بانوه',p2:'عرض البانوه',p3:'رسمة البانوه',t1:'ارتفاع الشراعة',t2:'رسمة الشراعة',s1:'ارتفاع الجلسة',q:'العدد',ok:'تمام كده؟'};let SAY=[];
+async function loadSay(){const {data,error}=await sb.rpc('say_list');if(error){$('syCount').textContent='الجزء ده محتاج ملف «الباقات» يتشغّل في Supabase.';$('syRows').innerHTML='';return}SAY=data||[];$('syCount').textContent=SAY.length?'اكتب معنى الكلمة بشكل بسيط، زي «ضلفتين» أو «من غير»، والأبلكيشن يفهمها المرة الجاية. ولو كلام مالوش لازمة دوس «امسح».':'مفيش كلام مش مفهوم';
+  $('syRows').innerHTML=SAY.map((r,k)=>'<tr><td>'+(SYQ[r.step]||escH(r.step))+'</td><td>'+escH(r.heard)+'</td><td>'+r.times+'</td><td><input class="in" style="min-width:140px" aria-label="المعنى" value="'+escH(r.guess||'')+'"></td><td><button class="btn lime" data-k="'+k+'" style="min-height:40px">احفظ</button> <button class="btn ghost" data-k="'+k+'" data-x="1" style="min-height:40px">امسح</button></td></tr>').join('')}
+$('syRows').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const r=SAY[+b.dataset.k];b.disabled=true;const {error}=await sb.rpc('say_set',{p_step:r.step,p_heard:r.heard,p_meant:b.dataset.x?'':b.closest('tr').querySelector('input').value});if(error){b.disabled=false;$('syCount').textContent='ما اتسجلش. اتأكد من النت وجرّب تاني.';return}loadSay()});
 // doors that customers put together (circle swaps): the factory looks and marks them
 let MIX=[];
 async function loadMix(){const {data,error}=await sb.rpc('mix_list');if(error){$('mxCount').textContent='الجزء ده محتاج ملف «الباقات» يتشغّل في Supabase.';$('mxRows').innerHTML='';return}
   MIX=data||[];$('mxCount').textContent=MIX.length?MIX.length+' باب، منهم '+MIX.filter(r=>r.status==='new').length+' لسه ما اتراجعش. اللي عليه «ينفع» يتضاف للمكتبة في التحديث اللي بعده.':'لسه محدش ركّب أبواب';
   $('mxRows').innerHTML=MIX.map((r,k)=>'<tr><td>'+NO(r.n)+'</td><td>'+(r.i?(r.m===1?'دايرة ':'رسمة ')+NO(r.i):'')+'</td><td>'+(r.o?NO(r.o):'')+'</td><td>'+r.orders+'</td><td>'+r.people+'</td><td><span class="pill '+(r.status==='new'?'free':r.status==='ok'?'paid':'blk')+'">'+({new:'جديد',ok:'ينفع',no:'لأ'})[r.status]+'</span></td><td><div class="acts2"><a class="btn ghost" target="_blank" rel="noopener" href="../#m='+[r.n,r.i||0,r.m||0,r.o||0].join('.')+'">شوفه</a><button class="btn lime" data-k="'+k+'" data-s="ok">ينفع</button><button class="btn ghost" data-k="'+k+'" data-s="no">لأ</button></div></td></tr>').join('')}
 $('mxRows').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const r=MIX[+b.dataset.k];b.disabled=true;const {error}=await sb.rpc('mix_mark',{p_n:r.n,p_i:r.i,p_m:r.m,p_o:r.o,p_status:b.dataset.s});if(error){$('mxCount').textContent='مشكلة: '+error.message;b.disabled=false;return}loadMix()});
+function leftOf(r){if(!r.plan_at)return left(r.plan_until);const m=(Date.parse(r.plan_at)-Date.now())/6e4;return m<60?Math.max(1,Math.round(m))+' دقيقة':m<2880?Math.round(m/60)+' ساعة':Math.round(m/1440)+' يوم'}
 function left(u){const days=Math.round((new Date(u)-new Date(todayISO()))/864e5);if(days<30)return days+' يوم';const m=Math.round(days/30.44);return m+' شهر'}
 async function loadAdmin(){
   $('adCount').textContent='بحمّل...';
   const {data,error}=await sb.from('profiles').select('*').order('created_at',{ascending:false});
   if(error){$('adCount').textContent='مشكلة: '+error.message;return}
-  ROWS=data;const t=todayISO();const paidN=data.filter(r=>r.plan==='paid'&&(!r.plan_until||r.plan_until>=t)).length;
+  ROWS=data;const t=todayISO();const paidN=data.filter(liveSub).length;
   $('adCount').textContent=data.length+' ورشة متسجّلة، منهم '+paidN+' مشترك';
-  $('adRows').innerHTML=data.map(r=>{const on=r.plan==='paid'&&(!r.plan_until||r.plan_until>=t);const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  $('adRows').innerHTML=data.map(r=>{const on=liveSub(r),B=(a,t,c)=>'<button class="btn '+c+'" data-a="'+a+'" data-id="'+r.id+'">'+t+'</button>',hr='plan_at' in r;const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
     return '<tr><td><b>'+esc(r.workshop)+'</b>'+(r.is_admin?' <span class="tag">المصنع</span>':'')+'</td><td>'+esc(r.name)+'</td><td dir="ltr"><a href="https://wa.me/2'+esc(r.phone)+'" target="_blank" rel="noopener">'+esc(r.phone)+'</a></td>'+
-      '<td><span class="pill '+(r.blocked?'blk':on?'paid':'free')+'">'+(r.blocked?'بلوك':!on?'ببلاش':isTrial(r)?'تجربة'+(typeof r.trial_uses==='number'?' (فاضل '+r.trial_uses+' تنزيل و'+(r.trial_photos||0)+' صورة)':''):!('tier' in r)?'مشترك':'باقة '+TP[r.tier])+'</span></td><td>'+(on&&r.plan_until?fmt(r.plan_until)+' <b>('+left(r.plan_until)+')</b>':'')+'</td>'+
-      '<td><div class="acts2"><button class="btn lime" data-a="y" data-id="'+r.id+'">+ يوم</button><button class="btn lime" data-a="w" data-id="'+r.id+'">+ أسبوع</button><button class="btn lime" data-a="m" data-id="'+r.id+'">+ شهر</button>'+(on?'<button class="btn ghost" data-a="d" data-id="'+r.id+'">- شهر</button><button class="btn ghost" data-a="s" data-id="'+r.id+'">إيقاف</button>':'')+('tier' in r&&!r.is_admin?'<select data-tier="'+r.id+'" aria-label="الباقة" class="in" style="width:auto;min-height:40px">'+Object.keys(TP).map(k=>'<option value="'+k+'"'+(r.tier===k?' selected':'')+'>باقة '+TP[k]+'</option>').join('')+'</select>':'')+(r.is_admin?'':'<button class="btn '+(r.blocked?'lime':'bad')+'" data-a="b" data-id="'+r.id+'">'+(r.blocked?'فك البلوك':'بلوك')+'</button>')+'</div></td></tr>'}).join('');
+      '<td><span class="pill '+(r.blocked?'blk':on?'paid':'free')+'">'+(r.blocked?'بلوك':!on?'ببلاش':isTrial(r)?'تجربة'+(typeof r.trial_uses==='number'?' (فاضل '+r.trial_uses+' تنزيل و'+(r.trial_photos||0)+' صورة)':''):!('tier' in r)?'مشترك':'باقة '+TP[r.tier])+'</span></td><td>'+(on&&r.plan_until?fmtEnd(r)+' <b>('+leftOf(r)+')</b>':'')+'</td>'+
+      '<td><div class="acts2">'+(hr?B('h','+ ساعة','lime'):'')+'<button class="btn lime" data-a="y" data-id="'+r.id+'">+ يوم</button><button class="btn lime" data-a="w" data-id="'+r.id+'">+ أسبوع</button><button class="btn lime" data-a="m" data-id="'+r.id+'">+ شهر</button>'+(on?(r.plan_until?(hr?B('k','- ساعة','ghost'):'')+B('x','- يوم','ghost'):'')+'<button class="btn ghost" data-a="d" data-id="'+r.id+'">- شهر</button><button class="btn ghost" data-a="s" data-id="'+r.id+'">إيقاف</button>':'')+('tier' in r&&!r.is_admin?'<select data-tier="'+r.id+'" aria-label="الباقة" class="in" style="width:auto;min-height:40px">'+Object.keys(TP).map(k=>'<option value="'+k+'"'+(r.tier===k?' selected':'')+'>باقة '+TP[k]+'</option>').join('')+'</select>':'')+(r.is_admin?'':'<button class="btn '+(r.blocked?'lime':'bad')+'" data-a="b" data-id="'+r.id+'">'+(r.blocked?'فك البلوك':'بلوك')+'</button>')+'</div></td></tr>'}).join('');
 }
 $('adRows').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const r=ROWS.find(x=>x.id===b.dataset.id);if(!r)return;b.disabled=true;
-  const t=todayISO(),a=b.dataset.a,active=r.plan==='paid'&&r.plan_until&&r.plan_until>=t;let upd;
+  const t=todayISO(),a=b.dataset.a,active=r.plan_until&&liveSub(r);let upd;const stop={plan:'free',plan_until:null};
+  // with an exact hour on it, every step moves that hour; otherwise whole days as before
+  const at=e=>e>Date.now()?{plan:'paid',plan_until:new Date(e).toISOString().slice(0,10),plan_at:new Date(e).toISOString()}:{...stop,plan_at:null},H=active?+endOf(r):Date.now(),day=n=>H+n*864e5,mon=n=>{const d=new Date(H);d.setMonth(d.getMonth()+n);return+d};
   const plus=(n,unit)=>{const base=active?new Date(r.plan_until):new Date(t);if(unit==='m')base.setMonth(base.getMonth()+n);else base.setDate(base.getDate()+n);return base.toISOString().slice(0,10)};
-  if(a==='m')upd={plan:'paid',plan_until:plus(1,'m')};
+  if(a==='h')upd=at(H+36e5);
+  else if(a==='k')upd=at(H-36e5);
+  else if(active&&r.plan_at&&'mwydx'.includes(a))upd=at(a==='m'?mon(1):a==='d'?mon(-1):day(a==='w'?7:a==='y'?1:-1));
+  else if(a==='x'){const u=plus(-1,'d');upd=u>=t?{plan:'paid',plan_until:u}:stop}
+  else if(a==='m')upd={plan:'paid',plan_until:plus(1,'m')};
   else if(a==='w')upd={plan:'paid',plan_until:plus(7,'d')};
   else if(a==='y')upd={plan:'paid',plan_until:plus(1,'d')};
   else if(a==='d'){const u=plus(-1,'m');upd=u>t?{plan:'paid',plan_until:u}:{plan:'free',plan_until:null}}
