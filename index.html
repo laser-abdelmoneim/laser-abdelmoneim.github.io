@@ -1446,7 +1446,7 @@ async function subCheck(force){
   try{if(localStorage.getItem('sb-frtmcrvcgxthmoktduki-auth-token')){
     const c=await addClient(),{data:{session}}=await c.auth.getSession();
     if(session){const {data:m}=await c.from('profiles').select('*').eq('id',session.user.id).maybeSingle(),t=new Date().toISOString().slice(0,10);
-      ok=!!m&&(!!m.is_admin||(!m.blocked&&m.plan==='paid'&&(typeof m.trial_uses!=='number'||m.trial_uses+(m.trial_photos||0)>0)&&(!m.plan_until||m.plan_until>=t)))}}}catch(e){ok=false}
+      ok=!!m&&(!!m.is_admin||(!m.blocked&&m.plan==='paid'&&(typeof m.trial_uses!=='number'||m.trial_uses+(m.trial_photos||0)>0)&&(!m.plan_until||m.plan_until>=t)&&(!m.plan_at||Date.parse(m.plan_at)>Date.now())))}}}catch(e){ok=false}
   SUBS=ok;$('cxBox').classList.toggle('hide',!ok);$('shDxf').style.display=ok?'':'none';$('shSub').style.display=$('shSubN').style.display=ok?'none':''}
 addEventListener('focus',()=>{if(!$('vShape').classList.contains('hide')||!$('vBuild').classList.contains('hide'))subCheck()});
 $('shDxf').addEventListener('click',async()=>{await subCheck(true);if(!SUBS)return;const g=shGeo();if(!g.bad)(tyDown(new Blob([shDXF(g)],{type:'application/dxf'}),shFile(g)+'.dxf'),logAdd('shape',0,'نزّل ملف قص: '+shFile(g),'#s='+shCode(g)))});
