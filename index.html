@@ -161,7 +161,7 @@ label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
 .tile canvas{width:100%;display:block;border-radius:6px;background:#262a31}
 .stage canvas{width:100%;display:block}
 .stage .tot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:800;color:var(--navy);margin-top:8px;font-size:15px}
-.back{margin-bottom:10px}
+.back{margin-bottom:12px;min-height:60px;padding:0 26px;font-size:20px;gap:12px;box-shadow:0 3px 0 rgba(27,42,62,.28)}.back::before{content:"";width:28px;height:28px;flex:none;background:currentColor;-webkit-mask:var(--arr) center/contain no-repeat;mask:var(--arr) center/contain no-repeat;--arr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h17M13 5l7 7-7 7'/%3E%3C/svg%3E")}@media(max-width:640px){.back{width:100%}}
 .form h2{margin:0 0 4px;font-size:30px;line-height:1.1}
 .form h2 b{background:var(--lime);border-radius:10px;padding:0 10px}
 fieldset{border:0;border-top:2px solid #e3e8ee;margin:14px 0 0;padding:10px 0 0}
@@ -179,7 +179,7 @@ legend{font-weight:800;font-size:17px;color:var(--navy);padding:0 0 0 8px}
 </style>
 
 <section id="vBuild" class="wrap hide">
-  <button class="btn ghost back" id="bBack">رجوع للتصميمات</button>
+  <button class="btn lime back" id="bBack">رجوع للتصميمات</button>
   <div class="bld">
     <div class="stage">
       <canvas id="cv" width="800" height="900" aria-label="شكل الباب"></canvas>
@@ -331,7 +331,7 @@ legend{font-weight:800;font-size:17px;color:var(--navy);padding:0 0 0 8px}
 .tryRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 </style>
 <section id="vTry" class="wrap hide"><div class="tryBox">
-<button class="btn ghost back" id="tyBack">رجوع للمقاسات</button>
+<button class="btn lime back" id="tyBack">رجوع للمقاسات</button>
 <p class="tryHint" id="tyHint"></p>
 <div class="tryStage" id="tyStage"><canvas id="tyCv" aria-label="الباب على صورة بيتك"></canvas><canvas id="loupe" width="240" height="240" class="hide"></canvas></div>
 <div class="seg" id="tyBg" style="margin-top:10px"><button data-v="glass">وراه زجاج</button><button data-v="open">مفتوح من غير زجاج</button></div>
@@ -348,7 +348,7 @@ legend{font-weight:800;font-size:17px;color:var(--navy);padding:0 0 0 8px}
 </style>
 <div id="lnBox" class="hide" role="dialog" aria-modal="true" aria-labelledby="lnQ" style="position:fixed;inset:0;z-index:90;background:rgba(17,22,30,.78);display:flex;align-items:center;justify-content:center;padding:16px"><div style="background:#fff;border-radius:16px;padding:16px;width:100%;max-width:400px;max-height:94vh;overflow:auto"><h2 id="lnQ" tabindex="-1" style="margin:0 0 12px;text-align:center;outline:0">هو ده اللي في صورتك؟</h2><div style="display:flex;gap:10px;justify-content:center"><div style="flex:1;text-align:center"><canvas id="lnPic" width="300" height="360" style="width:100%;border-radius:10px;background:#11161e;display:block"></canvas><small>صورتك</small></div><div style="flex:1;text-align:center"><canvas id="lnDes" width="300" height="360" style="width:100%;border-radius:10px;border:1px solid #d5dbe3;box-sizing:border-box;display:block"></canvas><small>التصميم رقم <b id="lnN"></b></small></div></div><div style="display:flex;gap:10px;margin-top:14px"><button type="button" class="btn lime" id="lnYes" style="flex:1;margin:0">هو</button><button type="button" class="btn ghost" id="lnNo" style="flex:1;margin:0">مش هو</button></div></div></div>
 <section id="vFind" class="wrap hide"><div class="fdBox">
-<div class="fdPic"><div style="display:flex;gap:10px;margin:0 0 10px"><label class="btn lime" for="fdIn" style="flex:1;margin:0;cursor:pointer;display:flex;align-items:center;justify-content:center">رجوع لمكتبة الصور</label><button class="btn ghost" id="fdBack" style="flex:1;margin:0">رجوع للتصميمات</button></div><div id="fdHas">
+<div class="fdPic"><div style="display:flex;gap:10px;margin:0 0 10px"><label class="btn ghost" for="fdIn" style="flex:1;margin:0;cursor:pointer;display:flex;align-items:center;justify-content:center">رجوع لمكتبة الصور</label><button class="btn lime back" id="fdBack" style="flex:1;margin:0;font-size:16px;padding:0 8px;gap:8px">رجوع للتصميمات</button></div><div id="fdHas">
 <p class="tryHint">حرّك النقط الأربعة على أركان الباب أو الضلفة، من غير الحيطة اللي حواليه.</p>
 <div class="tryStage" id="fdStage"><canvas id="fdCv" aria-label="الصورة اللي بتدوّر بيها"></canvas></div>
 </div></div>
@@ -368,7 +368,7 @@ legend{font-weight:800;font-size:17px;color:var(--navy);padding:0 0 0 8px}
 .fdH{margin:0 0 4px;font-size:22px;line-height:1.3;color:var(--navy)}
 </style>
 <section id="vFan" class="wrap hide">
-<button class="btn ghost back" id="fnBack">رجوع للتصميمات</button>
+<button class="btn lime back" id="fnBack">رجوع للتصميمات</button>
   <div class="bld">
 <div class="stage"><div class="th fnp"><img id="fnImg" alt="قطع الفانوس مفرودة" width="1000" height="1000"></div></div>
     <div class="panel form">
@@ -382,7 +382,7 @@ legend{font-weight:800;font-size:17px;color:var(--navy);padding:0 0 0 8px}
   </div>
 </section>
 <section id="vShape" class="wrap hide">
-<button class="btn ghost back" id="shBack">رجوع للتصميمات</button>
+<button class="btn lime back" id="shBack">رجوع للتصميمات</button>
   <div class="bld">
 <div class="stage"><canvas id="shCv" aria-label="رسمة القطعة"></canvas><div class="tot"><span id="shT1"></span><span id="shT2"></span></div></div>
     <div class="panel form">
